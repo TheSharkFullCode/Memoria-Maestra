@@ -6,7 +6,7 @@ Un Pomodoro que mide a qué dedicas cada minuto de estudio (memorizar, repasar, 
 con objetivos semanales, estadísticas con gráficos, fichas de repaso y un libro de técnicas de memoria
 basado en *Memoria Maestra* (Pablo Lomelí) y *Técnicas de memorización* (Luis Sebastián Pascual).
 
-Autor: **Oscar Rodríguez** · con la ayuda de NEXUS
+Autor: **Oscar Rodríguez**
 
 ## Cómo arrancarla
 | Comando | Para qué |

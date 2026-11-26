@@ -11,7 +11,7 @@ export default function Pie() {
           <strong>{nombre}</strong> · {lema}
         </p>
         <p className="nota">
-          © {new Date().getFullYear()} {autor} · Hecho con React y la ayuda de NEXUS
+          © {new Date().getFullYear()} {autor}
         </p>
       </div>
     </footer>

@@ -12,7 +12,7 @@
 | Repo · rama | `TheSharkFullCode/Memoria-Maestra` · `main` |
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER MEMORIA [🧠]\Memoria-Maestra` |
 | URL publicada | sin desplegar |
-| Autor | Oscar Rodríguez (con la ayuda de NEXUS) |
+| Autor | Oscar Rodríguez |
 | Versión actual | v1.0 · 26/11/2026 |
 | Estado | terminada (v1) |
 
