@@ -1,0 +1,44 @@
+# 🗺️ Hoja de ruta · Memoria Maestra
+
+## Para retomar
+1. Lee `docs/LEEME_PRIMERO.md`.
+2. `npm install` y `npm run dev`.
+3. Mira aquí qué está hecho y qué falta. Al terminar, apunta el cambio en el **registro de avance**.
+
+## Versión 1 (26/11/2026) ✅
+- [x] Proyecto Vite + React 19 + React Router 7 en la raíz del repo `Memoria-Maestra`
+- [x] Estilos de *Mi Camino*: tokens, colores por modo (`data-color`), base, utilidades, botones, animaciones
+- [x] 35 ilustraciones de *Mi Camino* reutilizadas + 10 nuevas en el mismo estilo + favicon de tomate
+- [x] Catálogo de imágenes y componentes `Pieza` y `Escena`
+- [x] Lógica pura con tests: tiempo, fechas, tramos, estadísticas, mapa de horas, racha, objetivos, Pomodoro, Leitner y gráficos
+- [x] Estado guardado en localStorage: tomates, conexión, objetivos, fichas y Pomodoro en marcha
+- [x] Pomodoro 25 + 5 (15 cada 4) con cambio de modo a mitad, pausa, parar, aviso sonoro y título de la pestaña
+- [x] Cronómetro de conexión en la cabecera y tomate en marcha visible desde cualquier página
+- [x] **Hoy:** tomate gigante, 5 modos, materia, cierre en hoja en blanco, consejo de descanso, plan del día y frase de Brian Tracy
+- [x] **Semana:** objetivos por modo (lunes a domingo), ajustables, conseguido o no, y cifras
+- [x] **Estadísticas:** semana y mes, con periodos anteriores; barras por día, donut por modo, cifras, mapa de horas y calendario
+- [x] **Historial:** tomates día a día con sus tramos y notas; borrar; copia de seguridad (descargar y recuperar)
+- [x] **Fichas:** sistema Leitner con repaso diario, 5 cajas y nuevas fichas
+- [x] **Libro:** 14 capítulos (técnica Pomodoro + Memoria Maestra + Técnicas de memorización) con navegación por pasos y flechas ← →
+- [x] **Ritual** diario en 8 pasos
+- [x] Página 404, accesibilidad (saltar al contenido, foco visible, `aria-*`, `prefers-reduced-motion`) y responsive (375, 768 y 1280 px sin scroll horizontal)
+- [x] Revisión: lint sin errores, 24 tests en verde, build sin avisos, ningún archivo de más de 50 líneas, sin código muerto
+- [x] Documentación: `LEEME_PRIMERO.md`, `ARQUITECTURA.md`, esta hoja y `README.md`
+
+## Pendiente de Oscar
+- [ ] Revisar los cambios y hacer `git push` a GitHub (el commit ya está hecho en tu PC)
+- [ ] Usarla una semana y ajustar los objetivos en la pantalla Semana
+- [ ] Crear tus primeras fichas (por ejemplo, el código fonético del capítulo 9)
+- [ ] Hacer una copia de seguridad cada semana (Historial → Descargar copia)
+
+## Mejoras futuras (v2)
+- [ ] Sincronizar datos entre el móvil y el ordenador
+- [ ] Notificación del navegador al terminar un tomate
+- [ ] Duraciones configurables desde la web
+- [ ] Objetivos por materia además de por modo
+- [ ] Desplegar en Netlify y añadirla al portfolio
+
+## Registro de avance
+| Fecha | Versión | Qué se hizo |
+|---|---|---|
+| 26/11/2026 | v1.0 | Construcción completa de la web por NEXUS siguiendo `PLANTILLA_NUEVA_APP.md` |

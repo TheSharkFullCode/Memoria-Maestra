@@ -1,0 +1,5 @@
+.frase {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+}

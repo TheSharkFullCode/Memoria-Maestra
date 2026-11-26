@@ -1,0 +1,25 @@
+.ventana {
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  gap: var(--esp-4);
+  min-width: 0;
+  padding: var(--esp-5);
+  border: var(--borde);
+  border-top: var(--grosor-acento) solid var(--c-fuerte, var(--primario));
+  border-radius: var(--radio-l);
+  background: var(--fondo);
+  box-shadow: var(--sombra-1);
+}
+
+.ventana > h2 {
+  margin-bottom: 0;
+}
+
+.ancha {
+  grid-column: 1 / -1;
+}
+
+.ventana > :global(.boton) {
+  justify-self: start;
+}

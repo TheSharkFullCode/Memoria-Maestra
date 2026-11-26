@@ -1,0 +1,23 @@
+.pieza {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.burbuja {
+  padding: var(--esp-2);
+  border-radius: var(--radio-total);
+  background: var(--c-suave, var(--fondo-suave));
+}
+
+.sm img {
+  width: var(--tam-sm);
+}
+
+.burbuja.sm {
+  padding: var(--esp-1);
+}
+
+.xl img {
+  width: min(100%, 12.5rem);
+}

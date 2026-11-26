@@ -1,0 +1,26 @@
+.envoltorio {
+  overflow-x: auto;
+}
+
+.mapa {
+  display: grid;
+  grid-template-columns: 2.5rem repeat(24, var(--celda-mapa));
+  gap: 3px;
+  width: max-content;
+}
+
+.fila {
+  display: contents;
+}
+
+.hora,
+.dia {
+  color: var(--texto-suave);
+  font-size: 0.7rem;
+}
+
+.celda {
+  height: var(--celda-mapa);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--violeta) calc(var(--intensidad) * 100%), var(--fondo-suave));
+}

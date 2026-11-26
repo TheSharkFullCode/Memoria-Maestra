@@ -1,0 +1,39 @@
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: var(--borde);
+  background: var(--cristal);
+  backdrop-filter: var(--desenfoque);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  min-height: var(--alto-cabecera);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--texto);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.extras {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-left: auto;
+}
+
+@media (max-width: 40rem) {
+  .nombre {
+    display: none;
+  }
+}

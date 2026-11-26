@@ -1,0 +1,46 @@
+.tomate {
+  width: var(--ancho-tomate);
+  filter: drop-shadow(0 18px 24px rgb(214 40 57 / 0.25));
+}
+
+.pista {
+  fill: none;
+  stroke: var(--coral-12);
+  stroke-width: 12;
+}
+
+.anillo {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.descanso .anillo {
+  stroke: var(--menta);
+}
+
+.descanso .pista {
+  stroke: var(--menta-12);
+}
+
+.reloj {
+  fill: var(--blanco);
+  font-family: var(--fuente-titulo);
+  font-size: 42px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rotulo {
+  fill: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.latido {
+  animation: flotar 4s ease-in-out infinite;
+}

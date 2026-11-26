@@ -1,0 +1,43 @@
+/* Tokens de color. Ningún componente escribe colores sueltos: usa estas variables. */
+:root {
+  --fondo: #ffffff;
+  --fondo-suave: #f6f7fb;
+  --texto: #0b1020;
+  --texto-suave: #5b6178;
+  --linea: #e6e8f0;
+  --primario: #2f5bff;
+  --violeta: #7c3aed;
+  --coral: #ff5a5f;
+  --menta: #00c2a8;
+  --sol: #ffd23f;
+  --naranja: #ff9f1c;
+  --rosa: #e83e8c;
+  --blanco: #ffffff;
+
+  /* Fondos suaves al 12 % (burbujas, tarjetas de color, etiquetas) */
+  --azul-12: rgb(47 91 255 / 0.12);
+  --violeta-12: rgb(124 58 237 / 0.12);
+  --menta-12: rgb(0 194 168 / 0.12);
+  --naranja-12: rgb(255 159 28 / 0.12);
+  --rosa-12: rgb(232 62 140 / 0.12);
+  --coral-12: rgb(255 90 95 / 0.12);
+  --sol-suave: rgb(255 210 63 / 0.3);
+  --cristal: rgb(255 255 255 / 0.75);
+
+  /* Versiones oscuras para texto con contraste AA sobre los fondos suaves */
+  --azul-texto: #1f47d6;
+  --violeta-texto: #6527d1;
+  --menta-texto: #00695c;
+  --naranja-texto: #a14a00;
+  --rosa-texto: #b0145f;
+  --coral-texto: #c0262c;
+  --verde-ok: #0f9d76;
+
+
+  --grad-marca: linear-gradient(100deg, var(--naranja), var(--coral) 45%, var(--rosa) 75%, var(--violeta));
+  --grad-frio: linear-gradient(135deg, var(--primario), var(--violeta));
+  --grad-tomate: linear-gradient(135deg, var(--naranja), var(--coral));
+  --grad-hero:
+    radial-gradient(40rem 24rem at 90% 0%, rgb(124 58 237 / 0.12), transparent),
+    radial-gradient(32rem 20rem at 0% 30%, rgb(47 91 255 / 0.08), transparent);
+}

@@ -1,0 +1,6 @@
+.cargando {
+  display: grid;
+  place-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-8) var(--esp-4);
+}

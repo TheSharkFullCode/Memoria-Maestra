@@ -1,0 +1,41 @@
+/* Animaciones globales. Se desactivan si el usuario prefiere menos movimiento. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(var(--esp-5));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sube y baja 6 px */
+@keyframes flotar {
+  50% {
+    transform: translateY(var(--altura-flotar));
+  }
+}
+
+.aparecer {
+  animation: aparecer var(--duracion) ease-out both;
+}
+
+.flotar {
+  animation: flotar 4s ease-in-out infinite;
+  animation-delay: var(--retardo, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

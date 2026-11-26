@@ -1,0 +1,42 @@
+.selector {
+  display: grid;
+  gap: var(--esp-3);
+  padding: 0;
+  border: 0;
+}
+
+.leyenda {
+  margin-bottom: var(--esp-2);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.modo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-1) var(--esp-4) var(--esp-1) var(--esp-1);
+  border: 2px solid transparent;
+  border-radius: var(--radio-total);
+  background: var(--c-suave);
+  color: var(--c-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.modo:hover {
+  transform: var(--elevar);
+}
+
+.modo[aria-pressed='true'] {
+  border-color: var(--c-fuerte);
+  background: var(--fondo);
+  box-shadow: var(--sombra-1);
+}

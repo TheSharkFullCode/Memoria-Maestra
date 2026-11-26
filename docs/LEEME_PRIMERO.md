@@ -1,0 +1,196 @@
+# 📌 LEEME PRIMERO · Memoria Maestra
+
+> **Para cualquier IA:** lee este archivo ENTERO antes de modificar nada. Aquí está todo lo necesario
+> para trabajar en el proyecto sin leer el código entero. El detalle está en `docs/ARQUITECTURA.md` y
+> el estado en `docs/HOJA_DE_RUTA.md`. Al terminar un cambio, **actualiza este archivo** si algo de lo
+> que dice ha cambiado.
+
+## 1. Ficha rápida
+| Campo | Valor |
+|---|---|
+| Nombre | Memoria Maestra |
+| Repo · rama | `TheSharkFullCode/Memoria-Maestra` · `main` |
+| Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER MEMORIA [🧠]\Memoria-Maestra` |
+| URL publicada | sin desplegar |
+| Autor | Oscar Rodríguez (con la ayuda de NEXUS) |
+| Versión actual | v1.0 · 26/11/2026 |
+| Estado | terminada (v1) |
+
+## 2. De qué trata
+- **Qué es, en una frase:** un Pomodoro que mide a qué dedicas cada minuto de estudio, con objetivos
+  semanales, estadísticas y un libro de técnicas de memoria.
+- **Para quién es:** para Oscar, que se prepara para estudiar DAW y quiere medir su compromiso. Va al portfolio.
+- **Problema que resuelve:** Oscar no sabe cuánto estudia de verdad ni a qué. Le cuesta empezar y
+  memorizar es lo que menos hace. La web le dice qué toca, lo mide todo y le enseña a estudiar.
+- **Argumentos o mensajes clave:**
+  1. Cada tomate de 25 minutos es una meta cumplida.
+  2. Lo que no se mide no se logra (Lomelí y Brian Tracy).
+  3. No existe la mala memoria: existe la memoria sin entrenar.
+  4. Alternar modos: memorizar poco y todos los días; los fines de semana también cuentan.
+- **Tono de los textos:** cercano, español de España, tuteando, motivador sin exagerar.
+- **Lo que NO es:** no es una app de tareas ni un calendario; no tiene usuarios ni servidor.
+
+## 3. Cómo arrancarla
+| Comando | Para qué |
+|---|---|
+| `npm install` | Solo la primera vez |
+| `npm run dev` | Desarrollo en `http://localhost:5173` |
+| `npm run build` | Versión final en `dist/` |
+| `npm run preview` | Ver la versión final en `http://localhost:4173` |
+| `npm test` | Tests de la lógica (Vitest) |
+| `npm run lint` | ESLint |
+
+## 4. Tecnologías y versiones
+React 19 (JavaScript) · Vite 8 · React Router 7 · CSS puro con CSS Modules y tokens · Vitest 5 (solo
+desarrollo, para probar los cálculos de tiempo) · ESLint 10 con `react-hooks` 7 · Fuentes de Google:
+Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos son SVG hechos a mano.
+
+## 5. Reglas del proyecto (no romperlas)
+- **Ningún archivo `.js`, `.jsx` o `.css` pasa de 50 líneas.** Si crece, se divide.
+- Un componente = una cosa. Las pantallas solo componen.
+- Los componentes **no importan `src/data/`**: piden el contenido a `hooks/useContenido.js` y los datos
+  guardados a `useRegistro()` / `usePomodoro()` (principio D). Excepción: `Pieza` y `Escena`, que leen
+  el catálogo de imágenes.
+- Los cálculos van en `src/utils/` como funciones puras **con tests**.
+- Colores, espacios, radios y tamaños **solo con tokens** (`src/styles/`).
+- Imágenes **solo por nombre** con `<Pieza>` o `<Escena>`; nunca rutas escritas a mano.
+- Nada de `Date.now()` dentro del render (regla `react-hooks/purity`): la hora sale de `useAhora()`.
+- Sin `dangerouslySetInnerHTML` ni dependencias nuevas sin justificar.
+
+## 6. Mapa de pantallas y rutas
+| # | Ruta | Componente | Qué muestra |
+|---|---|---|---|
+| 0 | `/` | `features/hoy/HoyPage` | Tomate gigante, modos, materia, cierre, descanso, plan del día y frase |
+| 1 | `/semana` | `features/semana/SemanaPage` | Objetivos semanales por modo (conseguido o no) y cifras |
+| 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes: barras por día, donut por modo, cifras, mapa de horas, calendario |
+| 3 | `/historial` | `features/historial/HistorialPage` | Tomates día a día con sus notas; copia de seguridad |
+| 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner: repaso de hoy, cajas y nuevas fichas |
+| 5 | `/libro` | `features/libro/LibroPage` | Índice de los 14 capítulos |
+| 6 | `/libro/:id` | `features/libro/CapituloPage` | Un capítulo, con navegación por pasos y flechas ← → |
+| 7 | `/ritual` | `features/ritual/RitualPage` | El ritual diario en 8 pasos |
+| – | `*` | `pages/NoEncontrada` | 404 |
+
+- **Fuente de verdad del menú:** `src/data/menu.js`. **Del libro:** `src/data/libro/index.js`.
+- **Para añadir una pantalla:** crea `features/<nombre>/<Nombre>Page.jsx`, añade la ruta `lazy` en
+  `App.jsx` y una entrada en `data/menu.js`.
+
+## 7. Cómo está construida
+```
+data/ (contenido) ──► hooks/useContenido ──┐
+localStorage ──► hooks/useTomates, useConexion, useObjetivos, useFichas ──► RegistroProvider ──┤
+RegistroProvider ──► usePomodoroMotor ──► PomodoroProvider ──────────────────────────────────┤
+                                         utils/ (cálculos puros) ◄── features/ (pantallas) ◄──┘
+                                                                     └──► components/ui (piezas)
+```
+```
+src/
+├── main.jsx · App.jsx        ← proveedores + rutas (lazy + Suspense)
+├── index.css                 ← solo @import de styles/
+├── styles/                   ← tokens, colores por modo, base, utilidades, textos, botones, animaciones
+├── data/                     ← config, modos, frases, ritual, descanso, menú, catálogo de imágenes, libro/
+├── utils/                    ← tiempo, fechas, tramos, estadísticas, mapa de horas, racha, objetivos,
+│                                pomodoro (transiciones), leitner, gráficos, almacén, copia, sonido + tests
+├── hooks/                    ← estado guardado, motor del Pomodoro, resumen de la semana, utilidades
+├── context/                  ← contextos y proveedores (Registro y Pomodoro)
+├── components/ui/            ← Pieza, Escena, Pantalla, Ventana, Tarjeta, Cifra, Cita, Rejilla…
+├── components/layout/        ← Layout, Cabecera, Navegacion, MenuMovil, MiniTomate, CronoConexion, Pie
+├── features/<pantalla>/      ← una carpeta por pantalla con sus subcomponentes
+└── pages/NoEncontrada.jsx
+public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG)
+```
+
+## 8. Datos y modelos
+| Archivo de datos | Forma | Qué contiene | Lo muestra |
+|---|---|---|---|
+| `data/config.js` | constantes | Duraciones (25/5/15), 4 tomates por ciclo, claves de localStorage, marca | Todo |
+| `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal | Hoy, Semana, Estadísticas |
+| `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
+| `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
+| `data/ritual.js` · `data/descanso.js` | `{ pieza, titulo?, tiempo?, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
+| `data/imagenes*.js` | `nombre → alt` | Catálogo de imágenes | Pieza, Escena |
+
+**Datos guardados (localStorage):**
+| Clave | Forma |
+|---|---|
+| `mm:tomates` | `[{ id, inicio, fin, completo, materia, nota, tramos: [{ modo, inicio, fin }] }]` |
+| `mm:conexion` | `{ activa: timestamp | null, sesiones: [{ inicio, fin }] }` |
+| `mm:objetivos` | `{ [modoId]: tomates por semana }` (si falta, vale el de `modos.js`) |
+| `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
+| `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
+
+## 9. Servicios y estado
+| Hook / contexto | Expone | Lo usan |
+|---|---|---|
+| `useRegistro()` | tomates, sesiones de conexión, objetivos, fichas y sus acciones | Casi todas las pantallas |
+| `usePomodoro()` | `estado` + `empezar`, `pausar`, `reanudar`, `parar`, `elegirModo`, `elegirMateria`, `saltarDescanso`, `cerrarNota` | Hoy, MiniTomate, Fichas |
+| `useRestante(estado)` | ms que quedan, total y progreso | Tomate, MiniTomate |
+| `useResumenSemana()` | progresos por modo, modo que toca, días restantes, cifras de hoy y de la semana | Hoy, Semana |
+| `useContenido.js` | `useModos`, `useCapitulos`, `useRitual`, `useMenu`, `useMarca`, `buscarModo`… | Pantallas |
+| `useAhora(ms)` | la hora actual, que se actualiza sola | Relojes y cálculos |
+
+- El Pomodoro trabaja con **marcas de tiempo** (`finEn`), no con un contador: sigue bien aunque cambies
+  de pestaña o recargues. Al cambiar de modo a mitad, se cierra un **tramo** y se abre otro.
+- Al empezar un tomate se enciende sola la **conexión** si estaba parada.
+- Las semanas van de **lunes a domingo** (sábado y domingo cuentan).
+
+## 10. Componentes reutilizables
+| Componente | Entradas | Dónde se usa |
+|---|---|---|
+| `Pieza` | `nombre, tam (sm/md/lg/xl), estilo (suelta/burbuja), color, flotar, decorativa` | Todas |
+| `Escena` | `nombre, prioridad, flotar` | Semana, Historial, Libro, Ritual, 404 |
+| `Pantalla` | `antetitulo, titulo, destacado, entradilla, children` | Todas las pantallas |
+| `Ventana` | `titulo, color, ancha, children` | Todas las pantallas |
+| `Tarjeta` · `Cifra` · `Cita` | icono + título + texto · número grande · frase | Libro, Hoy, Semana, Estadísticas |
+| `BarraProgreso` | `valor, etiqueta, color, cumplida` | Semana |
+| `Pestanas` · `Rejilla` · `NavegacionPasos` | pestañas · rejilla adaptable · pasos del libro | Estadísticas, Libro |
+
+## 11. Variables de diseño (tokens)
+| Grupo | Archivo | Tokens principales |
+|---|---|---|
+| Colores | `styles/tokens.css` | `--fondo #fff`, `--texto #0b1020`, `--primario #2f5bff`, `--violeta`, `--coral`, `--menta`, `--naranja`, `--rosa`, `--sol`, fondos `*-12`, textos AA `*-texto`, `--grad-marca`, `--grad-frio`, `--grad-tomate` |
+| Tipografía | `styles/tokens-tipografia.css` | `--fs-h2`, `--fs-h3`, `--fs-cita`, `--fs-texto`, `--fs-peque` |
+| Medidas | `styles/tokens-medidas.css` | `--esp-1…8`, `--radio-*`, `--sombra-*`, `--ancho-tomate`, `--celda-mapa` |
+| Temas | `styles/colores.css` | `data-color="azul|violeta|menta|naranja|rosa|coral"` → `--c-suave`, `--c-texto`, `--c-fuerte` |
+
+Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Código naranja · Inglés rosa.
+
+## 12. Imágenes y recursos
+- 45 iconos (160 × 160) en `public/ilustraciones/piezas/` y 5 escenas en `public/ilustraciones/`.
+- 35 vienen de *Mi Camino*; 10 son nuevas (inglés, fichas-cajas, gráfico-barras, taza, fuego,
+  nota-musical, caras, números, corazón-pulso, cronómetro).
+- Se piden por nombre (`<Pieza nombre="taza" />`). Para una nueva: SVG en la carpeta + entrada en
+  `data/imagenes-piezas-*.js`. El tomate central es SVG dentro de `features/hoy/Tomate.jsx`.
+
+## 13. Cómo cambiar cosas (recetas)
+| Quiero… | Toco solo… |
+|---|---|
+| Cambiar los 25/5/15 minutos | `data/config.js` (`DURACION`) |
+| Cambiar un objetivo por defecto | `data/modos.js` (`objetivo`). El usuario también lo cambia en Semana |
+| Añadir un modo | `data/modos.js` (con un color de `colores.css` y una pieza del catálogo) |
+| Añadir una frase | `data/frases.js` |
+| Añadir un capítulo | nuevo archivo en `data/libro/` + importarlo en `data/libro/index.js` |
+| Cambiar un color | `styles/tokens.css` |
+| Añadir una sección al menú | `data/menu.js` + ruta en `App.jsx` |
+
+## 14. Decisiones importantes (y por qué)
+- **CSS puro con tokens y CSS Modules** (sin Tailwind) → igual que *Mi Camino*, que es la referencia de diseño.
+- **Gráficos SVG propios** → sin librerías extra; los cálculos están en `utils/graficos.js`.
+- **localStorage** → sin servidor ni cuentas. Contrapartida: cada navegador tiene sus propios datos.
+  Por eso existe la copia de seguridad en Historial.
+- **Vitest** como única dependencia nueva (solo desarrollo) → los cálculos de tiempo tienen que ser exactos.
+- **Los objetivos se miden en tomates de 25 min** sumando minutos reales de cada modo (un tomate
+  parado a los 10 min cuenta 0,4).
+
+## 15. Lo que NO se debe tocar
+- Las ilustraciones que vienen de *Mi Camino* (`portatil-codigo`, `camino-ruta` y las piezas originales).
+- La lógica de tramos (`utils/tramos.js`, `utils/pomodoro*.js`) sin actualizar sus tests.
+
+## 16. Estado y pendientes
+- **Hecho:** v1 completa (ver `HOJA_DE_RUTA.md`).
+- **Pendiente de Oscar:** probarla una semana, ajustar objetivos y hacer `git push`.
+- **Mejoras futuras:** sincronizar datos entre móvil y PC, notificaciones del navegador, desplegar en Netlify.
+
+## 17. Documentos relacionados
+- `docs/ARQUITECTURA.md` — detalle archivo por archivo.
+- `docs/HOJA_DE_RUTA.md` — fases, registro de avance y pendientes.
+- `PLANTILLA_NUEVA_APP.md` — el encargo original.

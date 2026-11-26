@@ -1,0 +1,12 @@
+.navegador {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.titulo {
+  min-width: 10rem;
+  font-family: var(--fuente-titulo);
+  text-align: center;
+  text-transform: capitalize;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="t"><title id="t">Dos bocadillos de conversación: inglés y español</title><defs>
+<linearGradient id="azul" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>
+<linearGradient id="violeta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a66bff"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee6a8"/><stop offset="1" stop-color="#0f9d76"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+<linearGradient id="rosa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7eb6"/><stop offset="1" stop-color="#e83e8c"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#e5383b"/></linearGradient>
+<linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
+<linearGradient id="papel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ecf5"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#9aa3b5"/><stop offset=".5" stop-color="#e6e9f0"/><stop offset="1" stop-color="#7d869a"/></linearGradient>
+</defs>
+<ellipse cx="80" cy="146" rx="46" ry="6" fill="#0b1020" opacity=".08"/><path d="M18 30h80a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H52l-18 16 4-16H18A12 12 0 0 1 6 76V42a12 12 0 0 1 12-12z" fill="url(#rosa)"/><text x="58" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#fff">EN</text><path d="M70 70h70a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12h-14l4 14-18-14H70a12 12 0 0 1-12-12V82a12 12 0 0 1 12-12z" fill="url(#azul)"/><text x="106" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#fff">ES</text><path transform="translate(140 28) scale(1)" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2z" fill="#ffd23f"/><path transform="translate(16 120) scale(0.7)" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2z" fill="#7c3aed"/></svg>

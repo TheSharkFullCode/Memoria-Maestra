@@ -1,0 +1,22 @@
+.lista summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lista ul {
+  margin-top: var(--esp-3);
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  font-size: var(--fs-peque);
+}
+
+.fila button {
+  border: 0;
+  background: none;
+  color: var(--coral-texto);
+  cursor: pointer;
+}

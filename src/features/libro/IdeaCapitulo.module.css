@@ -1,0 +1,20 @@
+.idea {
+  display: grid;
+  gap: var(--esp-4);
+  justify-items: center;
+}
+
+.idea > p {
+  justify-self: stretch;
+}
+
+.clave {
+  color: var(--c-texto);
+}
+
+.ejemplo {
+  justify-self: stretch;
+  padding: var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--sol-suave);
+}

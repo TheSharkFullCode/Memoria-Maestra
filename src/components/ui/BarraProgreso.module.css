@@ -1,0 +1,18 @@
+.barra {
+  height: var(--esp-3);
+  overflow: hidden;
+  border-radius: var(--radio-total);
+  background: var(--c-suave, var(--fondo-suave));
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-fuerte, var(--primario));
+  transition: inline-size var(--duracion) ease;
+}
+
+.cumplida .relleno {
+  background: var(--verde-ok);
+}

@@ -1,0 +1,35 @@
+/*
+ * Colores de tema por atributo: <div data-color="menta">.
+ * --c-suave es el fondo al 12 %, --c-texto el texto con contraste AA y --c-fuerte el color vivo.
+ * Cada modo de estudio tiene su color (ver src/data/modos.js).
+ */
+[data-color='azul'] {
+  --c-suave: var(--azul-12);
+  --c-texto: var(--azul-texto);
+  --c-fuerte: var(--primario);
+}
+[data-color='violeta'] {
+  --c-suave: var(--violeta-12);
+  --c-texto: var(--violeta-texto);
+  --c-fuerte: var(--violeta);
+}
+[data-color='menta'] {
+  --c-suave: var(--menta-12);
+  --c-texto: var(--menta-texto);
+  --c-fuerte: var(--menta);
+}
+[data-color='naranja'] {
+  --c-suave: var(--naranja-12);
+  --c-texto: var(--naranja-texto);
+  --c-fuerte: var(--naranja);
+}
+[data-color='rosa'] {
+  --c-suave: var(--rosa-12);
+  --c-texto: var(--rosa-texto);
+  --c-fuerte: var(--rosa);
+}
+[data-color='coral'] {
+  --c-suave: var(--coral-12);
+  --c-texto: var(--coral-texto);
+  --c-fuerte: var(--coral);
+}

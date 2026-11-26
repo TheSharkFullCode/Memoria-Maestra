@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="t"><title id="t">Corazón con pulso: cuida tu cerebro</title><defs>
+<linearGradient id="azul" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>
+<linearGradient id="violeta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a66bff"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee6a8"/><stop offset="1" stop-color="#0f9d76"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+<linearGradient id="rosa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7eb6"/><stop offset="1" stop-color="#e83e8c"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#e5383b"/></linearGradient>
+<linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
+<linearGradient id="papel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ecf5"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#9aa3b5"/><stop offset=".5" stop-color="#e6e9f0"/><stop offset="1" stop-color="#7d869a"/></linearGradient>
+</defs>
+<ellipse cx="80" cy="146" rx="46" ry="6" fill="#0b1020" opacity=".08"/><path d="M80 136S20 98 20 58a30 30 0 0 1 60-12 30 30 0 0 1 60 12c0 40-60 78-60 78z" fill="url(#rojo)"/><path d="M28 78h28l10-20 14 40 12-26 8 6h32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(140 24) scale(1)" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2z" fill="#ffd23f"/></svg>

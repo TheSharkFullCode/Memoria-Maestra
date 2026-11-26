@@ -1,0 +1,5 @@
+.escena {
+  width: 100%;
+  max-width: var(--ancho-escena);
+  margin-inline: auto;
+}

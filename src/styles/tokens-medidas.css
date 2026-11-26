@@ -1,0 +1,39 @@
+/* Tokens de medidas: espacios, radios, bordes, sombras, anchos y tamaños de las piezas. */
+:root {
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 5rem;
+
+  --radio-s: 8px;
+  --radio-m: 14px;
+  --radio-l: 24px;
+  --radio-total: 999px;
+
+  --grosor-acento: 4px;
+  --borde: 1px solid var(--linea);
+  --foco: 3px solid var(--primario);
+  --desenfoque: blur(12px);
+  --sombra-1: 0 1px 2px rgb(11 16 32 / 0.06), 0 4px 12px rgb(11 16 32 / 0.06);
+  --sombra-2: 0 12px 32px rgb(11 16 32 / 0.12);
+  --elevar: translateY(-4px);
+  --altura-flotar: -6px;
+
+  /* Lado de una pieza pequeña (debe coincidir con 'sm' en src/components/ui/Pieza.jsx) */
+  --tam-sm: 48px;
+
+  --ancho-max: 76rem;
+  --ancho-escena: 26rem;
+  --alto-cabecera: 4.5rem;
+  --duracion: 0.5s;
+}
+
+/* Medidas propias de Memoria Maestra */
+:root {
+  --ancho-tomate: min(78vw, 22rem);
+  --celda-mapa: 1.1rem;
+}

@@ -1,0 +1,28 @@
+.tarjeta {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-6) var(--esp-4);
+  border-radius: var(--radio-l);
+  background: var(--menta-12);
+  text-align: center;
+}
+
+.pregunta {
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+}
+
+.respuesta {
+  font-size: var(--fs-cita);
+  font-weight: 600;
+  color: var(--menta-texto);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-3);
+}

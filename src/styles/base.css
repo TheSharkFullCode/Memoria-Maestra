@@ -1,0 +1,48 @@
+/* Reset moderno y estilos base de la página */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--alto-cabecera);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--fs-texto);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--primario);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--esp-1);
+  border-radius: var(--radio-s);
+}

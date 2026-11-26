@@ -1,0 +1,48 @@
+.fila {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: center;
+  padding: var(--esp-3);
+  border-radius: var(--radio-m);
+  background: var(--fondo-suave);
+}
+
+.datos {
+  display: grid;
+  flex: 1;
+  gap: var(--esp-1);
+  min-width: 0;
+}
+
+.cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+
+.ok {
+  color: var(--menta-texto);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+}
+
+.pendiente {
+  color: var(--texto-suave);
+  font-size: var(--fs-peque);
+}
+
+.ajuste {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.ajuste button {
+  width: 2rem;
+  height: 2rem;
+  border: var(--borde);
+  border-radius: var(--radio-total);
+  background: var(--fondo);
+  font-weight: 700;
+  cursor: pointer;
+}

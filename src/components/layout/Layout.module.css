@@ -1,0 +1,26 @@
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  background: var(--grad-hero), var(--fondo);
+}
+
+.main {
+  outline: none;
+}
+
+.saltar {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  z-index: 20;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--radio-s);
+  background: var(--texto);
+  color: var(--blanco);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}

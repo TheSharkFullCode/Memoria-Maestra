@@ -1,0 +1,15 @@
+.cifra {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-1);
+  padding: var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--c-suave, var(--fondo-suave));
+}
+
+.valor {
+  color: var(--c-texto, var(--texto));
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h2);
+  line-height: 1;
+}

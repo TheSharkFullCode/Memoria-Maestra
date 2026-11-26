@@ -1,0 +1,30 @@
+.tarjeta {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  padding: var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--c-suave, var(--fondo-suave));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: var(--elevar);
+  box-shadow: var(--sombra-2);
+}
+
+.cuerpo {
+  display: grid;
+  gap: var(--esp-1);
+  min-width: 0;
+}
+
+.titulo {
+  color: var(--c-texto, var(--texto));
+  font-size: var(--fs-texto);
+}
+
+.texto {
+  color: var(--texto-suave);
+  font-size: var(--fs-peque);
+}

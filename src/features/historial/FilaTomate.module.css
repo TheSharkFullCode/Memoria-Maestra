@@ -1,0 +1,44 @@
+.fila {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--fondo-suave);
+}
+
+.cabeza,
+.tramos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.materia {
+  padding: 0 var(--esp-2);
+  border-radius: var(--radio-s);
+  background: var(--sol-suave);
+  font-size: var(--fs-peque);
+}
+
+.tramo {
+  padding: var(--esp-1) var(--esp-3);
+  border-radius: var(--radio-total);
+  background: var(--c-suave);
+  color: var(--c-texto);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+}
+
+.nota {
+  font-size: var(--fs-peque);
+}
+
+.borrar {
+  justify-self: end;
+  border: 0;
+  background: none;
+  color: var(--coral-texto);
+  font-size: var(--fs-peque);
+  cursor: pointer;
+}

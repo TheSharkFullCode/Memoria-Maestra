@@ -1,0 +1,30 @@
+.nav {
+  display: none;
+  gap: var(--esp-1);
+}
+
+.enlace {
+  position: relative;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-total);
+  color: var(--texto-suave);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace:hover {
+  color: var(--texto);
+  background: var(--fondo-suave);
+}
+
+.enlace[aria-current='page'] {
+  color: var(--blanco);
+  background: var(--grad-frio);
+}
+
+@media (min-width: 64rem) {
+  .nav {
+    display: flex;
+  }
+}

@@ -1,0 +1,33 @@
+.navegacion {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  padding-top: var(--esp-4);
+}
+
+.puntos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.punto {
+  display: block;
+  width: var(--esp-3);
+  height: var(--esp-3);
+  border-radius: var(--radio-total);
+  background: var(--linea);
+}
+
+.punto[aria-current='step'] {
+  width: var(--esp-6);
+  background: var(--grad-frio);
+}
+
+.botones {
+  display: flex;
+  gap: var(--esp-3);
+}

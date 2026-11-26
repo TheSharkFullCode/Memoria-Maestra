@@ -1,0 +1,17 @@
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.campo input {
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  background: var(--fondo);
+  font: inherit;
+}
+
+.campo input:disabled {
+  background: var(--fondo-suave);
+  color: var(--texto-suave);
+}

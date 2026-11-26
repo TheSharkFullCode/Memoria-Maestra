@@ -1,0 +1,42 @@
+import Pantalla from '../../components/ui/Pantalla.jsx';
+import Ventana from '../../components/ui/Ventana.jsx';
+import CampoMateria from './CampoMateria.jsx';
+import CierreTomate from './CierreTomate.jsx';
+import Controles from './Controles.jsx';
+import Descanso from './Descanso.jsx';
+import FraseDelDia from './FraseDelDia.jsx';
+import PlanDelDia from './PlanDelDia.jsx';
+import RelojTomate from './RelojTomate.jsx';
+import SelectorModo from './SelectorModo.jsx';
+import styles from './HoyPage.module.css';
+
+/** Portada: el tomate gigante a la izquierda y lo que toca hoy a la derecha */
+export default function HoyPage() {
+  return (
+    <Pantalla
+      antetitulo="Hoy · Pomodoro de 25 + 5 minutos"
+      titulo="Cada tomate es una"
+      destacado="meta cumplida"
+      entradilla="Elige el modo, pulsa empezar y no hagas nada más que eso durante 25 minutos."
+    >
+      <Ventana color="coral">
+        <div className={styles.tomate}>
+          <RelojTomate />
+          <Controles />
+          <CierreTomate />
+          <Descanso />
+          <SelectorModo />
+          <CampoMateria />
+        </div>
+      </Ventana>
+      <div className={styles.columna}>
+        <Ventana titulo="Tu plan de hoy" color="violeta">
+          <PlanDelDia />
+        </Ventana>
+        <Ventana titulo="Frase del día" color="naranja">
+          <FraseDelDia />
+        </Ventana>
+      </div>
+    </Pantalla>
+  );
+}

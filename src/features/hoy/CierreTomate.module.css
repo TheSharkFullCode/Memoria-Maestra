@@ -1,0 +1,31 @@
+.cierre {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 2px dashed var(--coral);
+  border-radius: var(--radio-m);
+  background: var(--coral-12);
+}
+
+.cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.cabeza p {
+  margin: 0;
+}
+
+.cierre textarea {
+  padding: var(--esp-3);
+  border: var(--borde);
+  border-radius: var(--radio-s);
+  font: inherit;
+  resize: vertical;
+}
+
+.botones {
+  display: flex;
+  gap: var(--esp-2);
+}

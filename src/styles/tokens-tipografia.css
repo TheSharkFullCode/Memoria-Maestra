@@ -1,0 +1,14 @@
+/* Escala tipográfica con límites: ningún texto crece sin control. */
+:root {
+  --fuente-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --fuente-texto: 'Inter', system-ui, sans-serif;
+  
+
+  --fs-h2: clamp(1.6rem, 2.6vw, 2.3rem); /* título de cada pantalla */
+  --fs-h3: clamp(1.1rem, 1.6vw, 1.35rem); /* títulos de tarjetas */
+  --fs-cita: clamp(1.15rem, 1.8vw, 1.5rem); /* frases y citas, nunca más grandes */
+  --fs-texto: clamp(1rem, 0.97rem + 0.15vw, 1.075rem);
+  --fs-peque: 0.875rem;
+
+  --ancho-lectura: 65ch;
+}

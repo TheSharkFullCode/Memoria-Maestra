@@ -1,0 +1,36 @@
+/* Estilos de texto reutilizables */
+.texto-grad {
+  background: var(--grad-marca);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Texto pequeño en mayúsculas encima de un título */
+.antetitulo {
+  color: var(--violeta);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Párrafo destacado con ancho de lectura cómodo */
+.lema {
+  max-width: var(--ancho-lectura);
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-cita);
+  line-height: 1.35;
+}
+
+/* Rótulo pequeño encima de un bloque */
+.rotulo {
+  margin-bottom: var(--esp-3);
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+.nota {
+  color: var(--texto-suave);
+  font-size: var(--fs-peque);
+}

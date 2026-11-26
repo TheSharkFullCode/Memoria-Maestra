@@ -1,0 +1,23 @@
+.form {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.form label {
+  display: grid;
+  gap: var(--esp-1);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+}
+
+.form input {
+  padding: var(--esp-3);
+  border: var(--borde);
+  border-radius: var(--radio-s);
+  font: inherit;
+  font-weight: 400;
+}
+
+.form button {
+  justify-self: start;
+}

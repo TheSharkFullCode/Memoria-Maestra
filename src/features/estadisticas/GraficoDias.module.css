@@ -1,0 +1,30 @@
+.grafico {
+  width: 100%;
+  max-height: 18rem;
+}
+
+.segmento {
+  fill: var(--c-fuerte);
+}
+
+.finde {
+  fill: var(--sol-suave);
+  opacity: 0.5;
+}
+
+.base {
+  stroke: var(--linea);
+  stroke-width: 2;
+}
+
+.valor {
+  fill: var(--texto);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dia {
+  fill: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
+}

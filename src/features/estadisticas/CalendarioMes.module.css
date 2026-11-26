@@ -1,0 +1,32 @@
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--esp-1);
+}
+
+.cabecera {
+  color: var(--texto-suave);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+  text-align: center;
+}
+
+.dia {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 4.5rem;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--radio-s);
+  background: color-mix(in srgb, var(--coral) calc(var(--intensidad) * 45%), var(--fondo-suave));
+}
+
+.numero {
+  font-weight: 700;
+}
+
+.tomates,
+.minutos {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}

@@ -1,0 +1,10 @@
+.copia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.copia > p {
+  flex-basis: 100%;
+}

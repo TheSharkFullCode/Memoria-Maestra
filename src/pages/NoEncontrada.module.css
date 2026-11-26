@@ -1,0 +1,11 @@
+.pagina {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-4);
+  padding-block: var(--esp-8);
+  text-align: center;
+}
+
+.titulo {
+  font-size: var(--fs-h2);
+}

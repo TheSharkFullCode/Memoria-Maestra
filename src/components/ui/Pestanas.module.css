@@ -1,0 +1,24 @@
+.pestanas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border-radius: var(--radio-total);
+  background: var(--fondo-suave);
+}
+
+.pestana {
+  padding: var(--esp-2) var(--esp-4);
+  border: 0;
+  border-radius: var(--radio-total);
+  background: transparent;
+  color: var(--texto-suave);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pestana[aria-selected='true'] {
+  background: var(--fondo);
+  color: var(--texto);
+  box-shadow: var(--sombra-1);
+}

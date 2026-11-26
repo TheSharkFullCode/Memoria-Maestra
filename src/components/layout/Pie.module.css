@@ -1,0 +1,12 @@
+.pie {
+  padding-block: var(--esp-5);
+  border-top: var(--borde);
+  background: var(--fondo-suave);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}

@@ -1,0 +1,27 @@
+.crono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-3) var(--esp-1) var(--esp-1);
+  border: var(--borde);
+  border-radius: var(--radio-total);
+  background: var(--fondo);
+  color: var(--texto-suave);
+  font-size: var(--fs-peque);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crono img {
+  width: 1.75rem;
+}
+
+.activo {
+  border-color: var(--primario);
+  color: var(--azul-texto);
+  background: var(--azul-12);
+}
+
+.tiempo {
+  font-variant-numeric: tabular-nums;
+}

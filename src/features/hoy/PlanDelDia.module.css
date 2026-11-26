@@ -1,0 +1,26 @@
+.plan {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.toca {
+  display: flex;
+  gap: var(--esp-4);
+  align-items: center;
+  padding: var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--c-suave);
+}
+
+.toca > div {
+  display: grid;
+  gap: var(--esp-2);
+  justify-items: start;
+}
+
+.rotulo {
+  color: var(--c-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}

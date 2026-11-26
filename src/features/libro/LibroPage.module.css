@@ -1,0 +1,32 @@
+.intro {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+}
+
+.capitulo {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: center;
+  padding: var(--esp-3);
+  border-radius: var(--radio-m);
+  background: var(--c-suave);
+  color: var(--texto);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.capitulo:hover {
+  transform: var(--elevar);
+  box-shadow: var(--sombra-2);
+}
+
+.capitulo > span {
+  display: grid;
+}
+
+.numero {
+  color: var(--c-texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+}

@@ -1,0 +1,39 @@
+/* Botones y enlaces con aspecto de botón */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-5);
+  border: 0;
+  border-radius: var(--radio-total);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.boton:hover {
+  transform: var(--elevar);
+  box-shadow: var(--sombra-2);
+}
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.boton--primario {
+  background: var(--grad-frio);
+  color: var(--blanco);
+}
+.boton--tomate {
+  background: var(--grad-tomate);
+  color: var(--blanco);
+}
+.boton--secundario {
+  border: var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+}
+.boton--peque {
+  padding: var(--esp-2) var(--esp-4);
+  font-size: var(--fs-peque);
+}

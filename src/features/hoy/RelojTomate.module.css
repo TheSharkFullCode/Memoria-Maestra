@@ -1,0 +1,23 @@
+.reloj {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+}
+
+.ciclo {
+  display: flex;
+  gap: var(--esp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.ciclo li {
+  width: var(--esp-4);
+  height: var(--esp-4);
+  border: 2px solid var(--coral);
+  border-radius: var(--radio-total);
+}
+
+.ciclo .hecho {
+  background: var(--coral);
+}

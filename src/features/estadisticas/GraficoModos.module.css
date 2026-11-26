@@ -1,0 +1,44 @@
+.modos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  align-items: center;
+}
+
+.donut {
+  width: 11rem;
+}
+
+.pista {
+  fill: none;
+  stroke: var(--fondo-suave);
+  stroke-width: 24;
+}
+
+.trozo {
+  fill: none;
+  stroke: var(--c-fuerte);
+  stroke-width: 24;
+}
+
+.centro {
+  fill: var(--texto);
+  font-family: var(--fuente-titulo);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.leyenda {
+  flex: 1;
+  min-width: 12rem;
+  font-size: var(--fs-peque);
+}
+
+.punto {
+  display: inline-block;
+  width: var(--esp-3);
+  height: var(--esp-3);
+  margin-right: var(--esp-2);
+  border-radius: var(--radio-total);
+  background: var(--c-fuerte);
+}

@@ -1,0 +1,20 @@
+.mini {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-3) var(--esp-1) var(--esp-1);
+  border-radius: var(--radio-total);
+  background: var(--c-suave);
+  color: var(--c-texto);
+  font-size: var(--fs-peque);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mini img {
+  width: 1.75rem;
+}
+
+.reloj {
+  font-variant-numeric: tabular-nums;
+}
