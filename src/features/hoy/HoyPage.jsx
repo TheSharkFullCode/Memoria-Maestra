@@ -33,7 +33,7 @@ export default function HoyPage() {
         <Ventana titulo="Tu plan de hoy" color="violeta">
           <PlanDelDia />
         </Ventana>
-        <Ventana titulo="Frase del día" color="naranja">
+        <Ventana titulo="Reto de la frase" color="naranja">
           <FraseDelDia />
         </Ventana>
       </div>

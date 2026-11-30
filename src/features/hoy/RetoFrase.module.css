@@ -1,0 +1,41 @@
+.reto { display: grid; gap: var(--esp-3); justify-items: start; inline-size: 100%; }
+.reto p { margin: 0; }
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-2);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.pasos li { display: flex; align-items: center; gap: var(--esp-1); }
+
+.pasos span {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border: 2px solid currentcolor;
+  border-radius: var(--radio-total);
+  font-weight: 700;
+}
+
+.actual { color: var(--violeta-texto); font-weight: 700; }
+.hecho { color: var(--menta-texto); }
+.hecho span { border-color: var(--menta); background: var(--menta); color: var(--blanco); }
+.ya { font-size: var(--fs-peque); color: var(--violeta-texto); font-weight: 600; }
+
+.cumplido {
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-m);
+  background: var(--menta-12);
+  color: var(--menta-texto);
+  font-weight: 700;
+  animation: saltar 0.5s ease-out both;
+}

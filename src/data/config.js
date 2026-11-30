@@ -27,10 +27,15 @@ export const CLAVES = {
   ritual: 'mm:ritual',
   misFrases: 'mm:misfrases',
   historico: 'mm:historico',
+  frase: 'mm:frase',
+  retos: 'mm:retos',
 };
 
 /** Cierre semanal automático: domingo (0) a las 21:00 se descarga la copia y se limpia lo viejo */
 export const CIERRE = { dia: 0, hora: 21 };
+
+/** La frase del reto cambia sola cada estas horas (o cuando pulsas «Otra frase») */
+export const FRASE_HORAS = 3;
 
 export const MARCA = {
   nombre: 'Memoria Maestra',

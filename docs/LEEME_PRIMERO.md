@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | sin desplegar |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.7 · 30/11/2026 |
+| Versión actual | v1.8 · 30/11/2026 |
 | Estado | terminada (v1) |
 
 ## 2. De qué trata
@@ -120,6 +120,8 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
 | `mm:celebrados` | claves de los logros ya celebrados (para no repetir la celebración) |
 | `mm:historico` | esfuerzo de las semanas ya cerradas `{ minutos, completos, dias, rituales, objetivos, hasta }`; el cierre lo suma antes de limpiar |
+| `mm:frase` | `{ bloque, extra }`: cuántas veces pulsaste «Otra frase» en el bloque de 3 h actual |
+| `mm:retos` | frases de Brian Tracy memorizadas `{ 'texto normalizado': { veces, ultima } }` |
 | `mm:misfrases` | tus frases propias `[{ id, texto, creada }]` (empieza con la tuya del 30/11) |
 | `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |

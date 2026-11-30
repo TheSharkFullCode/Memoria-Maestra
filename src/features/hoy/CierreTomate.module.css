@@ -2,33 +2,29 @@
   display: grid;
   gap: var(--esp-3);
   padding: var(--esp-4);
-  border: 2px dashed var(--coral);
+  border: 2px solid var(--menta);
   border-radius: var(--radio-m);
-  background: var(--coral-12);
+  background: var(--menta-12);
+  animation: aparecer 0.4s ease-out both;
 }
 
-.cabeza {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-}
-
-.cabeza p {
-  margin: 0;
-}
+.cabeza { display: flex; align-items: center; gap: var(--esp-3); }
+.cabeza p { margin: 0; }
+.copa { animation: saltar 0.6s ease-out both; }
+.titulo { font-family: var(--fuente-titulo); font-size: var(--fs-h3); font-weight: 700; color: var(--menta-texto); }
+.etiqueta { font-weight: 700; }
+.etiqueta span { font-weight: 400; color: var(--texto-suave); }
 
 .cierre textarea {
   padding: var(--esp-3);
   border: var(--borde);
   border-radius: var(--radio-s);
+  background: var(--fondo);
   font: inherit;
   resize: vertical;
 }
 
-.botones {
-  display: flex;
-  gap: var(--esp-2);
-}
+.botones { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 
 .miFrase {
   display: grid;

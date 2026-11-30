@@ -1,5 +1,13 @@
-.frase {
-  display: grid;
-  gap: var(--esp-3);
-  justify-items: start;
+.frase { display: grid; gap: var(--esp-3); justify-items: start; }
+
+.marcador {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  inline-size: 100%;
+  font-size: var(--fs-peque);
 }
+
+.marcador b { font-family: var(--fuente-titulo); font-size: 1.15em; color: var(--violeta-texto); }
+.cambia { color: var(--texto-suave); }

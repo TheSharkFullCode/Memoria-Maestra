@@ -1,0 +1,24 @@
+.prueba { display: grid; gap: var(--esp-2); inline-size: 100%; }
+.prueba p { margin: 0; }
+
+.oculta {
+  padding: var(--esp-3);
+  border: 2px dashed var(--violeta);
+  border-radius: var(--radio-m);
+  background: var(--violeta-12);
+  color: var(--violeta-texto);
+  font-weight: 700;
+}
+
+.campo {
+  inline-size: 100%;
+  padding: var(--esp-3);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  font: inherit;
+  font-size: var(--fs-cita);
+  resize: vertical;
+}
+
+.casi { padding: var(--esp-2) var(--esp-3); border-radius: var(--radio-m); background: var(--naranja-12); color: var(--naranja-texto); font-size: var(--fs-peque); }
+.botones { display: flex; flex-wrap: wrap; gap: var(--esp-2); }

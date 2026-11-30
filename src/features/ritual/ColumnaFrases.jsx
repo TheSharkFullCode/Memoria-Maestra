@@ -17,7 +17,7 @@ export default function ColumnaFrases({ porque, alEscribir }) {
       <Ventana titulo="Mis frases" color="rosa">
         <MisFrases frases={misFrases} alGuardar={guardarFrase} alBorrar={borrarFrase} />
       </Ventana>
-      <Ventana titulo="Frase de Brian Tracy" color="naranja">
+      <Ventana titulo="Reto de la frase" color="naranja">
         <FraseDelDia />
       </Ventana>
     </div>

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { usePomodoro } from '../../hooks/usePomodoro.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
-import Pieza from '../../components/ui/Pieza.jsx';
+import CopaTomate from './CopaTomate.jsx';
 import MiFraseTomate from './MiFraseTomate.jsx';
 import styles from './CierreTomate.module.css';
 
-/** Al terminar un tomate: la hoja en blanco. Escribe lo que recuerdas sin mirar */
+/** Al cumplir un tomate: la copa, a qué fue cada minuto, tu frase y el reto de la hoja en blanco */
 export default function CierreTomate() {
   const { estado, cerrarNota } = usePomodoro();
   const { anotarTomate } = useRegistro();
@@ -21,24 +21,15 @@ export default function CierreTomate() {
 
   return (
     <form className={styles.cierre} onSubmit={guardar}>
-      <div className={styles.cabeza}>
-        <Pieza nombre="lapiz" tam="sm" decorativa />
-        <p className="rotulo">¡Tomate cumplido! 🍅 ¿Qué recuerdas?</p>
-      </div>
+      <CopaTomate tomateId={estado.pendienteNota} />
       <MiFraseTomate tomateId={estado.pendienteNota} />
-      <label className="sr-only" htmlFor="nota-tomate">
-        Lo que recuerdas de este tomate
+      <label className={styles.etiqueta} htmlFor="nota-tomate">
+        🧠 Último reto: <span>sin mirar, ¿qué has aprendido?</span>
       </label>
-      <textarea
-        id="nota-tomate"
-        rows={3}
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
-        placeholder="Sin mirar: escribe en una o dos líneas lo que has aprendido."
-      />
+      <textarea id="nota-tomate" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Una o dos líneas. Sacarlo de memoria lo fija el doble." />
       <div className={styles.botones}>
-        <button type="submit" className="boton boton--primario boton--peque">
-          Guardar
+        <button type="submit" className="boton boton--primario boton--peque" disabled={!texto.trim()}>
+          💾 Guardar recuerdo
         </button>
         <button type="button" className="boton boton--secundario boton--peque" onClick={cerrarNota}>
           Ahora no
