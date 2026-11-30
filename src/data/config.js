@@ -22,7 +22,11 @@ export const CLAVES = {
   objetivos: 'mm:objetivos',
   pomodoro: 'mm:pomodoro',
   fichas: 'mm:fichas',
+  cierre: 'mm:cierre',
 };
+
+/** Cierre semanal automático: domingo (0) a las 21:00 se descarga la copia y se limpia lo viejo */
+export const CIERRE = { dia: 0, hora: 21 };
 
 export const MARCA = {
   nombre: 'Memoria Maestra',

@@ -4,11 +4,13 @@ import Pestanas from '../../components/ui/Pestanas.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import Pieza from '../../components/ui/Pieza.jsx';
 import { useAhora } from '../../hooks/useAhora.js';
+import AvisoSemanaVacia from './AvisoSemanaVacia.jsx';
 import Navegador from './Navegador.jsx';
 import { useDatosRango } from './useDatosRango.js';
 import { useRango } from './useRango.js';
 import VistaMes from './VistaMes.jsx';
 import VistaSemana from './VistaSemana.jsx';
+import VentanaCopias from './VentanaCopias.jsx';
 import styles from './EstadisticasPage.module.css';
 
 const VISTAS = [
@@ -37,7 +39,11 @@ export default function EstadisticasPage() {
           <Navegador titulo={rango.titulo} alCambiar={(paso) => setDesplazamiento((d) => d + paso)} puedeAvanzar={desplazamiento < 0} />
         </div>
       </Ventana>
+      {vista === 'semana' && desplazamiento === 0 && datos.total === 0 && (
+        <AvisoSemanaVacia alVerAnterior={() => setDesplazamiento(-1)} />
+      )}
       {vista === 'semana' ? <VistaSemana datos={datos} /> : <VistaMes datos={datos} />}
+      <VentanaCopias />
     </Pantalla>
   );
 }

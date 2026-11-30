@@ -1,0 +1,20 @@
+.aviso {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+  padding: var(--esp-4) var(--esp-5);
+  border-radius: var(--radio-l);
+  background: var(--sol-suave);
+  border: 1px solid var(--linea);
+}
+
+.aviso > div {
+  flex: 1 1 18rem;
+}
+
+.aviso p {
+  margin: var(--esp-1) 0 0;
+  color: var(--texto-suave);
+}

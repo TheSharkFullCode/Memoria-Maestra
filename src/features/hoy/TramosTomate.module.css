@@ -1,0 +1,49 @@
+.tramos {
+  display: grid;
+  gap: var(--esp-2);
+  width: min(100%, 22rem);
+}
+
+.guardando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  margin: 0;
+  color: var(--c-texto);
+}
+
+.punto {
+  width: var(--esp-3);
+  height: var(--esp-3);
+  border-radius: var(--radio-total);
+  background: var(--c-fuerte);
+}
+
+.vivo {
+  animation: latir 1.2s ease-in-out infinite;
+}
+
+.barra {
+  display: flex;
+  gap: 3px;
+  height: var(--esp-3);
+}
+
+.barra span {
+  border-radius: var(--radio-total);
+  background: var(--c-fuerte);
+  transition: flex-grow 1s linear;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-1) var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--c-texto);
+}

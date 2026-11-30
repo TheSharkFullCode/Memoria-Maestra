@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useScrollArriba } from '../../hooks/useScrollArriba.js';
+import AvisoCierre from './AvisoCierre.jsx';
 import Cabecera from './Cabecera.jsx';
 import Cargando from './Cargando.jsx';
 import Pie from './Pie.jsx';
@@ -21,6 +22,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Pie />
+      <AvisoCierre />
     </div>
   );
 }

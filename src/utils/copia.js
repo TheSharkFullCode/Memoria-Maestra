@@ -14,3 +14,10 @@ export function leerCopia(texto) {
   }
   return copia.datos;
 }
+
+/** Une lo que ya hay con lo de la copia sin repetir nada (no borra lo actual) */
+export function fusionar(actuales, nuevos, clave = 'id') {
+  const vistos = new Set(actuales.map((x) => x[clave]));
+  const anadidos = (nuevos ?? []).filter((x) => !vistos.has(x[clave]));
+  return [...actuales, ...anadidos].sort((a, b) => (a.inicio ?? 0) - (b.inicio ?? 0));
+}

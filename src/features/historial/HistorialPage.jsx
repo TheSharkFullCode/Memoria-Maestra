@@ -4,7 +4,7 @@ import Escena from '../../components/ui/Escena.jsx';
 import Pantalla from '../../components/ui/Pantalla.jsx';
 import Pieza from '../../components/ui/Pieza.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
-import CopiaSeguridad from './CopiaSeguridad.jsx';
+import CopiaSeguridad from '../../components/datos/CopiaSeguridad.jsx';
 import DiaHistorial from './DiaHistorial.jsx';
 import { useHistorial } from './useHistorial.js';
 

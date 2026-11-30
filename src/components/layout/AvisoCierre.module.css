@@ -1,0 +1,21 @@
+.aviso {
+  position: fixed;
+  right: var(--esp-4);
+  bottom: var(--esp-4);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  max-width: min(30rem, calc(100vw - 2rem));
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-left: 5px solid var(--menta);
+  box-shadow: var(--sombra-2);
+}
+
+.aviso p {
+  margin: 0;
+  flex: 1;
+}

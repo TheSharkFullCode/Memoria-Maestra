@@ -1,33 +1,29 @@
 import { useState } from 'react';
 import { useRegistro } from '../../hooks/useRegistro.js';
 import { leer } from '../../utils/almacen.js';
-import { crearCopia, leerCopia } from '../../utils/copia.js';
+import { crearCopia, fusionar, leerCopia } from '../../utils/copia.js';
+import { descargarArchivo, nombreCopia } from '../../utils/descarga.js';
 import styles from './CopiaSeguridad.module.css';
 
-/** Descarga todos tus datos en un archivo y recupéralos (por ejemplo, en otro ordenador) */
+/** Descarga tus datos en un archivo o recupera una copia (se suma a lo que ya hay, no borra nada) */
 export default function CopiaSeguridad() {
   const registro = useRegistro();
   const [mensaje, setMensaje] = useState('');
 
-  const descargar = () => {
-    const blob = new Blob([crearCopia(leer)], { type: 'application/json' });
-    const enlace = document.createElement('a');
-    enlace.href = URL.createObjectURL(blob);
-    enlace.download = `memoria-maestra-${new Date().toISOString().slice(0, 10)}.json`;
-    enlace.click();
-    URL.revokeObjectURL(enlace.href);
-  };
+  const descargar = () => descargarArchivo(crearCopia(leer), nombreCopia(Date.now()));
 
   const recuperar = async (evento) => {
     const archivo = evento.target.files?.[0];
+    evento.target.value = '';
     if (!archivo) return;
     try {
       const datos = leerCopia(await archivo.text());
-      registro.restaurarTomates(datos.tomates ?? []);
-      registro.restaurarConexion(datos.conexion ?? { activa: null, sesiones: [] });
-      registro.restaurarObjetivos(datos.objetivos ?? {});
-      registro.restaurarFichas(datos.fichas ?? []);
-      setMensaje('✅ Copia recuperada.');
+      const nuevos = fusionar(registro.tomates, datos.tomates).length - registro.tomates.length;
+      registro.restaurarTomates((t) => fusionar(t, datos.tomates));
+      registro.restaurarConexion((c) => ({ ...c, sesiones: fusionar(c.sesiones, datos.conexion?.sesiones, 'inicio') }));
+      registro.restaurarFichas((f) => fusionar(f, datos.fichas));
+      registro.restaurarObjetivos((o) => ({ ...datos.objetivos, ...o }));
+      setMensaje(`✅ Copia recuperada: ${nuevos} tomates añadidos.`);
     } catch (error) {
       setMensaje(`❌ ${error.message}`);
     }
@@ -35,7 +31,7 @@ export default function CopiaSeguridad() {
 
   return (
     <div className={styles.copia}>
-      <p className="nota">Tus datos se guardan en este navegador. Haz una copia de vez en cuando.</p>
+      <p className="nota">Recuperar suma la copia a lo que ya tienes: no borra ni repite nada.</p>
       <button type="button" className="boton boton--primario boton--peque" onClick={descargar}>
         ⬇ Descargar copia
       </button>

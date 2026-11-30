@@ -14,10 +14,10 @@
 .ciclo li {
   width: var(--esp-4);
   height: var(--esp-4);
-  border: 2px solid var(--coral);
+  border: 2px solid var(--c-fuerte);
   border-radius: var(--radio-total);
 }
 
 .ciclo .hecho {
-  background: var(--coral);
+  background: var(--c-fuerte);
 }

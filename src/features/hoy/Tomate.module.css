@@ -1,29 +1,30 @@
 .tomate {
   width: var(--ancho-tomate);
-  filter: drop-shadow(0 18px 24px rgb(214 40 57 / 0.25));
+  filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--c-fuerte) 30%, transparent));
 }
+
+/* El cuerpo toma el color del modo (data-color en RelojTomate) */
+.claro { stop-color: color-mix(in srgb, var(--c-fuerte) 55%, var(--blanco)); }
+.medio { stop-color: var(--c-fuerte); }
+.oscuro { stop-color: color-mix(in srgb, var(--c-fuerte) 70%, var(--texto)); }
+.claro, .medio, .oscuro { transition: stop-color 0.6s ease; }
 
 .pista {
   fill: none;
-  stroke: var(--coral-12);
+  stroke: var(--c-suave);
   stroke-width: 12;
 }
 
 .anillo {
   fill: none;
-  stroke: var(--coral);
+  stroke: var(--c-fuerte);
   stroke-width: 12;
   stroke-linecap: round;
   transition: stroke-dashoffset 1s linear;
 }
 
-.descanso .anillo {
-  stroke: var(--menta);
-}
-
-.descanso .pista {
-  stroke: var(--menta-12);
-}
+.descanso .anillo { stroke: var(--menta); }
+.descanso .pista { stroke: var(--menta-12); }
 
 .reloj {
   fill: var(--blanco);

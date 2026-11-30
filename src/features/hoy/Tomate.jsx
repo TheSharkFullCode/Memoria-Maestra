@@ -10,9 +10,9 @@ export default function Tomate({ progreso, reloj, rotulo, fase, enMarcha }) {
     <svg className={clases} viewBox="0 0 240 240" role="img" aria-label={`${rotulo}: quedan ${reloj}`}>
       <defs>
         <radialGradient id="cuerpo" cx=".35" cy=".35" r=".75">
-          <stop offset="0" stopColor="#ff8a7a" />
-          <stop offset=".55" stopColor="#ff5a5f" />
-          <stop offset="1" stopColor="#d62839" />
+          <stop className={styles.claro} offset="0" />
+          <stop className={styles.medio} offset=".55" />
+          <stop className={styles.oscuro} offset="1" />
         </radialGradient>
         <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#5ee6a8" />

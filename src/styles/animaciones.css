@@ -17,6 +17,13 @@
   }
 }
 
+/* Punto que late: algo se está grabando */
+@keyframes latir {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 .aparecer {
   animation: aparecer var(--duracion) ease-out both;
 }

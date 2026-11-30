@@ -29,7 +29,7 @@
 - [ ] Revisar los cambios y hacer `git push` a GitHub (el commit ya está hecho en tu PC)
 - [ ] Usarla una semana y ajustar los objetivos en la pantalla Semana
 - [ ] Crear tus primeras fichas (por ejemplo, el código fonético del capítulo 9)
-- [ ] Hacer una copia de seguridad cada semana (Historial → Descargar copia)
+- [x] Copia semanal: ahora es automática cada domingo a las 21:00
 
 ## Mejoras futuras (v2)
 - [ ] Sincronizar datos entre el móvil y el ordenador
@@ -42,3 +42,5 @@
 | Fecha | Versión | Qué se hizo |
 |---|---|---|
 | 26/11/2026 | v1.0 | Construcción completa de la web por NEXUS siguiendo `PLANTILLA_NUEVA_APP.md` |
+| 30/11/2026 | v1.1 | Aviso de semana vacía con atajo a la semana pasada · Recuperar copia sin borrar (fusiona) · Cierre semanal automático (domingo 21:00: descarga + limpieza) · 30 tests |
+| 30/11/2026 | v1.2 | El tomate se pinta del color del modo que mide ("Foco · Código") y debajo enseña en vivo dónde se guarda y cuánto lleva cada modo (`TramosTomate`) · 32 tests |
