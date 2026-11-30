@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | sin desplegar |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.5 · 30/11/2026 |
+| Versión actual | v1.7 · 30/11/2026 |
 | Estado | terminada (v1) |
 
 ## 2. De qué trata
@@ -63,7 +63,7 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 | 0 | `/` | `features/hoy/HoyPage` | Tomate gigante del color del modo que mide, "Guardando en…" con el reparto en vivo por modos, modos, materia, cierre, descanso, plan del día y frase |
 | 1 | `/semana` | `features/semana/SemanaPage` | La semana como juego: marcador (puntos, nivel), racha día a día, veredicto de hoy, vitrina de copas, objetivos y cifras; celebración al lograr algo |
 | 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes con ← →: barras por día, donut por modo, cifras, mapa de horas, calendario; aviso si la semana está vacía; tus copias |
-| 3 | `/historial` | `features/historial/HistorialPage` | Tomates día a día con sus notas; copia de seguridad |
+| 3 | `/historial` | `features/historial/HistorialPage` | Hoy sesión a sesión; días anteriores resumidos por importancia (Memorizar primero) con sesiones plegadas; copia de seguridad |
 | 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner: repaso de hoy, cajas y nuevas fichas |
 | 5 | `/libro` | `features/libro/LibroPage` | Índice de los 14 capítulos |
 | 6 | `/libro/:id` | `features/libro/CapituloPage` | Un capítulo, con navegación por pasos y flechas ← → |
@@ -106,7 +106,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal | Hoy, Semana, Estadísticas |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
-| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `NIVELES` | Reglas del juego de la semana | Semana |
+| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES` | Reglas del juego: puntos acumulados para siempre | Semana, Ritual |
 | `data/ritual.js` · `data/descanso.js` | ritual: `{ id, color, pieza, titulo, tiempo, texto, porque, auto?, enlace? }` · descanso: `{ pieza, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
 | `data/imagenes*.js` | `nombre → alt` | Catálogo de imágenes | Pieza, Escena |
 
@@ -119,6 +119,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
 | `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
 | `mm:celebrados` | claves de los logros ya celebrados (para no repetir la celebración) |
+| `mm:historico` | esfuerzo de las semanas ya cerradas `{ minutos, completos, dias, rituales, objetivos, hasta }`; el cierre lo suma antes de limpiar |
 | `mm:misfrases` | tus frases propias `[{ id, texto, creada }]` (empieza con la tuya del 30/11) |
 | `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
@@ -132,7 +133,8 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `useResumenSemana()` | progresos por modo, modo que toca, días restantes, cifras de hoy y de la semana | Hoy, Semana |
 | `useContenido.js` | `useModos`, `useCapitulos`, `useRitual`, `useMenu`, `useMarca`, `buscarModo`… | Pantallas |
 | `useAhora(ms)` | la hora actual, que se actualiza sola | Relojes y cálculos |
-| `useJuego()` | puntos (incluye +20 por ritual completo), nivel, racha, días, meta y veredicto de hoy, rituales y ritualHoy, frase del día | Semana, Ritual |
+| `useJuego()` | `total` y `semana` (esfuerzo), puntos acumulados y de la semana, nivel, racha, días, meta y veredicto de hoy, ritualHoy, frase | Semana, Ritual |
+| `useHistorico()` | almacén `mm:historico` (vive en RegistroProvider) | contexto |
 | `useMiRitual()` | pasos de hoy con `hecho`, cuántos, siguiente, tu porqué, semana de rituales, `marcar`, `escribir` | Ritual |
 | `useMisFrases()` | `misFrases`, `guardarFrase`, `borrarFrase` (vive en RegistroProvider) | Ritual, Hoy |
 | `useRitualDiario()` | almacén `mm:ritual` (vive en RegistroProvider) | contexto |

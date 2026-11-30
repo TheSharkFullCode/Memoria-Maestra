@@ -1,44 +1,37 @@
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .fila {
   display: grid;
+  align-content: start;
   gap: var(--esp-2);
-  padding: var(--esp-3) var(--esp-4);
+  padding: var(--esp-3);
+  border: var(--borde);
+  border-left: 4px solid var(--violeta-12);
   border-radius: var(--radio-m);
-  background: var(--fondo-suave);
+  background: var(--fondo);
 }
 
-.cabeza,
-.tramos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--esp-2);
-}
-
-.materia {
-  padding: 0 var(--esp-2);
-  border-radius: var(--radio-s);
-  background: var(--sol-suave);
-  font-size: var(--fs-peque);
-}
-
-.tramo {
-  padding: var(--esp-1) var(--esp-3);
-  border-radius: var(--radio-total);
-  background: var(--c-suave);
-  color: var(--c-texto);
-  font-size: var(--fs-peque);
-  font-weight: 600;
-}
-
-.nota {
-  font-size: var(--fs-peque);
-}
+.completo { border-left-color: var(--coral); }
+.cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-2); }
+.estado { font-size: 0.8rem; color: var(--texto-suave); }
+.materia { font-size: var(--fs-peque); font-weight: 600; }
+.nota { margin: 0; padding: var(--esp-2); border-radius: var(--radio-s); background: var(--violeta-12); font-size: var(--fs-peque); }
 
 .borrar {
   justify-self: end;
   border: 0;
   background: none;
-  color: var(--coral-texto);
-  font-size: var(--fs-peque);
+  color: var(--texto-suave);
+  font-size: 0.75rem;
   cursor: pointer;
 }
+
+.borrar:hover { color: var(--coral-texto); }

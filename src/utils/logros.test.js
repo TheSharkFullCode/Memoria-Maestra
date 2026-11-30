@@ -14,8 +14,9 @@ describe('logros', () => {
       cumplidos: [{ modo: { id: 'codigo', nombre: 'Código' }, objetivo: 15 }],
       veredicto: 'ganado',
       ritualHoy: true,
+      total: { minutos: 1300 },
       nivel: { numero: 2, nombre: 'Constante', pieza: 'fuego' },
     });
-    expect(logros.map((l) => l.clave)).toEqual(['obj:2026-11-30:codigo', 'dia:2026-12-1', 'ritual:2026-12-1', 'nivel:2026-11-30:2']);
+    expect(logros.map((l) => l.clave)).toEqual(['obj:2026-11-30:codigo', 'dia:2026-12-1', 'ritual:2026-12-1', 'horas:20', 'nivel:2']);
   });
 });

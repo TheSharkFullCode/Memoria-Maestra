@@ -43,7 +43,7 @@ export function diasMes(fecha) {
 }
 
 /** Clave única de un día en hora local, p. ej. "2026-1-5" */
-export function claveDia(fecha) {
-  const d = new Date(fecha);
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-}
+export const claveDia = (f, d = new Date(f)) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+/** El día (00:00) de una clave "2026-1-5" */
+export const diaDeClave = (clave) => new Date(...clave.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));

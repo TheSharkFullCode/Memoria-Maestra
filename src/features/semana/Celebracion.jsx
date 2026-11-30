@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import Pieza from '../../components/ui/Pieza.jsx';
 import { CLAVES } from '../../data/config.js';
 import { useLocalStorage } from '../../hooks/useLocalStorage.js';
+import { textoPuntos } from '../../utils/juego.js';
 import { crearLogros } from '../../utils/logros.js';
 import Confeti from './Confeti.jsx';
 import styles from './Celebracion.module.css';
@@ -25,7 +26,7 @@ export default function Celebracion({ juego }) {
         </span>
         <h2 id="titulo-logro">{logro.titulo}</h2>
         <p>{logro.texto}</p>
-        {logro.puntos && <p className={styles.puntos}>+{logro.puntos} puntos</p>}
+        {logro.puntos && <p className={styles.puntos}>{textoPuntos(logro.puntos)}</p>}
         <blockquote className={styles.frase}>
           «{juego.frase.texto}» <cite>— Brian Tracy</cite>
         </blockquote>

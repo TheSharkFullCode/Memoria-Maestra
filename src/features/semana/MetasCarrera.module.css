@@ -1,0 +1,32 @@
+.metas {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--esp-3);
+}
+
+.caja {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-1);
+  padding: var(--esp-4);
+  border: 2px solid var(--c-suave);
+  border-radius: var(--radio-m);
+  background: var(--c-suave);
+}
+
+.caja > :first-child { justify-self: start; }
+
+.valor {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--c-texto);
+}
+
+.horas .valor { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.semana { font-size: var(--fs-peque); font-weight: 700; color: var(--c-texto); }
+
+@container (width < 40rem) {
+  .metas { grid-template-columns: 1fr 1fr; }
+  .horas { grid-column: 1 / -1; }
+}

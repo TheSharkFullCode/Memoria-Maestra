@@ -26,6 +26,7 @@ export const CLAVES = {
   celebrados: 'mm:celebrados',
   ritual: 'mm:ritual',
   misFrases: 'mm:misfrases',
+  historico: 'mm:historico',
 };
 
 /** Cierre semanal automático: domingo (0) a las 21:00 se descarga la copia y se limpia lo viejo */

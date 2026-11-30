@@ -17,7 +17,7 @@ export default function RitualPage() {
       antetitulo="Tu ritual diario · 8 pasos, también sábado y domingo"
       titulo={ritual.completo ? 'Hoy lo has' : 'Hoy vas a'}
       destacado={ritual.completo ? 'dado todo' : 'ganar el día'}
-      entradilla="Marca cada paso al hacerlo. El tomate y tu porqué se marcan solos con tus datos. Ritual completo = +20 puntos en Semana."
+      entradilla="Marca cada paso al hacerlo. El tomate y tu porqué se marcan solos con tus datos. Ritual completo = +1 punto en tu marcador."
     >
       <Ventana titulo="Tu misión de hoy" color="naranja" ancha>
         <MisionHoy ritual={ritual} racha={juego.racha} veredicto={juego.veredicto} />

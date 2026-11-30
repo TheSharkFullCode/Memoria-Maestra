@@ -1,5 +1,5 @@
 /* El juego de la semana: racha, puntos, niveles y cómo va el día. Funciones puras. */
-import { MIN_DIA_ACTIVO, NIVELES, PUNTOS } from '../data/juego.js';
+import { MIN_DIA_ACTIVO, NIVELES } from '../data/juego.js';
 import { minutosPorDia } from './estadisticas.js';
 import { DIA_MS, diasSemana, inicioDia, sumarDias } from './fechas.js';
 
@@ -27,9 +27,8 @@ export function rachaActiva(tomates, ahora) {
   return total;
 }
 
-/** Puntos de la semana según las reglas de data/juego.js */
-export const puntosSemana = ({ minutos, completos, cumplidos, racha, rituales = 0 }) =>
-  Math.round(minutos * PUNTOS.minuto + completos * PUNTOS.tomate + cumplidos * PUNTOS.objetivo + (racha * PUNTOS.diaRacha + rituales * PUNTOS.ritual));
+/** «+1 punto» o «+5 puntos» */
+export const textoPuntos = (n) => `+${n} ${n === 1 ? 'punto' : 'puntos'}`;
 
 /** El nivel que da una puntuación, el siguiente y cuánto falta (progreso de 0 a 1) */
 export function nivel(puntos) {

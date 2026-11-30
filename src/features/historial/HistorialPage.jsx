@@ -1,37 +1,35 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import Escena from '../../components/ui/Escena.jsx';
 import Pantalla from '../../components/ui/Pantalla.jsx';
-import Pieza from '../../components/ui/Pieza.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import CopiaSeguridad from '../../components/datos/CopiaSeguridad.jsx';
-import DiaHistorial from './DiaHistorial.jsx';
+import DiaAnterior from './DiaAnterior.jsx';
+import HoyDetalle from './HoyDetalle.jsx';
 import { useHistorial } from './useHistorial.js';
 
-/** Todas tus sesiones, día a día, con lo que recordaste al cerrar cada tomate */
+/** Hoy con todo su detalle; los días anteriores, resumidos por orden de importancia */
 export default function HistorialPage() {
   const [limite, setLimite] = useState(7);
-  const { dias, hayMas } = useHistorial(limite);
+  const { hoy, anteriores, hayMas } = useHistorial(limite);
 
   return (
-    <Pantalla antetitulo="Historial" titulo="Tu diario de" destacado="tomates" entradilla="Cada sesión guardada: cuándo, a qué modo fue cada minuto y qué recordaste.">
-      <Ventana titulo="Día a día" color="coral">
-        {dias.length === 0 && (
-          <p className="nota">
-            <Pieza nombre="tomate-pomodoro" tam="sm" decorativa /> Aún no hay tomates. <Link to="/">Empieza el primero en Hoy</Link>.
-          </p>
-        )}
-        {dias.map((d) => (
-          <DiaHistorial key={d.clave} dia={d.dia} tomates={d.tomates} />
-        ))}
+    <Pantalla antetitulo="Historial" titulo="Tu diario de" destacado="tomates" entradilla="Hoy, sesión a sesión. Los días anteriores, resumidos: primero Memorizar, que es lo que entrena tu memoria.">
+      <Ventana titulo="Hoy, sesión a sesión" color="coral" ancha>
+        <HoyDetalle tomates={hoy.tomates} />
+      </Ventana>
+      <Ventana titulo="Días anteriores" color="violeta">
+        {anteriores.length === 0 && <p className="nota">Aquí aparecerá el resumen de cada día que estudies.</p>}
+        <ul className="lista-limpia">
+          {anteriores.map((d) => (
+            <DiaAnterior key={d.clave} dia={d.dia} tomates={d.tomates} />
+          ))}
+        </ul>
         {hayMas && (
-          <button type="button" className="boton boton--secundario" onClick={() => setLimite((l) => l + 14)}>
-            Ver más días
+          <button type="button" className="boton boton--secundario boton--peque" onClick={() => setLimite((l) => l + 7)}>
+            Ver 7 días más
           </button>
         )}
       </Ventana>
       <Ventana titulo="Copia de seguridad" color="azul">
-        <Escena nombre="escritorio-estudio" />
         <CopiaSeguridad />
       </Ventana>
     </Pantalla>

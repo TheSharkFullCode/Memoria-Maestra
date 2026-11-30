@@ -1,6 +1,7 @@
 import Pieza from '../../components/ui/Pieza.jsx';
 import { PUNTOS } from '../../data/juego.js';
 import { NOMBRES_DIAS } from '../../utils/fechas.js';
+import { textoPuntos } from '../../utils/juego.js';
 import styles from './SemanaRitual.module.css';
 
 /** Los 7 días de la semana: sol si completaste el ritual ese día */
@@ -9,7 +10,7 @@ export default function SemanaRitual({ semana, indiceHoy }) {
   return (
     <div className={styles.semana}>
       <p className={styles.titulo}>
-        Ritual completo <strong>{hechos}</strong> de 7 días esta semana · <b>+{hechos * PUNTOS.ritual} puntos</b>
+        Ritual completo <strong>{hechos}</strong> de 7 días esta semana · <b>{textoPuntos(hechos * PUNTOS.ritual)}</b>
       </p>
       <ol className={styles.dias}>
         {semana.map((completo, i) => {

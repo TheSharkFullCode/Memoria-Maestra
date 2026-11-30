@@ -1,19 +1,15 @@
 import { useMemo } from 'react';
+import { useAhora } from '../../hooks/useAhora.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
-import { claveDia } from '../../utils/fechas.js';
+import { agruparPorDia } from '../../utils/historial.js';
 
-/** Los tomates agrupados por día, del más reciente al más antiguo: [{ clave, dia, tomates }] */
+/** Hoy con todo su detalle y los días anteriores (hasta «limiteDias») para resumirlos */
 export function useHistorial(limiteDias) {
   const { tomates } = useRegistro();
+  const ahora = useAhora(60_000);
 
   return useMemo(() => {
-    const grupos = new Map();
-    for (const tomate of [...tomates].sort((a, b) => b.inicio - a.inicio)) {
-      const clave = claveDia(tomate.inicio);
-      if (!grupos.has(clave)) grupos.set(clave, { clave, dia: new Date(tomate.inicio), tomates: [] });
-      grupos.get(clave).tomates.push(tomate);
-    }
-    const todos = [...grupos.values()];
-    return { dias: todos.slice(0, limiteDias), hayMas: todos.length > limiteDias };
-  }, [tomates, limiteDias]);
+    const { hoy, anteriores } = agruparPorDia(tomates, ahora);
+    return { hoy, anteriores: anteriores.slice(0, limiteDias), hayMas: anteriores.length > limiteDias };
+  }, [tomates, ahora, limiteDias]);
 }

@@ -1,10 +1,13 @@
 import BarraProgreso from '../../components/ui/BarraProgreso.jsx';
 import Pieza from '../../components/ui/Pieza.jsx';
-import { PUNTOS } from '../../data/juego.js';
+import { META, PUNTOS } from '../../data/juego.js';
+import { formatearDecimal } from '../../utils/tiempo.js';
+import MetasCarrera from './MetasCarrera.jsx';
 import styles from './Marcador.module.css';
 
-/** Puntos de la semana, nivel y cuánto falta para el siguiente */
-export default function Marcador({ puntos, nivel }) {
+/** Tu carrera acumulada: nivel, puntos hacia 1000, horas hacia 500, días y lo que suma esta semana */
+export default function Marcador({ juego }) {
+  const { puntos, nivel } = juego;
   return (
     <div className={styles.marcador}>
       <div className={styles.nivel}>
@@ -15,19 +18,20 @@ export default function Marcador({ puntos, nivel }) {
         </div>
         <div className={styles.puntos}>
           <strong>{puntos}</strong>
-          <span>puntos esta semana</span>
+          <span>
+            de {META.puntos.toLocaleString('es-ES')} puntos · {formatearDecimal((puntos / META.puntos) * 100)} %
+          </span>
         </div>
       </div>
-      <BarraProgreso valor={nivel.progreso * 100} color="violeta" etiqueta="Progreso al siguiente nivel" />
+      <BarraProgreso valor={(puntos / META.puntos) * 100} color="violeta" etiqueta={`Camino a ${META.puntos} puntos`} />
       <p className="nota">
-        {nivel.siguiente
-          ? `Te faltan ${nivel.faltan} puntos para subir a ${nivel.siguiente.nombre}.`
-          : '¡Nivel máximo esta semana! Eres un Maestro.'}
+        {nivel.siguiente ? `Te faltan ${nivel.faltan} puntos para subir a ${nivel.siguiente.nombre}.` : '¡Has llegado a Maestro!'} Esta semana
+        llevas <b>+{juego.puntosSemana}</b>.
       </p>
+      <MetasCarrera total={juego.total} semana={juego.semana} />
       <p className={styles.reglas}>
-        Sumas <b>{PUNTOS.minuto} punto</b> por minuto de foco · <b>+{PUNTOS.tomate}</b> por tomate completo ·{' '}
-        <b>+{PUNTOS.objetivo}</b> por objetivo cumplido · <b>+{PUNTOS.diaRacha}</b> por día de racha ·{' '}
-        <b>+{PUNTOS.ritual}</b> por ritual completo
+        <b>1 punto</b> por cada {PUNTOS.bloque} min de foco (los minutos sueltos se suman) · <b>+{PUNTOS.diaFuego}</b> por día con fuego ·{' '}
+        <b>+{PUNTOS.ritual}</b> por ritual completo · <b>+{PUNTOS.objetivo}</b> por objetivo semanal cumplido. Nunca vuelven a 0.
       </p>
     </div>
   );

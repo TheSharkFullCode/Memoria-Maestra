@@ -1,14 +1,9 @@
 /* El ritual diario: qué pasos llevas hoy y qué días lo completaste. Funciones puras. */
 import { contarCompletos } from './estadisticas.js';
-import { claveDia, diasSemana, inicioDia, sumarDias } from './fechas.js';
+import { claveDia, diaDeClave, diasSemana, inicioDia, sumarDias } from './fechas.js';
 
 /** Solo se guardan los pasos de las últimas 2 semanas */
 const GUARDAR_DIAS = 14;
-
-const desdeClave = (clave) => {
-  const [a, m, d] = clave.split('-').map(Number);
-  return new Date(a, m - 1, d);
-};
 
 /** Los pasos que se marcan solos con datos reales de ese día */
 export const autoDelDia = (tomates, dia, delDia = {}) => ({
@@ -34,7 +29,7 @@ export const semanaRitual = (pasos, registro, tomates, lunes) =>
 /** Olvida los días de hace más de 2 semanas */
 export function recortar(registro, hoy) {
   const limite = +sumarDias(inicioDia(hoy), -GUARDAR_DIAS);
-  return Object.fromEntries(Object.entries(registro).filter(([clave]) => +desdeClave(clave) >= limite));
+  return Object.fromEntries(Object.entries(registro).filter(([clave]) => +diaDeClave(clave) >= limite));
 }
 
 /** Marca o desmarca un paso de un día */

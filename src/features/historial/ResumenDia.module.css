@@ -1,0 +1,14 @@
+.resumen { display: grid; gap: var(--esp-2); }
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-1) var(--esp-3);
+  margin: 0;
+  font-size: var(--fs-peque);
+  color: var(--texto-suave);
+}
+
+.cifras strong { font-family: var(--fuente-titulo); font-size: 1.25rem; color: var(--texto); }
+.cifras .grande { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--coral-texto); }

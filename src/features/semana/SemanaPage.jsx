@@ -21,10 +21,10 @@ export default function SemanaPage() {
       antetitulo={`Semana del ${desde} · quedan ${juego.diasRestantes} días, sábado y domingo incluidos`}
       titulo="Tu semana es"
       destacado="un juego"
-      entradilla="Cada minuto de foco suma puntos. Enciende el fuego cada día, gana las copas y sube de nivel."
+      entradilla="Tu marcador acumula toda tu carrera, no vuelve a 0. Cada 25 minutos de foco es 1 punto. Metas: 1000 puntos y 500 horas."
     >
-      <Ventana titulo="Tu marcador" color="violeta" ancha>
-        <Marcador puntos={juego.puntos} nivel={juego.nivel} />
+      <Ventana titulo="Tu carrera" color="violeta" ancha>
+        <Marcador juego={juego} />
         <RachaSemana dias={juego.dias} racha={juego.racha} />
       </Ventana>
       <Ventana titulo="Hoy" color="naranja">

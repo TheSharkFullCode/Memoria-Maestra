@@ -1,0 +1,22 @@
+.dia {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--radio-m);
+  background: var(--fondo-suave);
+}
+
+.fecha { margin: 0; font-size: var(--fs-texto); }
+.fecha::first-letter { text-transform: uppercase; }
+.notas { display: grid; gap: var(--esp-1); margin: 0; padding: 0; list-style: none; font-size: var(--fs-peque); }
+.notas li { padding: var(--esp-2); border-radius: var(--radio-s); background: var(--violeta-12); }
+
+.detalle summary {
+  inline-size: fit-content;
+  font-size: var(--fs-peque);
+  font-weight: 700;
+  color: var(--primario);
+  cursor: pointer;
+}
+
+.detalle[open] summary { margin-bottom: var(--esp-3); }

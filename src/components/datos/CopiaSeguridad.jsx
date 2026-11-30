@@ -24,6 +24,7 @@ export default function CopiaSeguridad() {
       registro.restaurarFichas((f) => fusionar(f, datos.fichas));
       registro.restaurarObjetivos((o) => ({ ...datos.objetivos, ...o }));
       registro.restaurarRitual((r) => ({ ...datos.ritual, ...r }));
+      registro.restaurarHistorico((h) => ((datos.historico?.hasta ?? 0) > h.hasta ? datos.historico : h));
       registro.restaurarMisFrases((f) => fusionar(f, datos.misFrases, 'texto'));
       setMensaje(`✅ Copia recuperada: ${nuevos} tomates añadidos.`);
     } catch (error) {

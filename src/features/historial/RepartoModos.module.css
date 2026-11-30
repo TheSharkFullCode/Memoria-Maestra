@@ -1,0 +1,22 @@
+.reparto { display: grid; gap: var(--esp-2); }
+
+.barra {
+  display: flex;
+  gap: 2px;
+  block-size: 0.6rem;
+  overflow: hidden;
+  border-radius: var(--radio-total);
+  background: var(--fondo-suave);
+}
+
+.barra span { background: var(--c-fuerte); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-2); margin: 0; padding: 0; list-style: none; }
+
+.chips li {
+  padding: 2px var(--esp-2);
+  border-radius: var(--radio-total);
+  background: var(--c-suave);
+  color: var(--c-texto);
+  font-size: 0.8rem;
+}

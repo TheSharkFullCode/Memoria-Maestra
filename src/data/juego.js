@@ -1,23 +1,28 @@
 /*
- * Reglas del juego de la semana. Para cambiar cuánto vale cada cosa, se toca solo aquí.
- * Los puntos se cuentan por semana (de lunes a domingo) y vuelven a 0 cada lunes.
+ * Reglas del juego. Los puntos se ACUMULAN para siempre (no vuelven a 0 cada lunes):
+ * tu marcador es tu carrera hacia programador. Para cambiar cuánto vale cada cosa, se toca solo aquí.
  */
 export const PUNTOS = {
-  minuto: 1, // cada minuto de foco, aunque el tomate quede a medias
-  tomate: 10, // extra por cada tomate completo de 25 minutos
-  objetivo: 50, // extra por cada objetivo semanal cumplido
-  diaRacha: 5, // extra por cada día seguido con fuego
-  ritual: 20, // extra por cada día con el ritual completo (los 8 pasos)
+  bloque: 25, // 1 punto por cada 25 minutos de foco (los minutos sueltos se van sumando)
+  diaFuego: 1, // +1 por cada día con al menos 5 minutos de foco
+  ritual: 1, // +1 por cada día con el ritual completo (los 8 pasos)
+  objetivo: 5, // +5 por cada objetivo semanal cumplido
 };
 
 /** Un día enciende el fuego de la racha con al menos estos minutos de foco */
 export const MIN_DIA_ACTIVO = 5;
 
-/** Niveles de la semana: desde cuántos puntos empieza cada uno */
+/** Tus dos grandes metas */
+export const META = { puntos: 1000, horas: 500 };
+
+/** Cada cuántas horas acumuladas se celebra un hito */
+export const HITO_HORAS = 10;
+
+/** Niveles según los puntos acumulados. Maestro = la meta de 1000 */
 export const NIVELES = [
   { desde: 0, nombre: 'Aprendiz', pieza: 'lapiz' },
-  { desde: 150, nombre: 'Constante', pieza: 'fuego' },
-  { desde: 400, nombre: 'Enfocado', pieza: 'cohete' },
-  { desde: 800, nombre: 'Imparable', pieza: 'trofeo' },
-  { desde: 1300, nombre: 'Maestro', pieza: 'birrete' },
+  { desde: 50, nombre: 'Constante', pieza: 'fuego' },
+  { desde: 150, nombre: 'Enfocado', pieza: 'cohete' },
+  { desde: 400, nombre: 'Imparable', pieza: 'trofeo' },
+  { desde: 1000, nombre: 'Maestro', pieza: 'birrete' },
 ];
