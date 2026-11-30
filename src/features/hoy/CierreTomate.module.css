@@ -29,3 +29,20 @@
   display: flex;
   gap: var(--esp-2);
 }
+
+.miFrase {
+  display: grid;
+  gap: var(--esp-1);
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  border-left: var(--grosor-acento) solid var(--rosa);
+  border-radius: var(--radio-s);
+  background: var(--fondo);
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--rosa-texto);
+  animation: saltar 0.5s ease-out both;
+}
+
+.miFrase span { font-family: inherit; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-suave); }

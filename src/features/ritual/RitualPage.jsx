@@ -2,11 +2,10 @@ import Pantalla from '../../components/ui/Pantalla.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import { useJuego } from '../../hooks/useJuego.js';
 import { useMiRitual } from '../../hooks/useMiRitual.js';
-import FraseDelDia from '../hoy/FraseDelDia.jsx';
 import Celebracion from '../semana/Celebracion.jsx';
+import ColumnaFrases from './ColumnaFrases.jsx';
 import MisionHoy from './MisionHoy.jsx';
 import PasoRitual from './PasoRitual.jsx';
-import TuPorque from './TuPorque.jsx';
 
 /** El ritual diario como misión: marcas cada paso, ves qué toca y completarlo suma puntos */
 export default function RitualPage() {
@@ -30,10 +29,7 @@ export default function RitualPage() {
           ))}
         </ol>
       </Ventana>
-      <Ventana titulo="Tu porqué de hoy" color="violeta">
-        <TuPorque porque={ritual.porque} alEscribir={ritual.escribir} />
-        <FraseDelDia />
-      </Ventana>
+      <ColumnaFrases porque={ritual.porque} alEscribir={ritual.escribir} />
       <Celebracion juego={juego} />
     </Pantalla>
   );

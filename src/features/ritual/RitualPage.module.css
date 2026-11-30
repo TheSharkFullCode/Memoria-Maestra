@@ -1,0 +1,1 @@
+.columna { display: grid; align-content: start; gap: var(--esp-5); min-width: 0; }

@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | sin desplegar |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.4 · 30/11/2026 |
+| Versión actual | v1.5 · 30/11/2026 |
 | Estado | terminada (v1) |
 
 ## 2. De qué trata
@@ -119,6 +119,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
 | `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
 | `mm:celebrados` | claves de los logros ya celebrados (para no repetir la celebración) |
+| `mm:misfrases` | tus frases propias `[{ id, texto, creada }]` (empieza con la tuya del 30/11) |
 | `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
 
@@ -133,6 +134,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `useAhora(ms)` | la hora actual, que se actualiza sola | Relojes y cálculos |
 | `useJuego()` | puntos (incluye +20 por ritual completo), nivel, racha, días, meta y veredicto de hoy, rituales y ritualHoy, frase del día | Semana, Ritual |
 | `useMiRitual()` | pasos de hoy con `hecho`, cuántos, siguiente, tu porqué, semana de rituales, `marcar`, `escribir` | Ritual |
+| `useMisFrases()` | `misFrases`, `guardarFrase`, `borrarFrase` (vive en RegistroProvider) | Ritual, Hoy |
 | `useRitualDiario()` | almacén `mm:ritual` (vive en RegistroProvider) | contexto |
 | `useCierreSemanal()` | cada domingo a las 21:00 (o al abrir la web después) descarga la copia y poda lo anterior a la semana pasada | `layout/AvisoCierre` |
 
