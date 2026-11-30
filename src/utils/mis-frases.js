@@ -1,5 +1,6 @@
 /* Tus propias frases: añadir sin repetir, quitar y elegir una al azar. Funciones puras. */
 import { MAX_FRASE } from '../data/mis-frases.js';
+import { inicioDia } from './fechas.js';
 
 const normal = (texto) => texto.trim().replace(/\s+/g, ' ').toLowerCase();
 
@@ -25,4 +26,11 @@ export function fraseAlAzar(lista, semilla) {
   if (lista.length === 0) return null;
   const numero = [...String(semilla)].reduce((suma, letra) => (suma * 31 + letra.charCodeAt(0)) >>> 0, 7);
   return lista[numero % lista.length];
+}
+
+/** Frases para el recordatorio: si hoy escribiste alguna, solo las tuyas; si no, las tuyas y las de Brian Tracy */
+export function poolRecordatorio(misFrases, frasesTracy, ahora) {
+  const propias = misFrases.map((f) => ({ id: f.id, texto: f.texto, autor: 'Tu frase' }));
+  if (misFrases.some((f) => f.creada >= +inicioDia(ahora))) return propias;
+  return [...propias, ...frasesTracy.map((f) => ({ id: f.texto, texto: f.texto, autor: 'Brian Tracy' }))];
 }

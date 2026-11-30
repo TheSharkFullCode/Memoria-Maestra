@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | sin desplegar |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.8 · 30/11/2026 |
+| Versión actual | v1.9 · 30/11/2026 |
 | Estado | terminada (v1) |
 
 ## 2. De qué trata
@@ -138,6 +138,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `useJuego()` | `total` y `semana` (esfuerzo), puntos acumulados y de la semana, nivel, racha, días, meta y veredicto de hoy, ritualHoy, frase | Semana, Ritual |
 | `useHistorico()` | almacén `mm:historico` (vive en RegistroProvider) | contexto |
 | `useMiRitual()` | pasos de hoy con `hecho`, cuántos, siguiente, tu porqué, semana de rituales, `marcar`, `escribir` | Ritual |
+| `useRecordatorio(tomateId?)` | la frase de recordatorio de un tomate (o del último cumplido); si hoy no escribiste frase, mezcla las de Brian Tracy | Hoy, Ritual |
 | `useMisFrases()` | `misFrases`, `guardarFrase`, `borrarFrase` (vive en RegistroProvider) | Ritual, Hoy |
 | `useRitualDiario()` | almacén `mm:ritual` (vive en RegistroProvider) | contexto |
 | `useCierreSemanal()` | cada domingo a las 21:00 (o al abrir la web después) descarga la copia y poda lo anterior a la semana pasada | `layout/AvisoCierre` |

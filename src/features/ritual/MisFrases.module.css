@@ -1,36 +1,40 @@
 .misFrases { display: grid; gap: var(--esp-3); }
 .misFrases p { margin: 0; }
-.nueva { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 
-.campo {
-  flex: 1 1 14rem;
-  padding: var(--esp-2) var(--esp-3);
-  border: 2px solid var(--rosa);
-  border-radius: var(--radio-m);
-  font: inherit;
-}
-
-.campo:focus-visible { outline: 3px solid var(--rosa-12); }
-
-.lista {
+.recordatorio {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: var(--esp-3);
+  gap: var(--esp-1);
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.frase {
-  display: flex;
-  gap: var(--esp-2);
-  align-items: start;
-  padding: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
   border-left: var(--grosor-acento) solid var(--rosa);
   border-radius: var(--radio-m);
   background: var(--rosa-12);
 }
 
-.frase blockquote { flex: 1; margin: 0; font-family: var(--fuente-titulo); font-size: var(--fs-h3); font-weight: 600; color: var(--rosa-texto); }
-.borrar { border: 0; background: none; color: var(--texto-suave); font-size: 1rem; cursor: pointer; }
-.borrar:hover { color: var(--rosa-texto); }
+.recordatorio figcaption { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rosa-texto); }
+.recordatorio blockquote { margin: 0; font-family: var(--fuente-titulo); font-size: var(--fs-texto); font-weight: 600; color: var(--rosa-texto); }
+
+.nueva { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.campo { flex: 1 1 12rem; padding: var(--esp-2) var(--esp-3); border: var(--borde); border-radius: var(--radio-m); font: inherit; font-size: var(--fs-peque); }
+.campo:focus-visible { outline: 3px solid var(--rosa-12); border-color: var(--rosa); }
+
+.listado { display: grid; gap: var(--esp-2); }
+.cuenta { font-size: var(--fs-peque); color: var(--texto-suave); }
+.cuenta b { color: var(--rosa-texto); }
+.lista { display: grid; gap: var(--esp-1); margin: 0; padding: 0; list-style: none; }
+
+.lista li {
+  display: flex;
+  gap: var(--esp-2);
+  align-items: start;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-s);
+  background: var(--fondo-suave);
+  font-size: var(--fs-peque);
+}
+
+.lista li span { flex: 1; }
+.lista button { border: 0; background: none; color: var(--texto-suave); cursor: pointer; }
+.lista button:hover { color: var(--rosa-texto); }
+.mas summary { font-size: var(--fs-peque); font-weight: 700; color: var(--primario); cursor: pointer; }
+.mas[open] summary { margin-bottom: var(--esp-2); }
