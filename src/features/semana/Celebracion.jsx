@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import Pieza from '../../components/ui/Pieza.jsx';
 import { CLAVES } from '../../data/config.js';
 import { useLocalStorage } from '../../hooks/useLocalStorage.js';
@@ -15,7 +16,7 @@ export default function Celebracion({ juego }) {
 
   const cerrar = () => setVistos((v) => [...v.slice(-100), logro.clave]);
 
-  return (
+  return createPortal(
     <div className={styles.fondo} role="dialog" aria-modal="true" aria-labelledby="titulo-logro" onKeyDown={(e) => e.key === 'Escape' && cerrar()}>
       <Confeti />
       <div className={styles.tarjeta}>
@@ -32,6 +33,7 @@ export default function Celebracion({ juego }) {
           ¡A por más! 💪
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -23,6 +23,7 @@ describe('juego de la semana', () => {
 
   it('puntos y niveles', () => {
     expect(puntosSemana({ minutos: 153, completos: 5, cumplidos: 1, racha: 2 })).toBe(153 + 50 + 50 + 10);
+    expect(puntosSemana({ minutos: 0, completos: 0, cumplidos: 0, racha: 0, rituales: 2 })).toBe(40);
     expect(nivel(0).nombre).toBe('Aprendiz');
     expect(nivel(263)).toMatchObject({ nombre: 'Constante', numero: 2, faltan: 137 });
     expect(nivel(5000).progreso).toBe(1);

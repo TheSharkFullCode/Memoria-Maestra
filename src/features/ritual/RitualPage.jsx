@@ -1,34 +1,40 @@
-import { Link } from 'react-router-dom';
-import Escena from '../../components/ui/Escena.jsx';
 import Pantalla from '../../components/ui/Pantalla.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
-import { useRitual } from '../../hooks/useContenido.js';
+import { useJuego } from '../../hooks/useJuego.js';
+import { useMiRitual } from '../../hooks/useMiRitual.js';
 import FraseDelDia from '../hoy/FraseDelDia.jsx';
+import Celebracion from '../semana/Celebracion.jsx';
+import MisionHoy from './MisionHoy.jsx';
 import PasoRitual from './PasoRitual.jsx';
+import TuPorque from './TuPorque.jsx';
 
-/** El ritual diario: qué hacer, en qué orden y cuánto tiempo */
+/** El ritual diario como misión: marcas cada paso, ves qué toca y completarlo suma puntos */
 export default function RitualPage() {
-  const pasos = useRitual();
+  const ritual = useMiRitual();
+  const juego = useJuego();
+
   return (
-    <Pantalla antetitulo="Tu ritual diario" titulo="Lo que debes hacer," destacado="paso a paso" entradilla="Los dos libros unidos al Pomodoro. Repítelo cada día, también el sábado y el domingo.">
-      <Ventana titulo="El ritual" color="naranja">
+    <Pantalla
+      antetitulo="Tu ritual diario · 8 pasos, también sábado y domingo"
+      titulo={ritual.completo ? 'Hoy lo has' : 'Hoy vas a'}
+      destacado={ritual.completo ? 'dado todo' : 'ganar el día'}
+      entradilla="Marca cada paso al hacerlo. El tomate y tu porqué se marcan solos con tus datos. Ritual completo = +20 puntos en Semana."
+    >
+      <Ventana titulo="Tu misión de hoy" color="naranja" ancha>
+        <MisionHoy ritual={ritual} racha={juego.racha} veredicto={juego.veredicto} />
+      </Ventana>
+      <Ventana titulo="El ritual, paso a paso" color="naranja">
         <ol className="lista-limpia">
-          {pasos.map((paso, i) => (
-            <PasoRitual key={paso.titulo} numero={i + 1} paso={paso} />
+          {ritual.pasos.map((paso, i) => (
+            <PasoRitual key={paso.id} numero={i + 1} paso={paso} alMarcar={ritual.marcar} />
           ))}
         </ol>
-        <Link to="/" className="boton boton--tomate">
-          ▶ Ir a mi tomate
-        </Link>
       </Ventana>
-      <Ventana titulo="¿Por qué funciona?" color="violeta">
-        <Escena nombre="bombilla-cerebro" />
-        <p>
-          Calentar y leer tu porqué te pone en buen estado. El tomate te obliga a una sola cosa. El cierre en hoja en
-          blanco y las fichas fijan lo aprendido. Y medirlo todo te dice la verdad sobre tu compromiso.
-        </p>
+      <Ventana titulo="Tu porqué de hoy" color="violeta">
+        <TuPorque porque={ritual.porque} alEscribir={ritual.escribir} />
         <FraseDelDia />
       </Ventana>
+      <Celebracion juego={juego} />
     </Pantalla>
   );
 }

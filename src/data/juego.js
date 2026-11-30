@@ -7,6 +7,7 @@ export const PUNTOS = {
   tomate: 10, // extra por cada tomate completo de 25 minutos
   objetivo: 50, // extra por cada objetivo semanal cumplido
   diaRacha: 5, // extra por cada día seguido con fuego
+  ritual: 20, // extra por cada día con el ritual completo (los 8 pasos)
 };
 
 /** Un día enciende el fuego de la racha con al menos estos minutos de foco */

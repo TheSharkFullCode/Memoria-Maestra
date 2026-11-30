@@ -26,7 +26,8 @@ export default function Marcador({ puntos, nivel }) {
       </p>
       <p className={styles.reglas}>
         Sumas <b>{PUNTOS.minuto} punto</b> por minuto de foco · <b>+{PUNTOS.tomate}</b> por tomate completo ·{' '}
-        <b>+{PUNTOS.objetivo}</b> por objetivo cumplido · <b>+{PUNTOS.diaRacha}</b> por día de racha
+        <b>+{PUNTOS.objetivo}</b> por objetivo cumplido · <b>+{PUNTOS.diaRacha}</b> por día de racha ·{' '}
+        <b>+{PUNTOS.ritual}</b> por ritual completo
       </p>
     </div>
   );

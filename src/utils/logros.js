@@ -2,7 +2,7 @@
 import { PUNTOS } from '../data/juego.js';
 import { claveDia } from './fechas.js';
 
-export function crearLogros({ cumplidos, veredicto, nivel, lunes, hoy }) {
+export function crearLogros({ cumplidos, veredicto, nivel, lunes, hoy, ritualHoy = false }) {
   const semana = claveDia(lunes);
   const logros = cumplidos.map((p) => ({
     clave: `obj:${semana}:${p.modo.id}`,
@@ -13,6 +13,15 @@ export function crearLogros({ cumplidos, veredicto, nivel, lunes, hoy }) {
   }));
   if (veredicto === 'ganado') {
     logros.push({ clave: `dia:${claveDia(hoy)}`, pieza: 'fuego', titulo: '¡Día ganado!', texto: 'Has cumplido la meta de foco de hoy. Tu racha arde.' });
+  }
+  if (ritualHoy) {
+    logros.push({
+      clave: `ritual:${claveDia(hoy)}`,
+      pieza: 'sol-amanecer',
+      titulo: '¡Ritual completo!',
+      texto: 'Has hecho los 8 pasos de hoy. Así se construye un programador.',
+      puntos: PUNTOS.ritual,
+    });
   }
   if (nivel.numero > 1) {
     logros.push({

@@ -28,8 +28,8 @@ export function rachaActiva(tomates, ahora) {
 }
 
 /** Puntos de la semana según las reglas de data/juego.js */
-export const puntosSemana = ({ minutos, completos, cumplidos, racha }) =>
-  Math.round(minutos * PUNTOS.minuto + completos * PUNTOS.tomate + cumplidos * PUNTOS.objetivo + racha * PUNTOS.diaRacha);
+export const puntosSemana = ({ minutos, completos, cumplidos, racha, rituales = 0 }) =>
+  Math.round(minutos * PUNTOS.minuto + completos * PUNTOS.tomate + cumplidos * PUNTOS.objetivo + (racha * PUNTOS.diaRacha + rituales * PUNTOS.ritual));
 
 /** El nivel que da una puntuación, el siguiente y cuánto falta (progreso de 0 a 1) */
 export function nivel(puntos) {

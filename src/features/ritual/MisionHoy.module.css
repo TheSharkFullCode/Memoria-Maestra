@@ -1,0 +1,28 @@
+.mision { display: grid; gap: var(--esp-4); }
+
+.cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-5);
+  align-items: center;
+}
+
+.texto { display: grid; flex: 1 1 18rem; gap: var(--esp-2); }
+.texto p { margin: 0; }
+.titulo { font-family: var(--fuente-titulo); font-size: var(--fs-h2); line-height: 1.1; color: var(--c-texto); }
+
+.racha {
+  display: flex;
+  gap: var(--esp-2);
+  align-items: center;
+  margin: 0;
+  padding: var(--esp-3);
+  border-radius: var(--radio-m);
+  background: var(--naranja-12);
+}
+
+.racha strong { font-family: var(--fuente-titulo); font-size: 1.4em; color: var(--naranja-texto); }
+
+@container (width < 30rem) {
+  .cabeza { justify-content: center; text-align: center; }
+}

@@ -1,0 +1,15 @@
+.anillo { position: relative; inline-size: 8.5rem; aspect-ratio: 1; flex-shrink: 0; }
+.anillo svg { inline-size: 100%; transform: rotate(-90deg); }
+.anillo circle { fill: none; stroke-width: 12; }
+.pista { stroke: var(--c-suave); }
+
+.relleno {
+  stroke: var(--c-fuerte);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.cifra { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
+.cifra strong { font-family: var(--fuente-titulo); font-size: 2.6rem; color: var(--c-texto); }
+.cifra span { font-size: var(--fs-peque); color: var(--texto-suave); }

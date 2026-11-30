@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | sin desplegar |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.3 · 30/11/2026 |
+| Versión actual | v1.4 · 30/11/2026 |
 | Estado | terminada (v1) |
 
 ## 2. De qué trata
@@ -67,7 +67,7 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 | 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner: repaso de hoy, cajas y nuevas fichas |
 | 5 | `/libro` | `features/libro/LibroPage` | Índice de los 14 capítulos |
 | 6 | `/libro/:id` | `features/libro/CapituloPage` | Un capítulo, con navegación por pasos y flechas ← → |
-| 7 | `/ritual` | `features/ritual/RitualPage` | El ritual diario en 8 pasos |
+| 7 | `/ritual` | `features/ritual/RitualPage` | El ritual como misión diaria: pasos que se marcan, anillo de progreso, siguiente paso, racha, días de ritual de la semana y tu porqué |
 | – | `*` | `pages/NoEncontrada` | 404 |
 
 - **Fuente de verdad del menú:** `src/data/menu.js`. **Del libro:** `src/data/libro/index.js`.
@@ -107,7 +107,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
 | `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `NIVELES` | Reglas del juego de la semana | Semana |
-| `data/ritual.js` · `data/descanso.js` | `{ pieza, titulo?, tiempo?, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
+| `data/ritual.js` · `data/descanso.js` | ritual: `{ id, color, pieza, titulo, tiempo, texto, porque, auto?, enlace? }` · descanso: `{ pieza, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
 | `data/imagenes*.js` | `nombre → alt` | Catálogo de imágenes | Pieza, Escena |
 
 **Datos guardados (localStorage):**
@@ -119,6 +119,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
 | `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
 | `mm:celebrados` | claves de los logros ya celebrados (para no repetir la celebración) |
+| `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
 
 ## 9. Servicios y estado
@@ -130,7 +131,9 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `useResumenSemana()` | progresos por modo, modo que toca, días restantes, cifras de hoy y de la semana | Hoy, Semana |
 | `useContenido.js` | `useModos`, `useCapitulos`, `useRitual`, `useMenu`, `useMarca`, `buscarModo`… | Pantallas |
 | `useAhora(ms)` | la hora actual, que se actualiza sola | Relojes y cálculos |
-| `useJuego()` | puntos, nivel, racha, días (fuego/triste/hoy/futuro), meta y veredicto de hoy, frase del día | Semana |
+| `useJuego()` | puntos (incluye +20 por ritual completo), nivel, racha, días, meta y veredicto de hoy, rituales y ritualHoy, frase del día | Semana, Ritual |
+| `useMiRitual()` | pasos de hoy con `hecho`, cuántos, siguiente, tu porqué, semana de rituales, `marcar`, `escribir` | Ritual |
+| `useRitualDiario()` | almacén `mm:ritual` (vive en RegistroProvider) | contexto |
 | `useCierreSemanal()` | cada domingo a las 21:00 (o al abrir la web después) descarga la copia y poda lo anterior a la semana pasada | `layout/AvisoCierre` |
 
 - El Pomodoro trabaja con **marcas de tiempo** (`finEn`), no con un contador: sigue bien aunque cambies

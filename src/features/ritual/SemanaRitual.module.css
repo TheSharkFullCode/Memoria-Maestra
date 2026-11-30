@@ -1,0 +1,28 @@
+.semana { display: grid; gap: var(--esp-2); }
+.titulo { margin: 0; font-size: var(--fs-peque); }
+.titulo strong { font-family: var(--fuente-titulo); font-size: 1.3em; color: var(--naranja-texto); }
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dias li {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-2) var(--esp-1);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  background: var(--fondo);
+}
+
+.nombre { font-size: 0.75rem; font-weight: 700; }
+.icono { display: grid; place-items: center; min-height: 1.75rem; font-weight: 700; color: var(--texto-suave); }
+.dias .sol { border-color: var(--naranja); background: var(--naranja-12); }
+.dias .hoy { border: 2px dashed var(--naranja); }
+.dias .perdido, .dias .futuro { opacity: 0.5; }

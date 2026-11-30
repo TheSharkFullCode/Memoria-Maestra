@@ -23,6 +23,7 @@ export default function CopiaSeguridad() {
       registro.restaurarConexion((c) => ({ ...c, sesiones: fusionar(c.sesiones, datos.conexion?.sesiones, 'inicio') }));
       registro.restaurarFichas((f) => fusionar(f, datos.fichas));
       registro.restaurarObjetivos((o) => ({ ...datos.objetivos, ...o }));
+      registro.restaurarRitual((r) => ({ ...datos.ritual, ...r }));
       setMensaje(`✅ Copia recuperada: ${nuevos} tomates añadidos.`);
     } catch (error) {
       setMensaje(`❌ ${error.message}`);

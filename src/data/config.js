@@ -24,6 +24,7 @@ export const CLAVES = {
   fichas: 'mm:fichas',
   cierre: 'mm:cierre',
   celebrados: 'mm:celebrados',
+  ritual: 'mm:ritual',
 };
 
 /** Cierre semanal automático: domingo (0) a las 21:00 se descarga la copia y se limpia lo viejo */

@@ -1,0 +1,14 @@
+.siguiente {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  align-items: center;
+  padding: var(--esp-3);
+  border: 2px solid var(--c-fuerte);
+  border-radius: var(--radio-m);
+  background: var(--c-suave);
+}
+
+.texto { display: grid; flex: 1 1 10rem; }
+.etiqueta { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-texto); }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
