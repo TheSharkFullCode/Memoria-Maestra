@@ -10,13 +10,13 @@ export default function FilaObjetivo({ progreso, alCambiar }) {
   const horas = formatearMinutos(objetivo * MIN_POR_TOMATE);
 
   return (
-    <li className={styles.fila} data-color={modo.color}>
+    <li className={`${styles.fila} ${cumplido ? styles.cumplida : ''}`} data-color={modo.color}>
       <Pieza nombre={modo.pieza} tam="sm" estilo="burbuja" color={modo.color} decorativa />
       <div className={styles.datos}>
         <div className={styles.cabeza}>
           <strong>{modo.nombre}</strong>
           <span className={cumplido ? styles.ok : styles.pendiente}>
-            {cumplido ? '✅ Objetivo conseguido' : '⏳ En camino'}
+            {cumplido ? '🏆 ¡Copa ganada!' : `⏳ Te faltan ${formatearDecimal(objetivo - hechos)} tomates`}
           </span>
         </div>
         <BarraProgreso valor={porcentaje} cumplida={cumplido} etiqueta={`${modo.nombre}: ${Math.round(porcentaje)} %`} />

@@ -1,0 +1,22 @@
+.confeti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confeti span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 3.6%);
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--violeta);
+  animation: caer calc(2.6s + var(--i) * 0.07s) linear calc(var(--i) * -0.17s) infinite;
+}
+
+.confeti span:nth-child(5n + 1) { background: var(--naranja); }
+.confeti span:nth-child(5n + 2) { background: var(--menta); }
+.confeti span:nth-child(5n + 3) { background: var(--rosa); }
+.confeti span:nth-child(5n + 4) { background: var(--sol); }

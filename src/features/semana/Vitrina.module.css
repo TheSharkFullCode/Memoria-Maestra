@@ -1,0 +1,40 @@
+.vitrina { display: grid; gap: var(--esp-3); }
+.titulo { margin: 0; font-size: var(--fs-h3); }
+.titulo strong { font-family: var(--fuente-titulo); color: var(--naranja-texto); font-size: 1.4em; }
+
+.copas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copas li {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-3) var(--esp-2);
+  border-radius: var(--radio-m);
+  text-align: center;
+  font-size: var(--fs-peque);
+  font-weight: 600;
+}
+
+.ganada {
+  background: var(--c-suave);
+  border: 2px solid var(--c-fuerte);
+  color: var(--c-texto);
+  animation: brillo 2.4s ease-in-out infinite;
+}
+
+.pendiente {
+  background: var(--fondo-suave);
+  border: var(--borde);
+  color: var(--texto-suave);
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+small { font-weight: 700; }

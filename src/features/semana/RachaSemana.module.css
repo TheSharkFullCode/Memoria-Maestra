@@ -1,0 +1,33 @@
+.racha { display: grid; gap: var(--esp-3); }
+.titulo { display: flex; align-items: center; gap: var(--esp-2); margin: 0; font-size: var(--fs-h3); }
+.titulo strong { font-family: var(--fuente-titulo); color: var(--naranja-texto); font-size: 1.6em; }
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dias li {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-2) var(--esp-1);
+  border-radius: var(--radio-m);
+  border: var(--borde);
+  background: var(--fondo);
+  text-align: center;
+}
+
+.nombre { font-size: var(--fs-peque); font-weight: 700; }
+.icono { display: grid; place-items: center; min-height: 2.25rem; font-size: 1.6rem; }
+.min { font-size: 0.75rem; color: var(--texto-suave); }
+
+.dias .fuego { background: var(--naranja-12); border-color: var(--naranja); }
+.dias .fuego .min { color: var(--naranja-texto); font-weight: 700; }
+.dias .triste { background: var(--fondo-suave); opacity: 0.75; }
+.dias .hoy { border: 2px dashed var(--naranja); }
+.dias .futuro { opacity: 0.5; }

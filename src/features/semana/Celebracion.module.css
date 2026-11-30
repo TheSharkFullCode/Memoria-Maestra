@@ -1,0 +1,45 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-4);
+  background: rgb(11 16 32 / 0.55);
+}
+
+.tarjeta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  width: min(100%, 30rem);
+  padding: var(--esp-6) var(--esp-5);
+  border-radius: var(--radio-l);
+  background: var(--fondo);
+  box-shadow: var(--sombra-2);
+  text-align: center;
+}
+
+.tarjeta h2 { margin: 0; font-size: var(--fs-h2); }
+.tarjeta p { margin: 0; }
+.copa { animation: saltar 0.7s ease-out both; }
+
+.puntos {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  background: var(--grad-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.frase {
+  margin: 0;
+  font-size: var(--fs-texto);
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+.frase cite { font-style: normal; font-weight: 600; }

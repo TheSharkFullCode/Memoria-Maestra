@@ -1,0 +1,50 @@
+.marcador {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.nivel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.etiqueta {
+  display: block;
+  font-size: var(--fs-peque);
+  font-weight: 700;
+  color: var(--violeta-texto);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h2);
+}
+
+.puntos {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+}
+
+.puntos strong {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+  background: var(--grad-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reglas {
+  margin: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-m);
+  background: var(--fondo-suave);
+  font-size: var(--fs-peque);
+  color: var(--texto-suave);
+}

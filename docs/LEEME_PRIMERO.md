@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | sin desplegar |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.2 · 30/11/2026 |
+| Versión actual | v1.3 · 30/11/2026 |
 | Estado | terminada (v1) |
 
 ## 2. De qué trata
@@ -61,7 +61,7 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 | # | Ruta | Componente | Qué muestra |
 |---|---|---|---|
 | 0 | `/` | `features/hoy/HoyPage` | Tomate gigante del color del modo que mide, "Guardando en…" con el reparto en vivo por modos, modos, materia, cierre, descanso, plan del día y frase |
-| 1 | `/semana` | `features/semana/SemanaPage` | Objetivos semanales por modo (conseguido o no) y cifras |
+| 1 | `/semana` | `features/semana/SemanaPage` | La semana como juego: marcador (puntos, nivel), racha día a día, veredicto de hoy, vitrina de copas, objetivos y cifras; celebración al lograr algo |
 | 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes con ← →: barras por día, donut por modo, cifras, mapa de horas, calendario; aviso si la semana está vacía; tus copias |
 | 3 | `/historial` | `features/historial/HistorialPage` | Tomates día a día con sus notas; copia de seguridad |
 | 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner: repaso de hoy, cajas y nuevas fichas |
@@ -106,6 +106,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal | Hoy, Semana, Estadísticas |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
+| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `NIVELES` | Reglas del juego de la semana | Semana |
 | `data/ritual.js` · `data/descanso.js` | `{ pieza, titulo?, tiempo?, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
 | `data/imagenes*.js` | `nombre → alt` | Catálogo de imágenes | Pieza, Escena |
 
@@ -117,6 +118,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:objetivos` | `{ [modoId]: tomates por semana }` (si falta, vale el de `modos.js`) |
 | `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
 | `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
+| `mm:celebrados` | claves de los logros ya celebrados (para no repetir la celebración) |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
 
 ## 9. Servicios y estado
@@ -128,6 +130,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `useResumenSemana()` | progresos por modo, modo que toca, días restantes, cifras de hoy y de la semana | Hoy, Semana |
 | `useContenido.js` | `useModos`, `useCapitulos`, `useRitual`, `useMenu`, `useMarca`, `buscarModo`… | Pantallas |
 | `useAhora(ms)` | la hora actual, que se actualiza sola | Relojes y cálculos |
+| `useJuego()` | puntos, nivel, racha, días (fuego/triste/hoy/futuro), meta y veredicto de hoy, frase del día | Semana |
 | `useCierreSemanal()` | cada domingo a las 21:00 (o al abrir la web después) descarga la copia y poda lo anterior a la semana pasada | `layout/AvisoCierre` |
 
 - El Pomodoro trabaja con **marcas de tiempo** (`finEn`), no con un contador: sigue bien aunque cambies

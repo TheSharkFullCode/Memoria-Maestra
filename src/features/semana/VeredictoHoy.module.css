@@ -1,0 +1,34 @@
+.veredicto {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--radio-l);
+  background: var(--c-suave);
+}
+
+.cabeza { display: flex; align-items: center; gap: var(--esp-4); }
+.cabeza p { margin: var(--esp-1) 0 0; }
+.cara { font-size: 3.5rem; line-height: 1; }
+
+.titulo {
+  font-family: var(--fuente-titulo);
+  font-size: var(--fs-h3);
+  color: var(--c-texto);
+}
+
+.frase {
+  margin: 0;
+  padding-left: var(--esp-3);
+  border-left: 4px solid var(--c-fuerte);
+  font-size: var(--fs-cita);
+  font-weight: 600;
+}
+
+.frase cite {
+  display: block;
+  margin-top: var(--esp-1);
+  font-size: var(--fs-peque);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
