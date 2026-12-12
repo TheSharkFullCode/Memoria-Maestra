@@ -13,7 +13,7 @@
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | Vercel (proyecto `memoria-maestra`; cada push a `main` la actualiza) |
 | Autor | Oscar Rodríguez |
-| Versión actual | v2 · 12/12/2026 (ver «v2 por fases» en `HOJA_DE_RUTA.md`) |
+| Versión actual | v2.1 · 12/12/2026 (ver «v2 por fases» y «v2.1» en `HOJA_DE_RUTA.md`) |
 | Estado | v2 en pruebas: nube (Supabase), asignaturas con horario, conexión medida, historial y fichas por temas |
 
 ## 2. De qué trata
@@ -227,7 +227,7 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 - La lógica de tramos (`utils/tramos.js`, `utils/pomodoro*.js`) sin actualizar sus tests.
 
 ## 16. Estado y pendientes
-- **Hecho:** v1 completa y v2 en 5 fases (ver `HOJA_DE_RUTA.md` → «v2 por fases»). 65 tests.
+- **Hecho:** v1 completa, v2 en 5 fases y v2.1 (mejoras visuales). 68 tests.
 - **Pendiente de Oscar:** probar la rama `v2-asignaturas-supabase` y unirla a `main` (pasos en `HOJA_DE_RUTA.md`).
 - **Mejoras futuras:** notificaciones del navegador, horario editable desde la web, sincronizar en vivo entre dos dispositivos abiertos a la vez.
 
