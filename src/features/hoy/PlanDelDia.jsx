@@ -9,7 +9,7 @@ import styles from './PlanDelDia.module.css';
 
 /** Lo que la web te dice que hagas ahora: el modo más atrasado de la semana */
 export default function PlanDelDia() {
-  const { toca, diasRestantes, completosHoy, minutosHoy } = useResumenSemana();
+  const { toca, diasRestantes, completosHoy, minutosHoy, conexionHoy } = useResumenSemana();
   const { estado, elegirModo } = usePomodoro();
 
   return (
@@ -17,6 +17,7 @@ export default function PlanDelDia() {
       <Rejilla min={8}>
         <Cifra pieza="tomate-pomodoro" valor={completosHoy} texto="tomates completos hoy" color="coral" />
         <Cifra pieza="cronometro" valor={formatearMinutos(minutosHoy)} texto="de foco hoy" color="azul" />
+        <Cifra pieza="portatil" valor={formatearMinutos(conexionHoy)} texto="conectado hoy" color="violeta" />
       </Rejilla>
       {toca ? (
         <div className={styles.toca} data-color={toca.modo.color}>

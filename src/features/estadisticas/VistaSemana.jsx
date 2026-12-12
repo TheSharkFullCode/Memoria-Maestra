@@ -10,7 +10,7 @@ export default function VistaSemana({ datos }) {
     <>
       <Ventana titulo="¿Qué día le dedicas más?" color="azul" ancha>
         <GraficoDias porDia={datos.porDia} />
-        <p className="nota">El sábado y el domingo van resaltados en amarillo.</p>
+        <p className="nota">Colores: foco por modo. Detrás, en gris: el tiempo conectado. Sábado y domingo en amarillo.</p>
       </Ventana>
       <Ventana titulo="¿A qué le dedicas más tiempo?" color="violeta">
         <GraficoModos porModo={datos.porModo} total={datos.total} />

@@ -8,10 +8,11 @@ const ALTO = 200;
 const ANCHO_BARRA = 56;
 const HUECO = 30;
 
-/** Barras apiladas: minutos de cada día de la semana, con un color por modo */
+/** Barras apiladas: foco de cada día por modo y, detrás en gris, el tiempo conectado */
 export default function GraficoDias({ porDia }) {
   const modos = useModos();
-  const maximo = Math.max(60, ...porDia.map((d) => d.total));
+  const maximo = Math.max(60, ...porDia.map((d) => Math.max(d.total, d.conexion ?? 0)));
+  const altoConexion = (m) => ((ALTO - 24) * m) / maximo;
 
   return (
     <svg className={styles.grafico} viewBox={`0 0 ${7 * (ANCHO_BARRA + HUECO)} ${ALTO + 50}`} role="img" aria-label="Minutos de foco por día de la semana">
@@ -21,6 +22,11 @@ export default function GraficoDias({ porDia }) {
         return (
           <g key={dia.dia.toISOString()}>
             {i >= 5 && <rect className={styles.finde} x={x - 8} y={0} width={ANCHO_BARRA + 16} height={ALTO} rx="10" />}
+            {dia.conexion > 0 && (
+              <rect className={styles.conexion} x={x - 4} y={ALTO - altoConexion(dia.conexion)} width={ANCHO_BARRA + 8} height={altoConexion(dia.conexion)} rx="8">
+                <title>{`Conectado: ${formatearMinutos(dia.conexion)}`}</title>
+              </rect>
+            )}
             {segmentos.map(({ modo, y, alto }) => (
               <rect key={modo.id} data-color={modo.color} className={styles.segmento} x={x} y={y} width={ANCHO_BARRA} height={alto} rx="6">
                 <title>{`${modo.nombre}: ${formatearMinutos(dia.porModo[modo.id])}`}</title>

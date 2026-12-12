@@ -1,19 +1,18 @@
 import Pantalla from '../../components/ui/Pantalla.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import { useJuego } from '../../hooks/useJuego.js';
-import { useRegistro } from '../../hooks/useRegistro.js';
 import Celebracion from './Celebracion.jsx';
-import FilaObjetivo from './FilaObjetivo.jsx';
+import ConexionSemana from './ConexionSemana.jsx';
 import Marcador from './Marcador.jsx';
 import RachaSemana from './RachaSemana.jsx';
 import ResumenSemana from './ResumenSemana.jsx';
+import VentanaObjetivos from './VentanaObjetivos.jsx';
 import VeredictoHoy from './VeredictoHoy.jsx';
 import Vitrina from './Vitrina.jsx';
 
 /** La semana como un juego: puntos, nivel, racha, copas y objetivos (lunes a domingo) */
 export default function SemanaPage() {
   const juego = useJuego();
-  const { cambiarObjetivo } = useRegistro();
   const desde = juego.lunes.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
 
   return (
@@ -33,16 +32,11 @@ export default function SemanaPage() {
       <Ventana titulo="Tu vitrina" color="menta">
         <Vitrina progresos={juego.progresos} />
       </Ventana>
-      <Ventana titulo="Tus objetivos" color="violeta">
-        <ul className="lista-limpia">
-          {juego.progresos.map((p) => (
-            <FilaObjetivo key={p.modo.id} progreso={p} alCambiar={cambiarObjetivo} />
-          ))}
-        </ul>
-      </Ventana>
+      <VentanaObjetivos progresos={juego.progresos} />
       <Ventana titulo="Tu semana en números" color="azul">
         <ResumenSemana />
       </Ventana>
+      <ConexionSemana />
       <Celebracion juego={juego} />
     </Pantalla>
   );

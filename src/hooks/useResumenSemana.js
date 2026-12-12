@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { contarCompletos, minutosPorModo, sumaMinutos } from '../utils/estadisticas.js';
+import { contarCompletos, minutosConexion, minutosPorModo, sumaMinutos } from '../utils/estadisticas.js';
 import { indiceDia, inicioDia, inicioSemana, sumarDias } from '../utils/fechas.js';
 import { modoQueToca, progresoObjetivos } from '../utils/objetivos.js';
 import { useAhora } from './useAhora.js';
@@ -8,7 +8,7 @@ import { useRegistro } from './useRegistro.js';
 
 /** Todo lo de esta semana (lunes a domingo) y de hoy: objetivos, progreso y qué modo toca */
 export function useResumenSemana() {
-  const { tomates, objetivos } = useRegistro();
+  const { tomates, objetivos, sesiones } = useRegistro();
   const modos = useModos();
   const ahora = useAhora(60_000);
 
@@ -28,6 +28,8 @@ export function useResumenSemana() {
       completosSemana: contarCompletos(tomates, lunes, finSemana),
       minutosHoy: sumaMinutos(minutosPorModo(tomates, hoy, manana)),
       completosHoy: contarCompletos(tomates, hoy, manana),
+      conexionHoy: minutosConexion(sesiones, hoy, manana, ahora),
+      conexionSemana: minutosConexion(sesiones, lunes, finSemana, ahora),
     };
-  }, [tomates, objetivos, modos, ahora]);
+  }, [tomates, objetivos, sesiones, modos, ahora]);
 }

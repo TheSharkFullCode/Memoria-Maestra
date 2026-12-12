@@ -47,6 +47,10 @@
   `hooks/useNube.js`, `hooks/useEstadoNube.js`, `components/nube/` (PuertaNube, Entrar, EstadoNube), `main.jsx`,
   `utils/almacen.js` (avisa de cada guardado y no reescribe si no cambia), `CopiaSeguridad.jsx`.
   El cierre semanal ya no poda: se quitaron `podar` (cierre.js) y `acumular` (esfuerzo.js) y sus tests.
+- [x] **Fase 2 · El tiempo conectado cuenta** — `utils/conexion.js` (`conexionPorDia`, `porcentajeFoco`);
+  `useResumenSemana` da `conexionHoy` y `conexionSemana`; Hoy (`PlanDelDia`): cifra «conectado hoy»;
+  Semana: ventana nueva `ConexionSemana` (cada día: conectado vs foco) y `VentanaObjetivos` sacada de `SemanaPage`;
+  Estadísticas: `useDatosRango` añade `conexion` a cada día y `GraficoDias` la pinta en gris detrás de cada barra.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |

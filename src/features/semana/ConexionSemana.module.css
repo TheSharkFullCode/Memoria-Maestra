@@ -1,0 +1,40 @@
+.fila {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--esp-1) var(--esp-3);
+  align-items: center;
+  padding-block: var(--esp-2);
+  border-bottom: var(--borde);
+}
+
+.fila > .nota {
+  grid-column: 2;
+}
+
+.dia {
+  font-family: var(--fuente-titulo);
+}
+
+.pista {
+  position: relative;
+  height: 0.9rem;
+  border-radius: var(--radio-total);
+  background: var(--fondo-suave);
+  overflow: hidden;
+}
+
+.conectado,
+.foco {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: var(--radio-total);
+}
+
+.conectado {
+  background: var(--violeta-12);
+}
+
+.foco {
+  background: var(--grad-frio);
+}

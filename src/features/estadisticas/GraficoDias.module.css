@@ -7,6 +7,10 @@
   fill: var(--c-fuerte);
 }
 
+.conexion {
+  fill: var(--linea);
+}
+
 .finde {
   fill: var(--sol-suave);
   opacity: 0.5;
