@@ -3,6 +3,7 @@ import { useRegistro } from '../../hooks/useRegistro.js';
 import { leer } from '../../utils/almacen.js';
 import { crearCopia, fusionar, leerCopia } from '../../utils/copia.js';
 import { descargarArchivo, nombreCopia } from '../../utils/descarga.js';
+import EstadoNube from '../nube/EstadoNube.jsx';
 import styles from './CopiaSeguridad.module.css';
 
 /** Descarga tus datos en un archivo o recupera una copia (se suma a lo que ya hay, no borra nada) */
@@ -34,7 +35,8 @@ export default function CopiaSeguridad() {
 
   return (
     <div className={styles.copia}>
-      <p className="nota">Recuperar suma la copia a lo que ya tienes: no borra ni repite nada.</p>
+      <EstadoNube />
+      <p className="nota">Recuperar suma la copia a lo que ya tienes (y la sube a la nube): no borra ni repite nada.</p>
       <button type="button" className="boton boton--primario boton--peque" onClick={descargar}>
         ⬇ Descargar copia
       </button>

@@ -33,12 +33,5 @@ export const sumarEsfuerzo = (a, b) => Object.fromEntries(Object.keys(VACIO).map
 export const puntosDe = (e) =>
   Math.floor(e.minutos / PUNTOS.bloque) + e.dias * PUNTOS.diaFuego + e.rituales * PUNTOS.ritual + e.objetivos * PUNTOS.objetivo;
 
-/** Antes del cierre semanal: guarda en el histórico lo que se va a borrar del navegador */
-export function acumular(historico, datos, limite) {
-  const hasta = historico.hasta ?? 0;
-  if (limite <= hasta) return historico;
-  return { ...sumarEsfuerzo(historico, contarEsfuerzo(datos, hasta, limite)), hasta: limite };
-}
-
-/** Tu carrera completa: lo del histórico más lo que aún está en el navegador */
+/** Tu carrera completa: el histórico antiguo (semanas ya cerradas antes de la v2) más todos los tomates guardados */
 export const esfuerzoTotal = (historico, datos) => sumarEsfuerzo(historico, contarEsfuerzo(datos, historico.hasta ?? 0));

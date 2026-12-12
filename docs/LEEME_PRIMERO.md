@@ -9,12 +9,12 @@
 | Campo | Valor |
 |---|---|
 | Nombre | Memoria Maestra |
-| Repo · rama | `TheSharkFullCode/Memoria-Maestra` · `main` |
+| Repo · rama | `TheSharkFullCode/Memoria-Maestra` · `main` (v2 en la rama `v2-asignaturas-supabase` hasta que Oscar la pruebe) |
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
-| URL publicada | sin desplegar |
+| URL publicada | Vercel (proyecto `memoria-maestra`; cada push a `main` la actualiza) |
 | Autor | Oscar Rodríguez |
-| Versión actual | v1.9 · 30/11/2026 |
-| Estado | terminada (v1) |
+| Versión actual | v2 · 12/12/2026 (ver «v2 por fases» en `HOJA_DE_RUTA.md`) |
+| Estado | v2 en pruebas: nube (Supabase), asignaturas con horario, conexión medida, historial y fichas por temas |
 
 ## 2. De qué trata
 - **Qué es, en una frase:** un Pomodoro que mide a qué dedicas cada minuto de estudio, con objetivos
@@ -28,7 +28,7 @@
   3. No existe la mala memoria: existe la memoria sin entrenar.
   4. Alternar modos: memorizar poco y todos los días; los fines de semana también cuentan.
 - **Tono de los textos:** cercano, español de España, tuteando, motivador sin exagerar.
-- **Lo que NO es:** no es una app de tareas ni un calendario; no tiene usuarios ni servidor.
+- **Lo que NO es:** no es una app de tareas ni un calendario. Tiene un solo usuario (Oscar) con login de Supabase; sin servidor propio.
 
 ## 3. Cómo arrancarla
 | Comando | Para qué |
@@ -126,6 +126,25 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
 
+### 8.1 La nube (Supabase) · desde la v2
+- **Proyecto:** `finanzas-oscar-apps` (compartido con Finanzas Pro y Pizarra Estelar). **Tabla:** `public.mm_almacen`
+  `(user_id uuid, clave text, valor jsonb, actualizado timestamptz)`, clave primaria `(user_id, clave)`, **RLS**: cada
+  usuario solo lee/crea/cambia/borra sus filas. Una fila por cada clave `mm:*` de la tabla de arriba.
+- **Config:** `src/data/nube.js` (URL + clave publicable, que es pública por diseño; no hace falta `.env` ni variables en Vercel).
+- **Sin librerías:** `utils/nube-api.js` habla con Auth y REST con `fetch` (no se puede tocar `package.json` desde NEXUS).
+- **Flujo:** `components/nube/PuertaNube` envuelve toda la app → `hooks/useNube` (`entrar` → `sincronizando` → `lista`).
+  1. Login con email y contraseña (el mismo usuario que Finanzas Pro). La sesión se guarda en `mm-nube:sesion` y el
+     token se renueva solo (`utils/nube-sesion.js`).
+  2. `utils/nube-sincronizar.js`: la **primera vez** descarga `memoria-maestra-antes-de-la-nube-AAAA-MM-DD.json` con
+     TODO; después baja la nube, **une** con lo local sin perder nada (`utils/nube-fusion.js`) y sube el resultado.
+  3. `utils/nube-cola.js`: cada `guardar()` de `utils/almacen.js` avisa a la cola, que sube las claves cambiadas
+     juntando 2 s; si falla, reintenta cada 30 s y al ocultar la pestaña.
+- **Estado visible:** `components/nube/EstadoNube` (en Historial → Copia de seguridad): guardado / guardando / sin conexión + Salir.
+- **Seguir sin nube:** botón en el login; la app funciona igual que la v1 con localStorage.
+- **Cierre semanal:** sigue descargando la copia cada domingo, pero **ya no borra nada** (el historial se conserva entero).
+  `mm:historico` guarda lo de las semanas que se borraron antes de la v2; `esfuerzoTotal` suma histórico + tomates posteriores a `hasta`.
+- **Ojo:** si usas dos dispositivos a la vez, al abrir se unen los datos; mientras están abiertos, gana el último que guarda.
+
 ## 9. Servicios y estado
 | Hook / contexto | Expone | Lo usan |
 |---|---|---|
@@ -190,7 +209,8 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 ## 14. Decisiones importantes (y por qué)
 - **CSS puro con tokens y CSS Modules** (sin Tailwind) → igual que *Mi Camino*, que es la referencia de diseño.
 - **Gráficos SVG propios** → sin librerías extra; los cálculos están en `utils/graficos.js`.
-- **localStorage** → sin servidor ni cuentas. Contrapartida: cada navegador tiene sus propios datos.
+- **v2: Supabase + localStorage** → localStorage sigue siendo la memoria rápida de la web y la nube es la copia de todo (ver 8.1).
+- **v1 (histórico): localStorage** → sin servidor ni cuentas. Contrapartida: cada navegador tiene sus propios datos.
   Por eso existe la copia de seguridad (Historial y Estadísticas) y el **cierre semanal automático**: cada domingo
   a las 21:00 se descarga `memoria-maestra-semana-AAAA-MM-DD.json` y el navegador guarda solo la semana pasada y la
   actual. **Recuperar** suma la copia a lo que ya hay (no borra ni duplica: tomates por `id`, sesiones por `inicio`).

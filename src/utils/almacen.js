@@ -1,4 +1,11 @@
 /* Lectura y escritura segura en localStorage (puede fallar en modo privado o sin espacio). */
+let oyente = null;
+
+/** Quien quiera enterarse de cada guardado (la cola que sube los cambios a la nube) */
+export const escucharGuardados = (funcion) => {
+  oyente = funcion;
+};
+
 export function leer(clave, porDefecto) {
   try {
     const texto = localStorage.getItem(clave);
@@ -10,10 +17,13 @@ export function leer(clave, porDefecto) {
 
 export function guardar(clave, valor) {
   try {
-    localStorage.setItem(clave, JSON.stringify(valor));
+    const texto = JSON.stringify(valor);
+    if (localStorage.getItem(clave) === texto) return;
+    localStorage.setItem(clave, texto);
   } catch {
     // Sin espacio o sin permiso: la app sigue funcionando en memoria.
   }
+  oyente?.(clave);
 }
 
 /** Identificador único para tomates y fichas */

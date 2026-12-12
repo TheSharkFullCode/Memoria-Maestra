@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acumular, contarEsfuerzo, esfuerzoTotal, puntosDe, VACIO } from './esfuerzo.js';
+import { contarEsfuerzo, esfuerzoTotal, puntosDe, VACIO } from './esfuerzo.js';
 
 const MIN = 60_000;
 const foco = (dia, minutos, modo = 'codigo') => {
@@ -22,13 +22,9 @@ describe('esfuerzo y puntos', () => {
     expect(puntosDe({ ...VACIO, minutos: 153, dias: 1 })).toBe(7);
   });
 
-  it('el cierre pasa lo viejo al histórico y el total no cuenta nada dos veces', () => {
-    const d = datos([foco(16, 50), foco(23, 25)]);
+  it('el total suma el histórico y solo cuenta los tomates posteriores a «hasta»', () => {
     const limite = +new Date(2026, 10, 23);
-    const historico = acumular({ ...VACIO, hasta: 0 }, d, limite);
-    expect(historico).toMatchObject({ minutos: 50, dias: 1, hasta: limite });
-    expect(acumular(historico, d, limite)).toBe(historico);
-    expect(esfuerzoTotal(historico, d).minutos).toBe(75);
-    expect(esfuerzoTotal(historico, datos([foco(23, 25)])).minutos).toBe(75);
+    const historico = { ...VACIO, minutos: 50, dias: 1, hasta: limite };
+    expect(esfuerzoTotal(historico, datos([foco(16, 50), foco(23, 25)])).minutos).toBe(75);
   });
 });

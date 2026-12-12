@@ -38,6 +38,16 @@
 - [ ] Objetivos por materia además de por modo
 - [ ] Desplegar en Netlify y añadirla al portfolio
 
+## v2 por fases (12/12/2026) · rama `v2-asignaturas-supabase`
+> Para retomar sin releer todo: cada fase es un commit y aquí pone qué archivos tocó. Los tests se pasan
+> **una sola vez al final** (fase 5). Oscar prueba la rama y, si va bien, hace `git push` y la une a `main`.
+
+- [x] **Fase 1 · Nube (Supabase) sin perder datos** — tabla `mm_almacen` con RLS; `data/nube.js`,
+  `utils/nube-api.js`, `nube-sesion.js`, `nube-datos.js`, `nube-fusion.js`, `nube-cola.js`, `nube-sincronizar.js`,
+  `hooks/useNube.js`, `hooks/useEstadoNube.js`, `components/nube/` (PuertaNube, Entrar, EstadoNube), `main.jsx`,
+  `utils/almacen.js` (avisa de cada guardado y no reescribe si no cambia), `CopiaSeguridad.jsx`.
+  El cierre semanal ya no poda: se quitaron `podar` (cierre.js) y `acumular` (esfuerzo.js) y sus tests.
+
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
 |---|---|---|

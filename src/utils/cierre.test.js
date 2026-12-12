@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { podar, tocaCierre, ultimoCierre } from './cierre.js';
+import { tocaCierre, ultimoCierre } from './cierre.js';
 
 const fecha = (texto) => +new Date(texto);
 const DOM_21 = fecha('2026-11-29T21:00:00');
@@ -18,12 +18,4 @@ describe('cierre semanal', () => {
     expect(tocaCierre(DOM_21, ahora)).toBe(false);
   });
 
-  it('se queda la semana que se cierra y la nueva; borra lo anterior', () => {
-    const viejo = { fin: fecha('2026-11-20T10:00:00') };
-    const domingo = { fin: fecha('2026-11-29T19:00:00') };
-    const abierta = { fin: null };
-    const { tomates, sesiones } = podar([viejo, domingo], [viejo, abierta], DOM_21);
-    expect(tomates).toEqual([domingo]);
-    expect(sesiones).toEqual([abierta]);
-  });
 });
