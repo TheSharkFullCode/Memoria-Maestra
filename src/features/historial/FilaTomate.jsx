@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useModos } from '../../hooks/useContenido.js';
+import { buscarAsignatura, useModos } from '../../hooks/useContenido.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
 import { reparto } from '../../utils/historial.js';
 import { formatearHora } from '../../utils/tiempo.js';
@@ -20,7 +20,9 @@ export default function FilaTomate({ tomate }) {
         </strong>
         <span className={styles.estado}>{tomate.completo ? '🍅 Completo' : '⏸ A medias'}</span>
       </div>
-      {tomate.materia && <span className={styles.materia}>{tomate.materia}</span>}
+      {(tomate.asignatura || tomate.materia) && (
+        <span className={styles.materia}>{[buscarAsignatura(tomate.asignatura)?.corto, tomate.materia].filter(Boolean).join(' · ')}</span>
+      )}
       <RepartoModos reparto={reparto([tomate], modos)} conBarra={false} />
       {tomate.nota && <p className={styles.nota}>📝 {tomate.nota}</p>}
       <button type="button" className={styles.borrar} onClick={() => (confirmar ? borrarTomate(tomate.id) : setConfirmar(true))}>

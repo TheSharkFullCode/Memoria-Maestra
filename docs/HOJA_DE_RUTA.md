@@ -58,6 +58,11 @@
   El tomate guarda `asignatura` (`utils/pomodoro.js`: `ESTADO_INICIAL.asignatura`, `elegirAsignatura`). Hoy:
   `SelectorAsignatura` (fichas con su tomate de color) y ventana `HorarioHoy` (hook `useHorarioHoy`). Semana:
   `VentanaAsignaturas` (un tomate por cada uno que pide el horario). Pieza nueva: `components/ui/TomateMini`.
+- [x] **Fase 4 · Historial útil (por asignaturas)** — `utils/historial-asignaturas.js` (`diaPorAsignaturas`: plan del
+  horario, hechos, minutos y apuntes de cada asignatura + «otras cosas»). `HistorialPage` rehecha: Hoy y días
+  anteriores con el mismo componente `DiaHistorial` (foco, 🍅, conexión, % en foco, horario X de Y) →
+  `AsignaturasDia` (tomates llenos/faltó, minutos, 📌 tarea y 📝 recuerdo) → `SesionesDia` (sesiones y reparto por modos,
+  plegadas; hoy abiertas). `FilaTomate` enseña la asignatura. Se borraron `DiaAnterior` y `HoyDetalle`.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |

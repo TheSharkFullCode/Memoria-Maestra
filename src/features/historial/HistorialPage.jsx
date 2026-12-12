@@ -2,25 +2,24 @@ import { useState } from 'react';
 import Pantalla from '../../components/ui/Pantalla.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import CopiaSeguridad from '../../components/datos/CopiaSeguridad.jsx';
-import DiaAnterior from './DiaAnterior.jsx';
-import HoyDetalle from './HoyDetalle.jsx';
+import DiaHistorial from './DiaHistorial.jsx';
 import { useHistorial } from './useHistorial.js';
 
-/** Hoy con todo su detalle; los días anteriores, resumidos por orden de importancia */
+/** Tu diario: cada día con sus asignaturas (horario cumplido o no), lo que apuntaste, la conexión y las sesiones */
 export default function HistorialPage() {
   const [limite, setLimite] = useState(7);
-  const { hoy, anteriores, hayMas } = useHistorial(limite);
+  const { hoy, anteriores, hayMas, sesiones, ahora } = useHistorial(limite);
 
   return (
-    <Pantalla antetitulo="Historial" titulo="Tu diario de" destacado="tomates" entradilla="Hoy, sesión a sesión. Los días anteriores, resumidos: primero Memorizar, que es lo que entrena tu memoria.">
-      <Ventana titulo="Hoy, sesión a sesión" color="coral" ancha>
-        <HoyDetalle tomates={hoy.tomates} />
+    <Pantalla antetitulo="Historial" titulo="Tu diario de" destacado="deberes" entradilla="Cada día, asignatura por asignatura: qué pedía tu horario, qué hiciste y qué apuntaste. Debajo, el tiempo conectado y las sesiones.">
+      <Ventana titulo="Hoy" color="coral" ancha>
+        <DiaHistorial dia={hoy.dia} tomates={hoy.tomates} sesiones={sesiones} ahora={ahora} hoy />
       </Ventana>
-      <Ventana titulo="Días anteriores" color="violeta">
-        {anteriores.length === 0 && <p className="nota">Aquí aparecerá el resumen de cada día que estudies.</p>}
+      <Ventana titulo="Días anteriores" color="violeta" ancha>
+        {anteriores.length === 0 && <p className="nota">Aquí aparecerá cada día que estudies.</p>}
         <ul className="lista-limpia">
           {anteriores.map((d) => (
-            <DiaAnterior key={d.clave} dia={d.dia} tomates={d.tomates} />
+            <DiaHistorial key={d.clave} dia={d.dia} tomates={d.tomates} sesiones={sesiones} ahora={ahora} />
           ))}
         </ul>
         {hayMas && (
@@ -29,7 +28,7 @@ export default function HistorialPage() {
           </button>
         )}
       </Ventana>
-      <Ventana titulo="Copia de seguridad" color="azul">
+      <Ventana titulo="Copia de seguridad y nube" color="azul">
         <CopiaSeguridad />
       </Ventana>
     </Pantalla>

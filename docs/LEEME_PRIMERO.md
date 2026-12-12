@@ -63,7 +63,7 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 | 0 | `/` | `features/hoy/HoyPage` | **Asignatura del tomate**, **horario de hoy hora a hora** con un tomate por asignatura, tomate gigante del color del modo que mide, "Guardando en…" con el reparto en vivo por modos, modos, materia, cierre, descanso, plan del día y frase |
 | 1 | `/semana` | `features/semana/SemanaPage` | La semana como juego: marcador (puntos, nivel), racha día a día, veredicto de hoy, vitrina de copas, objetivos y cifras, **conexión día a día**; celebración al lograr algo |
 | 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes con ← →: barras por día (con el tiempo conectado en gris detrás), donut por modo, cifras, mapa de horas, calendario; aviso si la semana está vacía; tus copias |
-| 3 | `/historial` | `features/historial/HistorialPage` | Hoy sesión a sesión; días anteriores resumidos por importancia (Memorizar primero) con sesiones plegadas; copia de seguridad |
+| 3 | `/historial` | `features/historial/HistorialPage` | Cada día (hoy y anteriores) por asignaturas: horario cumplido, tomates hechos/faltó, minutos, tarea y recuerdo; foco, conexión y sesiones plegadas; copia de seguridad y estado de la nube |
 | 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner: repaso de hoy, cajas y nuevas fichas |
 | 5 | `/libro` | `features/libro/LibroPage` | Índice de los 14 capítulos |
 | 6 | `/libro/:id` | `features/libro/CapituloPage` | Un capítulo, con navegación por pasos y flechas ← → |
