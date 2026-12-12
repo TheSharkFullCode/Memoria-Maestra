@@ -108,7 +108,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `data/horario.js` | `HORARIO[0-6] = [{ inicio, fin, tipo: 'tomate'|'clase'|'descanso', asignatura?, texto? }]` | El horario de cada día | Hoy, Semana, Historial |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
-| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES` | Reglas del juego: puntos acumulados para siempre | Semana, Ritual |
+| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES`, `COPAS` (niveles acumulados por modo) | Reglas del juego: puntos y copas acumulados para siempre | Semana, Ritual |
 | `data/ritual.js` · `data/descanso.js` | ritual: `{ id, color, pieza, titulo, tiempo, texto, porque, auto?, enlace? }` · descanso: `{ pieza, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
 | `data/imagenes*.js` | `nombre → alt` | Catálogo de imágenes | Pieza, Escena |
 
@@ -227,7 +227,7 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 - La lógica de tramos (`utils/tramos.js`, `utils/pomodoro*.js`) sin actualizar sus tests.
 
 ## 16. Estado y pendientes
-- **Hecho:** v1 completa, v2 en 5 fases y v2.1 (mejoras visuales). 68 tests.
+- **Hecho:** v1 completa, v2 en 5 fases y v2.1 (mejoras visuales). 71 tests.
 - **Pendiente de Oscar:** probar la rama `v2-asignaturas-supabase` y unirla a `main` (pasos en `HOJA_DE_RUTA.md`).
 - **Mejoras futuras:** notificaciones del navegador, horario editable desde la web, sincronizar en vivo entre dos dispositivos abiertos a la vez.
 

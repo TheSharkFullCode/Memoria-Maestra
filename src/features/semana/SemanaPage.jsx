@@ -32,7 +32,7 @@ export default function SemanaPage() {
         <VeredictoHoy veredicto={juego.veredicto} minutosHoy={juego.minutosHoy} metaDia={juego.metaDia} frase={juego.frase} />
       </Ventana>
       <Ventana titulo="Tu vitrina" color="menta">
-        <Vitrina progresos={juego.progresos} />
+        <Vitrina copas={juego.copas} />
       </Ventana>
       <VentanaObjetivos progresos={juego.progresos} />
       <Ventana titulo="Tu semana en números" color="azul">

@@ -2,15 +2,16 @@
 import { HITO_HORAS, PUNTOS } from '../data/juego.js';
 import { claveDia } from './fechas.js';
 
-export function crearLogros({ cumplidos, veredicto, nivel, lunes, hoy, ritualHoy = false, total }) {
-  const semana = claveDia(lunes);
-  const logros = cumplidos.map((p) => ({
-    clave: `obj:${semana}:${p.modo.id}`,
-    pieza: 'trofeo',
-    titulo: `¡Copa de ${p.modo.nombre}!`,
-    texto: `Has cumplido tus ${p.objetivo} tomates de la semana. Esta copa ya es tuya.`,
-    puntos: PUNTOS.objetivo,
-  }));
+export function crearLogros({ copas = [], veredicto, nivel, hoy, ritualHoy = false, total }) {
+  const logros = copas.flatMap((c) =>
+    c.ganadas.map((n) => ({
+      clave: `copa:${c.modo.id}:${n.id}`,
+      pieza: 'trofeo',
+      titulo: `${n.medalla} ¡Copa de ${n.nombre} en ${c.modo.nombre}!`,
+      texto: `Ya llevas ${n.tomates} tomates de ${c.modo.nombre} acumulados. Esta copa es tuya para siempre.`,
+      puntos: PUNTOS.objetivo,
+    })),
+  );
   if (veredicto === 'ganado') {
     logros.push({ clave: `dia:${claveDia(hoy)}`, pieza: 'fuego', titulo: '¡Día ganado!', texto: 'Has cumplido la meta de foco de hoy. Tu racha arde.' });
   }

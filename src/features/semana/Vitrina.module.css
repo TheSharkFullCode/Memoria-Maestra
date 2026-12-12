@@ -1,5 +1,5 @@
 .vitrina { display: grid; gap: var(--esp-3); }
-.titulo { margin: 0; font-size: var(--fs-h3); }
+.titulo { display: flex; align-items: center; gap: var(--esp-2); margin: 0; font-size: var(--fs-h3); }
 .titulo strong { font-family: var(--fuente-titulo); color: var(--naranja-texto); font-size: 1.4em; }
 .cerca { margin: 0; padding: var(--esp-3); border-radius: var(--radio-m); background: var(--c-suave); color: var(--c-texto); }
 
@@ -24,7 +24,9 @@
   text-align: center;
 }
 
-.ganada { border: 2px solid var(--c-fuerte); background: var(--c-suave); animation: brillo 2.4s ease-in-out infinite; }
+.ganada { border: 2px solid var(--c-fuerte); background: var(--c-suave); }
+.medallas { min-height: 1.3em; font-size: 1.1rem; letter-spacing: 2px; }
+.pendiente .medallas { color: var(--texto-suave); font-size: 0.75rem; }
 .pendiente { border: var(--borde); background: var(--fondo-suave); }
 .pendiente .copa { filter: grayscale(1); opacity: 0.45; }
 

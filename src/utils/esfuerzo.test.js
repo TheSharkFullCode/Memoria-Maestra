@@ -12,10 +12,13 @@ const MODOS = [{ id: 'codigo', objetivo: 2 }];
 const datos = (tomates, ritual = {}) => ({ tomates, ritual, pasos: PASOS, modos: MODOS, objetivos: {} });
 
 describe('esfuerzo y puntos', () => {
-  it('cuenta minutos, días con fuego, rituales y objetivos', () => {
+  it('cuenta minutos, días con fuego, rituales y copas acumuladas', () => {
     const e = contarEsfuerzo(datos([foco(23, 30), foco(24, 25), foco(25, 3)], { '2026-11-23': { hechos: ['a'] } }));
-    expect(e).toEqual({ minutos: 58, completos: 2, dias: 2, rituales: 1, objetivos: 1 });
-    expect(puntosDe(e)).toBe(2 + 2 + 1 + 5);
+    expect(e).toEqual({ minutos: 58, completos: 2, dias: 2, rituales: 1, objetivos: 0 });
+    expect(puntosDe(e)).toBe(2 + 2 + 1);
+    const bronce = contarEsfuerzo(datos([foco(23, 75), foco(24, 50)]));
+    expect(bronce.objetivos).toBe(1);
+    expect(puntosDe(bronce)).toBe(5 + 2 + 5);
   });
 
   it('153 minutos en un día son 6 puntos + 1 por el día', () => {

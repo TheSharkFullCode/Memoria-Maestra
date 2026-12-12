@@ -104,6 +104,12 @@
 - [x] **«¿Aprovechas el tiempo que te sientas?» (Semana)** — `ConexionSemana` rehecha: frase «de cada hora conectado, X min
   fueron foco», un anillo por día (verde ≥ 50 %, naranja ≥ 25 %, rojo menos) con «foco de conectado», hoy resaltado y aviso
   si un día pasa de 10 h conectado (conexión olvidada).
+- [x] **Copas acumuladas para siempre** — ya no dependen de la meta semanal ni vuelven a 0 cada lunes. `data/juego.js` →
+  `COPAS` (🥉 5 · 🥈 15 · 🥇 30 · 💎 60 · 👑 100 tomates acumulados por modo, contando también los minutos a medias).
+  `utils/copas.js` (`copasDeModo`, `copasAcumuladas`, `copasEntre`, `copaMasCerca`). `Vitrina` + `CopaModo`: medallas
+  ganadas, barra hacia la siguiente, «faltan X» y la copa más cerca. Cada copa se celebra una vez (`logros.js`, clave
+  `copa:<modo>:<nivel>`) y vale +5 puntos (`esfuerzo.objetivos` ahora cuenta copas). Las metas semanales quedan como
+  «Tu ritmo de la semana (guía)». 71 tests en verde, ESLint y build OK.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
@@ -117,6 +123,6 @@
 | 30/11/2026 | v1.6 | Puntos acumulados para siempre y más caros: 1 punto por cada 25 min de foco, +1 por día con fuego, +1 por ritual completo, +5 por objetivo (`utils/esfuerzo.js`). Metas de 1000 puntos y 500 horas, niveles hasta Maestro (1000), horas, días y tomates acumulados, hitos cada 10 h. El cierre semanal guarda el esfuerzo en `mm:historico` antes de limpiar · 48 tests |
 | 30/11/2026 | v1.7 | Historial ordenado: hoy con cada sesión en tarjetas compactas (tramos del mismo modo unidos y sin los de 0 min); días anteriores resumidos (total, tomates, recuerdos y reparto por modos en orden de importancia, Memorizar primero) con las sesiones plegadas; 7 días cada vez (`utils/historial.js`) · 51 tests |
 | 30/11/2026 | v1.8 | Reto de la frase: la frase cambia sola cada 3 h (`FRASE_HORAS`) o con «Otra frase»; 3 pasos (léela, escríbela sin mirar, reto cumplido) con % de acierto y palabras que faltaron; contador de frases memorizadas (`utils/reto-frase.js`). Tarjeta de tomate cumplido como reto: copa, reparto por modos, tu frase y «Último reto: ¿qué has aprendido?» · 54 tests |
-| 12/12/2026 | v2.1 | Asignaturas en columnas, conexión en 7 columnas, vitrina con lo que falta, historial en tarjetas con nota del día, favicon nuevo · 68 tests |
+| 12/12/2026 | v2.1 | Asignaturas en columnas, conexión con anillos de aprovechamiento, gráfico de días escalado al foco, copas acumuladas para siempre, historial en tarjetas con nota del día, favicon nuevo · 71 tests |
 | 12/12/2026 | v2.0 | Nube (Supabase), conexión medida, asignaturas con horario, historial por asignaturas y fichas por temas (5 fases, ver arriba) · 65 tests |
 | 30/11/2026 | v1.9 | Mis frases en armonía: un solo «Tu recordatorio» que cambia con cada tomate cumplido, lista compacta (3 a la vista y el resto plegadas) y, si hoy no escribiste frase, el recordatorio mezcla las tuyas con las de Brian Tracy (`poolRecordatorio`) · 55 tests |

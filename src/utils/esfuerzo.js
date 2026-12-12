@@ -1,29 +1,28 @@
-/* Tu esfuerzo medido: minutos, días con fuego, rituales y objetivos, y los puntos que valen. Funciones puras. */
+/* Tu esfuerzo medido: minutos, días con fuego, rituales y copas, y los puntos que valen. Funciones puras. */
 import { MIN_DIA_ACTIVO, PUNTOS } from '../data/juego.js';
+import { copasEntre } from './copas.js';
 import { minutosPorDia, minutosPorModo, sumaMinutos } from './estadisticas.js';
-import { diaDeClave, inicioDia, inicioSemana, sumarDias } from './fechas.js';
-import { progresoObjetivos } from './objetivos.js';
+import { diaDeClave, inicioDia } from './fechas.js';
 import { autoDelDia, estadoRitual } from './ritual.js';
 
 export const VACIO = { minutos: 0, completos: 0, dias: 0, rituales: 0, objetivos: 0 };
 const FIN = 8.64e15;
 const unicos = (fechas) => [...new Set(fechas.map((f) => +f))].map((n) => new Date(n));
 
-/** Todo el esfuerzo de los tomates que terminaron entre «desde» y «hasta» */
-export function contarEsfuerzo({ tomates, ritual, pasos, modos, objetivos }, desde = 0, hasta = FIN) {
+/**
+ * Todo el esfuerzo de los tomates que terminaron entre «desde» y «hasta».
+ * «objetivos» = copas acumuladas ganadas en ese tramo (el nombre se mantiene por compatibilidad con mm:historico).
+ */
+export function contarEsfuerzo({ tomates, ritual, pasos, modos }, desde = 0, hasta = FIN) {
   const lista = tomates.filter((t) => t.fin != null && t.fin >= desde && t.fin < hasta);
   const dias = minutosPorDia(lista, unicos(lista.map((t) => inicioDia(t.fin))));
-  const semanas = unicos(lista.map((t) => inicioSemana(t.fin)));
   const claves = Object.keys(ritual).filter((k) => +diaDeClave(k) >= desde && +diaDeClave(k) < hasta);
   return {
     minutos: sumaMinutos(minutosPorModo(lista, 0, FIN)),
     completos: lista.filter((t) => t.completo).length,
     dias: dias.filter((d) => d.total >= MIN_DIA_ACTIVO).length,
     rituales: claves.filter((k) => estadoRitual(pasos, ritual[k], autoDelDia(tomates, diaDeClave(k), ritual[k])).completo).length,
-    objetivos: semanas.reduce((n, lunes) => {
-      const minutos = minutosPorModo(tomates, lunes, sumarDias(lunes, 7));
-      return n + progresoObjetivos(modos, minutos, objetivos).filter((p) => p.cumplido && p.objetivo > 0).length;
-    }, 0),
+    objetivos: copasEntre(modos, tomates, desde, Math.min(hasta, FIN)),
   };
 }
 

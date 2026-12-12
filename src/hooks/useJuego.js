@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { MIN_POR_TOMATE } from '../data/config.js';
 import { FRASES } from '../data/frases.js';
+import { copasAcumuladas } from '../utils/copas.js';
 import { contarEsfuerzo, esfuerzoTotal, puntosDe } from '../utils/esfuerzo.js';
 import { indiceDia } from '../utils/fechas.js';
 import { diasRacha, fraseDelDia, nivel, rachaActiva, veredictoHoy } from '../utils/juego.js';
@@ -27,7 +28,7 @@ export function useJuego() {
     const metaDia = (resumen.progresos.reduce((s, p) => s + p.objetivo, 0) * MIN_POR_TOMATE) / 7;
     return {
       ...resumen,
-      cumplidos: resumen.progresos.filter((p) => p.cumplido && p.objetivo > 0),
+      copas: copasAcumuladas(modos, tomates),
       total,
       semana,
       puntos,

@@ -6,7 +6,7 @@ export const PUNTOS = {
   bloque: 25, // 1 punto por cada 25 minutos de foco (los minutos sueltos se van sumando)
   diaFuego: 1, // +1 por cada día con al menos 5 minutos de foco
   ritual: 1, // +1 por cada día con el ritual completo (los 8 pasos)
-  objetivo: 5, // +5 por cada objetivo semanal cumplido
+  objetivo: 5, // +5 por cada copa ganada (las copas se acumulan para siempre)
 };
 
 /** Un día enciende el fuego de la racha con al menos estos minutos de foco */
@@ -25,4 +25,16 @@ export const NIVELES = [
   { desde: 150, nombre: 'Enfocado', pieza: 'cohete' },
   { desde: 400, nombre: 'Imparable', pieza: 'trofeo' },
   { desde: 1000, nombre: 'Maestro', pieza: 'birrete' },
+];
+
+/**
+ * Copas por modo, ACUMULADAS para siempre: cuentan todos tus tomates de ese modo desde el primer día
+ * (también los parados a medias, por los minutos que duraron). Una copa ganada no se pierde nunca.
+ */
+export const COPAS = [
+  { id: 'bronce', nombre: 'Bronce', medalla: '🥉', tomates: 5 },
+  { id: 'plata', nombre: 'Plata', medalla: '🥈', tomates: 15 },
+  { id: 'oro', nombre: 'Oro', medalla: '🥇', tomates: 30 },
+  { id: 'diamante', nombre: 'Diamante', medalla: '💎', tomates: 60 },
+  { id: 'leyenda', nombre: 'Leyenda', medalla: '👑', tomates: 100 },
 ];
