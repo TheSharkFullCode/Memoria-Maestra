@@ -92,6 +92,10 @@
 - [x] **Vitrina con lo que falta** — comprobado con los datos reales que el cálculo es correcto (ninguna copa porque ningún
   modo llegó a su meta semanal). Ahora cada copa tiene barra, % y «faltan X», y arriba «la más cerca» con los minutos que
   faltan (`faltaObjetivo` en `utils/objetivos.js`).
+- [x] **Historial divertido** — `DiaHistorial` como tarjeta (varias por fila en Días anteriores): sello con la nota del
+  día (`utils/veredicto-dia.js`: Día redondo / Buen día / Algo es algo / Día de descanso, con su ilustración), anillo del
+  horario cumplido, foco en grande, `ChipsAsignaturas` (tomates por asignatura) y `DetalleDia` plegado (apuntes y
+  sesiones). Se borraron `AsignaturasDia` y `SesionesDia`.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
