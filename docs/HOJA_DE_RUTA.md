@@ -87,6 +87,8 @@
 - [x] **Asignaturas en columnas** — `VentanaAsignaturas` + `TarjetaAsignatura` (prioridad, icono, anillo % de la semana
   con `components/ui/AnilloProgreso`, tomates, «te faltan X», próximo tomate con `utils/proximo-tomate.js` y consejo de
   `data/asignaturas.js` → campo `consejo`).
+- [x] **Conexión en 7 columnas verticales** — `ConexionSemana` + `ColumnaConexion`: resumen de la semana arriba, columna =
+  conectado, degradado = foco, % abajo, hoy resaltado, sin scroll. Arreglado el fallo del texto palabra a palabra.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
