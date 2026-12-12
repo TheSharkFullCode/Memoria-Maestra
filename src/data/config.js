@@ -31,7 +31,7 @@ export const CLAVES = {
   retos: 'mm:retos',
 };
 
-/** Cierre semanal automático: domingo (0) a las 21:00 se descarga la copia y se limpia lo viejo */
+/** Copia semanal automática: domingo (0) a las 21:00 se descarga la copia (desde la v2 ya no se borra nada) */
 export const CIERRE = { dia: 0, hora: 21 };
 
 /** La frase del reto cambia sola cada estas horas (o cuando pulsas «Otra frase») */

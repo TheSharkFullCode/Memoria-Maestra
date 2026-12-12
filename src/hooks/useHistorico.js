@@ -5,7 +5,7 @@ import { useLocalStorage } from './useLocalStorage.js';
 
 /**
  * Tu esfuerzo de las semanas ya cerradas: { minutos, completos, dias, rituales, objetivos, hasta }.
- * El cierre semanal lo suma aquí antes de limpiar el navegador, así tus horas nunca se pierden.
+ * Guarda lo de las semanas que se borraron del navegador antes de la v2 (desde la v2 ya no se borra nada).
  */
 export function useHistorico() {
   const [historico, setHistorico] = useLocalStorage(CLAVES.historico, { ...VACIO, hasta: 0 });
