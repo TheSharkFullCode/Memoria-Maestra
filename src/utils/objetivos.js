@@ -25,3 +25,9 @@ export function ritmoDiario(progreso, diasRestantes) {
   const faltan = Math.max(0, progreso.objetivo - progreso.hechos);
   return diasRestantes > 0 ? faltan / diasRestantes : faltan;
 }
+
+/** Lo que falta para cumplir un objetivo: { tomates, minutos } */
+export function faltaObjetivo(progreso) {
+  const tomates = Math.max(0, progreso.objetivo - progreso.hechos);
+  return { tomates, minutos: tomates * MIN_POR_TOMATE };
+}

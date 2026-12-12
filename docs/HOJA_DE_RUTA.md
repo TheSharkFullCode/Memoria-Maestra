@@ -89,6 +89,9 @@
   `data/asignaturas.js` → campo `consejo`).
 - [x] **Conexión en 7 columnas verticales** — `ConexionSemana` + `ColumnaConexion`: resumen de la semana arriba, columna =
   conectado, degradado = foco, % abajo, hoy resaltado, sin scroll. Arreglado el fallo del texto palabra a palabra.
+- [x] **Vitrina con lo que falta** — comprobado con los datos reales que el cálculo es correcto (ninguna copa porque ningún
+  modo llegó a su meta semanal). Ahora cada copa tiene barra, % y «faltan X», y arriba «la más cerca» con los minutos que
+  faltan (`faltaObjetivo` en `utils/objetivos.js`).
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
