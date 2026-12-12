@@ -1,33 +1,27 @@
-import TomateMini from '../../components/ui/TomateMini.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import { useAsignaturas, useHorario } from '../../hooks/useContenido.js';
+import { useAhora } from '../../hooks/useAhora.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
 import { progresoAsignaturas } from '../../utils/asignaturas.js';
+import { proximoTomate } from '../../utils/proximo-tomate.js';
+import TarjetaAsignatura from './TarjetaAsignatura.jsx';
 import styles from './VentanaAsignaturas.module.css';
 
-/** Tus asignaturas de la semana: un tomate por cada uno que pide el horario (lleno = hecho) */
+/** Tus asignaturas en columnas: cómo vas, cuánto falta, cuándo toca la próxima y cómo estudiarla */
 export default function VentanaAsignaturas({ lunes }) {
   const { tomates } = useRegistro();
-  const progresos = progresoAsignaturas(useAsignaturas(), useHorario(), tomates, lunes);
+  const horario = useHorario();
+  const ahora = useAhora(60_000);
+  const progresos = progresoAsignaturas(useAsignaturas(), horario, tomates, lunes);
 
   return (
-    <Ventana titulo="Tus asignaturas (en orden de prioridad)" color="coral" ancha>
-      <ul className="lista-limpia">
-        {progresos.map(({ asignatura, hechos, objetivo }) => (
-          <li key={asignatura.id} className={styles.fila} data-color={asignatura.color}>
-            <strong className={styles.nombre}>{asignatura.nombre}</strong>
-            <span className={styles.tomates}>
-              {Array.from({ length: Math.max(objetivo, hechos) }, (_, i) => (
-                <TomateMini key={i} color={asignatura.color} hecho={i < hechos} />
-              ))}
-            </span>
-            <span className={hechos >= objetivo ? styles.ok : 'nota'}>
-              {hechos} de {objetivo} {hechos >= objetivo ? '✅' : ''}
-            </span>
-          </li>
+    <Ventana titulo="Tus asignaturas de la semana" color="coral" ancha>
+      <ol className={styles.rejilla}>
+        {progresos.map((p, i) => (
+          <TarjetaAsignatura key={p.asignatura.id} {...p} prioridad={i + 1} proximo={proximoTomate(horario, p.asignatura.id, ahora)} />
         ))}
-      </ul>
-      <p className="nota">Cada tomate cuenta para su asignatura si lo terminas entero (25 min) y la eliges antes de empezar.</p>
+      </ol>
+      <p className="nota">Cuenta cada tomate entero (25 min) si eliges la asignatura antes de empezar. Ordenadas por prioridad: la 1 primero.</p>
     </Ventana>
   );
 }

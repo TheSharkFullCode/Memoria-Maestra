@@ -83,6 +83,11 @@
 - [ ] Opcional: subir con «Recuperar copia» las copias semanales antiguas (`memoria-maestra-semana-*.json`) para tener el
   detalle de las semanas que se borraron antes de la v2 (sus puntos ya estaban en `mm:historico`; no se cuentan dos veces).
 
+## v2.1 mejoras visuales (12/12/2026) · rama `v2.1-mejoras-visuales`
+- [x] **Asignaturas en columnas** — `VentanaAsignaturas` + `TarjetaAsignatura` (prioridad, icono, anillo % de la semana
+  con `components/ui/AnilloProgreso`, tomates, «te faltan X», próximo tomate con `utils/proximo-tomate.js` y consejo de
+  `data/asignaturas.js` → campo `consejo`).
+
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
 |---|---|---|
