@@ -1,22 +1,19 @@
 import Pieza from '../../components/ui/Pieza.jsx';
-import { useAhora } from '../../hooks/useAhora.js';
 import { usePomodoro } from '../../hooks/usePomodoro.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
-import { inicioDia, sumarDias } from '../../utils/fechas.js';
 import { fichasDeHoy } from '../../utils/leitner.js';
 import TarjetaRepaso from './TarjetaRepaso.jsx';
 
-/** El repaso de hoy: va pasando las fichas que tocan, una a una */
-export default function RepasoFichas() {
-  const { fichas, responderFicha } = useRegistro();
+/** El repaso de hoy del tema elegido: va pasando las fichas que tocan, una a una */
+export default function RepasoFichas({ fichas, finHoy }) {
+  const { responderFicha } = useRegistro();
   const { estado, elegirModo } = usePomodoro();
-  const ahora = useAhora(60_000);
-  const pendientes = fichasDeHoy(fichas, sumarDias(inicioDia(ahora), 1));
+  const pendientes = fichasDeHoy(fichas, finHoy);
 
   return (
     <>
       <p className="nota">
-        {pendientes.length > 0 ? `Te tocan ${pendientes.length} fichas hoy.` : 'No tienes fichas pendientes hoy.'}
+        {pendientes.length > 0 ? `Te tocan ${pendientes.length} fichas hoy.` : 'No tienes fichas pendientes hoy en este tema.'}
         {estado.modo !== 'repasar' && (
           <>
             {' '}

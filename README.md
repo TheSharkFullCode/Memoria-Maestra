@@ -17,6 +17,15 @@
   <img src="docs/capturas/hoy.png" width="860" alt="Pantalla Hoy: el tomate gigante y tu plan del día" />
 </p>
 
+
+## 🚀 Novedades de la v2
+
+- ☁️ **Tus datos en la nube** (Supabase, con login): nada se pierde y se ven en cualquier dispositivo.
+- 📅 **Asignaturas con horario**: Fundamentos, Cascada, Deberes JS y Esqueleto, cada una con su tomate de color y su hora.
+- 💻 **El tiempo conectado cuenta**: se ve en Hoy, en la Semana día a día y en las Estadísticas.
+- 📖 **Historial por asignaturas**: qué pedía el horario, qué hiciste y lo que apuntaste.
+- 🗂️ **Fichas por temas**: cada asignatura tiene sus fichas y su repaso.
+
 ## ✨ Qué es
 
 Un **cuaderno de estudio inteligente**. Pulsas el tomate, estudias 25 minutos sin distracciones y la web

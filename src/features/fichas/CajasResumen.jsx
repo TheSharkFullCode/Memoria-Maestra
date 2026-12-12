@@ -1,12 +1,10 @@
-import { useRegistro } from '../../hooks/useRegistro.js';
 import { contarPorCaja } from '../../utils/leitner.js';
 import styles from './CajasResumen.module.css';
 
 const COLORES = ['coral', 'naranja', 'violeta', 'menta', 'azul', 'rosa'];
 
 /** Cuántas fichas hay en cada caja (y cuántas ya están aprendidas) */
-export default function CajasResumen() {
-  const { fichas } = useRegistro();
+export default function CajasResumen({ fichas }) {
   const cuentas = contarPorCaja(fichas);
 
   return (

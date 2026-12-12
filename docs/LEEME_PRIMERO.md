@@ -64,7 +64,7 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 | 1 | `/semana` | `features/semana/SemanaPage` | La semana como juego: marcador (puntos, nivel), racha día a día, veredicto de hoy, vitrina de copas, objetivos y cifras, **conexión día a día**; celebración al lograr algo |
 | 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes con ← →: barras por día (con el tiempo conectado en gris detrás), donut por modo, cifras, mapa de horas, calendario; aviso si la semana está vacía; tus copias |
 | 3 | `/historial` | `features/historial/HistorialPage` | Cada día (hoy y anteriores) por asignaturas: horario cumplido, tomates hechos/faltó, minutos, tarea y recuerdo; foco, conexión y sesiones plegadas; copia de seguridad y estado de la nube |
-| 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner: repaso de hoy, cajas y nuevas fichas |
+| 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner **por temas** (pestañas por asignatura + General): repaso de hoy, cajas, nuevas fichas y lista del tema |
 | 5 | `/libro` | `features/libro/LibroPage` | Índice de los 14 capítulos |
 | 6 | `/libro/:id` | `features/libro/CapituloPage` | Un capítulo, con navegación por pasos y flechas ← → |
 | 7 | `/ritual` | `features/ritual/RitualPage` | El ritual como misión diaria: pasos que se marcan, anillo de progreso, siguiente paso, racha, días de ritual de la semana y tu porqué |
@@ -118,7 +118,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:tomates` | `[{ id, inicio, fin, completo, materia, asignatura, nota, tramos: [{ modo, inicio, fin }] }]` (`asignatura` = id de `data/asignaturas.js` o `''`) |
 | `mm:conexion` | `{ activa: timestamp | null, sesiones: [{ inicio, fin }] }` |
 | `mm:objetivos` | `{ [modoId]: tomates por semana }` (si falta, vale el de `modos.js`) |
-| `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
+| `mm:fichas` | `[{ id, pregunta, respuesta, truco, tema, caja (1-6), proxima, creada }]` (`tema` = id de asignatura o `general`) |
 | `mm:pomodoro` | estado del temporizador (fase, finEn, restante, modo, materia, tomate en curso, ciclo…) |
 | `mm:celebrados` | claves de los logros ya celebrados (para no repetir la celebración) |
 | `mm:historico` | esfuerzo de las semanas ya cerradas `{ minutos, completos, dias, rituales, objetivos, hasta }`; el cierre lo suma antes de limpiar |
@@ -227,9 +227,9 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 - La lógica de tramos (`utils/tramos.js`, `utils/pomodoro*.js`) sin actualizar sus tests.
 
 ## 16. Estado y pendientes
-- **Hecho:** v1 completa (ver `HOJA_DE_RUTA.md`).
-- **Pendiente de Oscar:** probarla una semana, ajustar objetivos y hacer `git push`.
-- **Mejoras futuras:** sincronizar datos entre móvil y PC, notificaciones del navegador, desplegar en Netlify.
+- **Hecho:** v1 completa y v2 en 5 fases (ver `HOJA_DE_RUTA.md` → «v2 por fases»). 65 tests.
+- **Pendiente de Oscar:** probar la rama `v2-asignaturas-supabase` y unirla a `main` (pasos en `HOJA_DE_RUTA.md`).
+- **Mejoras futuras:** notificaciones del navegador, horario editable desde la web, sincronizar en vivo entre dos dispositivos abiertos a la vez.
 
 ## 17. Documentos relacionados
 - `docs/ARQUITECTURA.md` — detalle archivo por archivo.

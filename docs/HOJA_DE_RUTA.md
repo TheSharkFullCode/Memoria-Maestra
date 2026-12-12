@@ -63,6 +63,20 @@
   anteriores con el mismo componente `DiaHistorial` (foco, 🍅, conexión, % en foco, horario X de Y) →
   `AsignaturasDia` (tomates llenos/faltó, minutos, 📌 tarea y 📝 recuerdo) → `SesionesDia` (sesiones y reparto por modos,
   plegadas; hoy abiertas). `FilaTomate` enseña la asignatura. Se borraron `DiaAnterior` y `HoyDetalle`.
+- [x] **Fase 5 · Fichas por temas + revisión final** — la ficha guarda `tema` (`utils/leitner.js`; las antiguas van a
+  «General»); `utils/fichas-temas.js` y `features/fichas/useFichasTema.js`; `FichasPage` con pestañas Todas / Fundamentos /
+  Cascada / Deberes JS / Esqueleto / General (con cuántas tocan hoy); repaso, cajas y lista filtrados por tema; `NuevaFicha`
+  con selector de tema. **Revisión única al final:** 65 tests en verde (nuevos: nube-fusion, asignaturas,
+  historial-asignaturas, fichas-conexion), ESLint sin errores, build OK, ningún archivo de más de 50 líneas.
+  Upsert con RLS probado en la base de datos (dentro de una transacción que se deshizo).
+
+### Pendiente de Oscar (v2)
+- [ ] `git push -u origin v2-asignaturas-supabase` → Vercel crea una vista previa de la rama → probarla.
+- [ ] Al entrar por primera vez se descarga `memoria-maestra-antes-de-la-nube-AAAA-MM-DD.json`: guárdalo.
+- [ ] Hacerlo en el navegador donde están tus datos (Edge con la web de Vercel); después, en cualquier otro dispositivo.
+- [ ] Si va bien: `git checkout main`, `git merge v2-asignaturas-supabase`, `git push`.
+- [ ] Opcional: subir con «Recuperar copia» las copias semanales antiguas (`memoria-maestra-semana-*.json`) para tener el
+  detalle de las semanas que se borraron antes de la v2 (sus puntos ya estaban en `mm:historico`; no se cuentan dos veces).
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
@@ -76,4 +90,5 @@
 | 30/11/2026 | v1.6 | Puntos acumulados para siempre y más caros: 1 punto por cada 25 min de foco, +1 por día con fuego, +1 por ritual completo, +5 por objetivo (`utils/esfuerzo.js`). Metas de 1000 puntos y 500 horas, niveles hasta Maestro (1000), horas, días y tomates acumulados, hitos cada 10 h. El cierre semanal guarda el esfuerzo en `mm:historico` antes de limpiar · 48 tests |
 | 30/11/2026 | v1.7 | Historial ordenado: hoy con cada sesión en tarjetas compactas (tramos del mismo modo unidos y sin los de 0 min); días anteriores resumidos (total, tomates, recuerdos y reparto por modos en orden de importancia, Memorizar primero) con las sesiones plegadas; 7 días cada vez (`utils/historial.js`) · 51 tests |
 | 30/11/2026 | v1.8 | Reto de la frase: la frase cambia sola cada 3 h (`FRASE_HORAS`) o con «Otra frase»; 3 pasos (léela, escríbela sin mirar, reto cumplido) con % de acierto y palabras que faltaron; contador de frases memorizadas (`utils/reto-frase.js`). Tarjeta de tomate cumplido como reto: copa, reparto por modos, tu frase y «Último reto: ¿qué has aprendido?» · 54 tests |
+| 12/12/2026 | v2.0 | Nube (Supabase), conexión medida, asignaturas con horario, historial por asignaturas y fichas por temas (5 fases, ver arriba) · 65 tests |
 | 30/11/2026 | v1.9 | Mis frases en armonía: un solo «Tu recordatorio» que cambia con cada tomate cumplido, lista compacta (3 a la vista y el resto plegadas) y, si hoy no escribiste frase, el recordatorio mezcla las tuyas con las de Brian Tracy (`poolRecordatorio`) · 55 tests |

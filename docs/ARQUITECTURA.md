@@ -84,6 +84,15 @@ features ──► components/ui (Pantalla, Ventana, Pieza…) ──► data/im
 | `libro/` | `LibroPage`, `CapituloPage`, `IdeaCapitulo` |
 | `ritual/` | `RitualPage`, `PasoRitual` |
 
+### v2 (12/12/2026) · archivos nuevos
+| Dónde | Archivos |
+|---|---|
+| `data/` | `nube.js` (Supabase), `asignaturas.js`, `horario.js` |
+| `utils/` | `nube-api.js`, `nube-sesion.js`, `nube-datos.js`, `nube-fusion.js`, `nube-cola.js`, `nube-sincronizar.js`, `conexion.js`, `asignaturas.js`, `historial-asignaturas.js`, `fichas-temas.js` (+ tests) |
+| `hooks/` | `useNube`, `useEstadoNube`, `useHorarioHoy` |
+| `components/` | `nube/PuertaNube`, `nube/Entrar`, `nube/EstadoNube`, `ui/TomateMini` |
+| `features/` | hoy: `SelectorAsignatura`, `HorarioHoy` · semana: `ConexionSemana`, `VentanaAsignaturas`, `VentanaObjetivos` · historial: `DiaHistorial`, `AsignaturasDia`, `SesionesDia` · fichas: `useFichasTema` |
+
 ## 4. Cómo funciona el Pomodoro, paso a paso
 1. **Empezar:** `empezarFoco` crea el tomate con un tramo abierto del modo elegido y fija
    `finEn = ahora + 25 min`. Si la conexión estaba parada, se enciende.
@@ -107,7 +116,7 @@ features ──► components/ui (Pantalla, Ventana, Pieza…) ──► data/im
 | **D** Inversión de dependencias | Las pantallas piden datos a `useRegistro`, `usePomodoro` y `useContenido`, nunca a `data/` o a `localStorage` directamente |
 
 ## 6. Tests
-`npm test` ejecuta 24 tests en `src/utils/*.test.js`: formatos de tiempo, semana de lunes a domingo,
+`npm test` ejecuta 65 tests (v2) — antes 24 — en `src/utils/*.test.js`: formatos de tiempo, semana de lunes a domingo,
 reparto de minutos entre modos y días, mapa de horas (tramos que cruzan la hora en punto), racha,
 transiciones del Pomodoro (cambio de modo, pausa, descanso largo, parar antes de 1 min), Leitner,
 objetivos y gráficos.

@@ -7,8 +7,9 @@ import { DIA_MS } from './fechas.js';
 export const DIAS_CAJA = [0, 0, 1, 3, 7, 14];
 export const APRENDIDA = 6;
 
-export function crearFicha({ pregunta, respuesta, truco }, ahora, id) {
-  return { id, pregunta: pregunta.trim(), respuesta: respuesta.trim(), truco: truco.trim(), caja: 1, proxima: ahora, creada: ahora };
+export function crearFicha({ pregunta, respuesta, truco, tema = 'general' }, ahora, id) {
+  const textos = { pregunta: pregunta.trim(), respuesta: respuesta.trim(), truco: truco.trim() };
+  return { id, ...textos, tema: tema || 'general', caja: 1, proxima: ahora, creada: ahora };
 }
 
 export function responder(ficha, acierto, ahora) {
