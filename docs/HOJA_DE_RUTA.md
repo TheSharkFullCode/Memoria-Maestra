@@ -70,6 +70,11 @@
   historial-asignaturas, fichas-conexion), ESLint sin errores, build OK, ningún archivo de más de 50 líneas.
   Upsert con RLS probado en la base de datos (dentro de una transacción que se deshizo).
 
+- [x] **Retoque visual (vía rápida, sin tests)** — `TomateMini` rehecho con el estilo del tomate gigante (degradado, brillo,
+  hoja redondeada, ✓ y saltito al completarse; pendiente = mismo tomate apagado, sin líneas discontinuas). `HorarioHoy` usa
+  ilustraciones (taza, birrete) en vez de emojis. Login con escena de ilustraciones. Favicon nuevo: tomate con cerebro
+  (`public/favicon.svg?v=2` para que el navegador no use el viejo guardado). Lint y build OK.
+
 ### Pendiente de Oscar (v2)
 - [ ] `git push -u origin v2-asignaturas-supabase` → Vercel crea una vista previa de la rama → probarla.
 - [ ] Al entrar por primera vez se descarga `memoria-maestra-antes-de-la-nube-AAAA-MM-DD.json`: guárdalo.

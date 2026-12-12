@@ -16,10 +16,8 @@
   box-shadow: var(--sombra-2);
 }
 
-.titulo {
-  font-family: var(--fuente-titulo);
-  font-size: var(--fs-h3);
-}
+.escena { display: flex; align-items: flex-end; justify-content: center; gap: var(--esp-2); }
+.titulo { font-family: var(--fuente-titulo); font-size: var(--fs-h2); text-align: center; }
 
 .campo {
   display: grid;
@@ -36,10 +34,7 @@
   font-weight: 400;
 }
 
-.error {
-  color: var(--coral-texto);
-  font-weight: 600;
-}
+.error { color: var(--coral-texto); font-weight: 600; }
 
 .enlace {
   border: 0;

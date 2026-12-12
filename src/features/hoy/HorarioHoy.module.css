@@ -4,7 +4,9 @@
 }
 
 .horario > button { justify-self: start; }
-.marcador { font-family: var(--fuente-titulo); font-weight: 700; }
+.marcador { display: flex; gap: var(--esp-2); align-items: center; font-family: var(--fuente-titulo); font-weight: 700; }
+.icono { display: inline-grid; width: 1.75rem; place-items: center; }
+.icono img { width: 1.75rem; }
 
 .bloque {
   display: flex;

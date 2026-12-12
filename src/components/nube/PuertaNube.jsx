@@ -1,5 +1,6 @@
 import { NubeContext } from '../../context/contextos.js';
 import { useNube } from '../../hooks/useNube.js';
+import Pieza from '../ui/Pieza.jsx';
 import Entrar from './Entrar.jsx';
 import styles from './Entrar.module.css';
 
@@ -11,7 +12,10 @@ export default function PuertaNube({ children }) {
   if (nube.fase === 'sincronizando') {
     return (
       <div className={styles.puerta} role="status">
-        <p className={styles.tarjeta}>☁ Uniendo tus datos con la nube…</p>
+        <div className={styles.tarjeta}>
+          <Pieza nombre="tomate-pomodoro" tam="lg" flotar decorativa />
+          <p className={styles.titulo}>Uniendo tus datos con la nube…</p>
+        </div>
       </div>
     );
   }

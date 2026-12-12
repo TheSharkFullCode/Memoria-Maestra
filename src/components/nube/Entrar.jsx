@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Pieza from '../ui/Pieza.jsx';
 import styles from './Entrar.module.css';
 
 /** Login con el mismo usuario de Supabase que usas en tus otras apps */
@@ -17,7 +18,12 @@ export default function Entrar({ nube }) {
   return (
     <div className={styles.puerta}>
       <form className={styles.tarjeta} onSubmit={enviar}>
-        <h1 className={styles.titulo}>🍅 Memoria Maestra</h1>
+        <div className={styles.escena} aria-hidden="true">
+          <Pieza nombre="cerebro-bombilla" tam="md" estilo="burbuja" color="violeta" flotar decorativa />
+          <Pieza nombre="tomate-pomodoro" tam="lg" flotar decorativa />
+          <Pieza nombre="trofeo" tam="md" estilo="burbuja" color="naranja" flotar decorativa />
+        </div>
+        <h1 className={styles.titulo}>Memoria Maestra</h1>
         <p className="nota">Entra para guardar tus tomates en la nube y verlos en cualquier dispositivo.</p>
         <label className={styles.campo}>
           Email

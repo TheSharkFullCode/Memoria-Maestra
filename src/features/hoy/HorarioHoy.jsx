@@ -1,3 +1,4 @@
+import Pieza from '../../components/ui/Pieza.jsx';
 import TomateMini from '../../components/ui/TomateMini.jsx';
 import { useHorarioHoy } from '../../hooks/useHorarioHoy.js';
 import { usePomodoro } from '../../hooks/usePomodoro.js';
@@ -11,12 +12,14 @@ export default function HorarioHoy() {
 
   return (
     <div className={styles.horario}>
-      <p className={styles.marcador}>🍅 {hechos} de {total} tomates del horario</p>
+      <p className={styles.marcador}>
+        <TomateMini color="coral" hecho={total > 0 && hechos === total} /> {hechos} de {total} tomates del horario
+      </p>
       <ol className="lista-limpia">
         {bloques.map((b) => (
           <li key={b.inicio} className={`${styles.bloque} ${b.ahora ? styles.ahora : ''} ${b.hecho ? styles.hecho : ''}`} data-color={b.materia?.color}>
             <span className={styles.hora}>{b.inicio}–{b.fin}</span>
-            {b.tipo === 'tomate' ? <TomateMini color={b.materia.color} hecho={b.hecho} titulo={b.hecho ? 'Hecho' : 'Pendiente'} /> : <span aria-hidden="true">{b.tipo === 'clase' ? '🎓' : '☕'}</span>}
+            {b.tipo === 'tomate' ? <TomateMini color={b.materia.color} hecho={b.hecho} titulo={b.hecho ? 'Hecho' : 'Pendiente'} /> : <span className={styles.icono}><Pieza nombre={b.tipo === 'clase' ? 'birrete' : 'taza'} tam="sm" decorativa /></span>}
             <span className={styles.texto}>{b.tipo === 'tomate' ? b.materia.corto : b.texto}</span>
             {b.ahora && <span className={styles.etiqueta}>Ahora</span>}
           </li>
