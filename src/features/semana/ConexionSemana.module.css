@@ -1,42 +1,27 @@
-.resumen { margin: 0; font-size: var(--fs-texto); color: var(--texto-suave); }
-.resumen strong { color: var(--violeta-texto); font-family: var(--fuente-titulo); font-size: 1.25rem; }
+.resumen { margin: 0; font-size: var(--fs-h3); }
+.resumen strong { color: var(--violeta-texto); font-family: var(--fuente-titulo); font-size: 1.4em; }
 
-.grafico {
+.dias {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
   gap: var(--esp-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.dia { display: grid; justify-items: center; gap: var(--esp-1); padding: var(--esp-2) 0; border-radius: var(--radio-m); }
-.hoy { background: var(--violeta-12); }
-.cifra { color: var(--texto-suave); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-.nombre { font-family: var(--fuente-titulo); }
-.porcentaje { min-height: 1em; color: var(--violeta-texto); font-size: 0.75rem; font-weight: 700; }
-
-.pista {
-  display: flex;
-  align-items: flex-end;
-  width: min(100%, 2.6rem);
-  height: 8rem;
-  border-radius: var(--radio-s);
+.dia {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-1);
+  border-radius: var(--radio-m);
   background: var(--fondo-suave);
+  text-align: center;
 }
 
-.conectado {
-  display: flex;
-  align-items: flex-end;
-  width: 100%;
-  border-radius: var(--radio-s);
-  background: color-mix(in srgb, var(--violeta) 22%, transparent);
-  overflow: hidden;
-}
-
-.foco { width: 100%; border-radius: var(--radio-s); background: var(--grad-frio); }
-
-.leyendaConexion,
-.leyendaFoco { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 3px; vertical-align: middle; }
-.leyendaConexion { background: color-mix(in srgb, var(--violeta) 22%, transparent); }
-.leyendaFoco { background: var(--grad-frio); }
+.hoy { background: var(--c-suave); box-shadow: inset 0 0 0 2px var(--c-fuerte); }
+.nombre { font-family: var(--fuente-titulo); }
+.cifras { color: var(--texto-suave); font-size: 0.75rem; line-height: 1.4; }
+.cifras strong { color: var(--c-texto); font-size: 0.85rem; }
+.aviso { margin: 0; padding: var(--esp-3); border-radius: var(--radio-m); background: var(--sol-suave); font-size: var(--fs-peque); font-weight: 600; }

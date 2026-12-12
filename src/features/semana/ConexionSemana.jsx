@@ -3,13 +3,13 @@ import { useAhora } from '../../hooks/useAhora.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
 import { useResumenSemana } from '../../hooks/useResumenSemana.js';
 import { conexionPorDia, porcentajeFoco } from '../../utils/conexion.js';
-import { diasSemana } from '../../utils/fechas.js';
+import { diasSemana, inicioDia, NOMBRES_DIAS } from '../../utils/fechas.js';
 import { minutosPorDia } from '../../utils/estadisticas.js';
 import { formatearMinutos } from '../../utils/tiempo.js';
 import ColumnaConexion from './ColumnaConexion.jsx';
 import styles from './ConexionSemana.module.css';
 
-/** La semana en 7 columnas: altura = tiempo conectado; dentro, en degradado, la parte que fue foco */
+/** ¿Aprovechas el tiempo que te sientas? Cada día, un anillo: qué parte del tiempo conectado fue foco */
 export default function ConexionSemana() {
   const { lunes, minutosSemana, conexionSemana } = useResumenSemana();
   const { sesiones, tomates } = useRegistro();
@@ -17,24 +17,28 @@ export default function ConexionSemana() {
   const dias = diasSemana(lunes);
   const conectado = conexionPorDia(sesiones, dias, ahora);
   const foco = minutosPorDia(tomates, dias);
-  const maximo = Math.max(60, ...conectado.map((d) => d.minutos), ...foco.map((d) => d.total));
-  const porcentaje = porcentajeFoco(minutosSemana, conexionSemana);
+  const porHora = conexionSemana > 0 ? Math.round((minutosSemana / conexionSemana) * 60) : 0;
+  const olvido = dias.findIndex((_, i) => conectado[i].minutos > 600);
 
   return (
-    <Ventana titulo="Tu conexión, día a día" color="violeta" ancha>
+    <Ventana titulo="¿Aprovechas el tiempo que te sientas?" color="violeta" ancha>
       <p className={styles.resumen}>
-        <strong>{formatearMinutos(conexionSemana)}</strong> conectado · <strong>{formatearMinutos(minutosSemana)}</strong> de foco ·{' '}
-        <strong>{porcentaje} %</strong> aprovechado
+        Esta semana, de cada hora conectado, <strong>{porHora} min</strong> fueron foco ({porcentajeFoco(minutosSemana, conexionSemana)} %).
       </p>
-      <ol className={styles.grafico}>
+      <p className="nota">
+        {formatearMinutos(conexionSemana)} conectado · {formatearMinutos(minutosSemana)} de foco. El anillo de cada día es esa misma cuenta:
+        verde = más de la mitad, naranja = un cuarto, rojo = menos.
+      </p>
+      <ol className={styles.dias}>
         {dias.map((dia, i) => (
-          <ColumnaConexion key={+dia} indice={i} conectado={conectado[i].minutos} foco={foco[i].total} maximo={maximo} hoy={+dia === +new Date(ahora).setHours(0, 0, 0, 0)} />
+          <ColumnaConexion key={+dia} indice={i} conectado={conectado[i].minutos} foco={foco[i].total} hoy={+dia === +inicioDia(ahora)} />
         ))}
       </ol>
-      <p className="nota">
-        <span className={styles.leyendaConexion} /> conectado · <span className={styles.leyendaFoco} /> foco.{' '}
-        {porcentaje >= 50 ? '💪 Más de la mitad del tiempo sentado es foco: así se avanza.' : '🎯 Reto: empieza un tomate nada más pulsar «Conexión» y sube ese porcentaje.'}
-      </p>
+      {olvido >= 0 && (
+        <p className={styles.aviso}>
+          ⚠ El {NOMBRES_DIAS[olvido]} marca {formatearMinutos(conectado[olvido].minutos)} conectado: ¿se quedó encendida la conexión? Párala al terminar.
+        </p>
+      )}
     </Ventana>
   );
 }

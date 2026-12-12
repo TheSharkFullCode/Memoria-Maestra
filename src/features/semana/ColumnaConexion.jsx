@@ -1,22 +1,24 @@
-import { NOMBRES_DIAS } from '../../utils/fechas.js';
+import AnilloProgreso from '../../components/ui/AnilloProgreso.jsx';
 import { porcentajeFoco } from '../../utils/conexion.js';
+import { NOMBRES_DIAS } from '../../utils/fechas.js';
 import { formatearMinutos } from '../../utils/tiempo.js';
 import styles from './ConexionSemana.module.css';
 
-/** Un día: columna del tiempo conectado con el foco dentro, cifras arriba y el % de foco abajo */
-export default function ColumnaConexion({ indice, conectado, foco, maximo, hoy }) {
-  const alto = (m) => `${Math.max(m > 0 ? 3 : 0, (m / maximo) * 100)}%`;
-  const etiqueta = `${NOMBRES_DIAS[indice]}: ${formatearMinutos(conectado)} conectado, ${formatearMinutos(foco)} de foco`;
+const color = (p) => (p >= 50 ? 'menta' : p >= 25 ? 'naranja' : 'coral');
+
+/** Un día: anillo con el % del tiempo conectado que fue foco, y debajo «foco de conectado» */
+export default function ColumnaConexion({ indice, conectado, foco, hoy }) {
+  const porcentaje = porcentajeFoco(foco, conectado);
+  const vacio = conectado === 0 && foco === 0;
   return (
-    <li className={`${styles.dia} ${hoy ? styles.hoy : ''}`} aria-label={etiqueta}>
-      <span className={styles.cifra}>{conectado > 0 ? formatearMinutos(conectado) : '—'}</span>
-      <span className={styles.pista} aria-hidden="true">
-        <span className={styles.conectado} style={{ height: alto(conectado) }}>
-          <span className={styles.foco} style={{ height: conectado > 0 ? `${Math.min(100, (foco / conectado) * 100)}%` : alto(foco) }} />
-        </span>
+    <li className={`${styles.dia} ${hoy ? styles.hoy : ''}`} data-color={vacio ? 'violeta' : color(porcentaje)}>
+      <strong className={styles.nombre}>{hoy ? 'Hoy' : NOMBRES_DIAS[indice]}</strong>
+      <AnilloProgreso valor={foco} total={conectado} texto={vacio ? '—' : `${porcentaje} %`} etiqueta={`${NOMBRES_DIAS[indice]}: ${porcentaje} % del tiempo conectado fue foco`} />
+      <span className={styles.cifras}>
+        <strong>{formatearMinutos(foco)}</strong> de foco
+        <br />
+        de {formatearMinutos(conectado)}
       </span>
-      <strong className={styles.nombre}>{NOMBRES_DIAS[indice]}</strong>
-      <span className={styles.porcentaje}>{conectado > 0 ? `${porcentajeFoco(foco, conectado)} %` : ''}</span>
     </li>
   );
 }
