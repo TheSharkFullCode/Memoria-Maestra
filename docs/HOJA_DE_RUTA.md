@@ -120,6 +120,8 @@
   (`features/hoy/RitmoSemana` + `FilaObjetivo` movida a `hoy/`; se borró `semana/VentanaObjetivos`). Semana queda:
   Tu carrera → Asignaturas → fila Hoy | Vitrina (misma altura, `SemanaPage.module.css` → `.fila`) → Tu semana en números
   (a todo el ancho, las 4 cifras y las copas pendientes en una fila) → ¿Aprovechas el tiempo…?
+- [x] **Hoy sin hueco** — la columna derecha (Horario, Plan, Reto de la frase) mide lo mismo que la tarjeta del tomate y
+  reparte el espacio entre sus tres ventanas (`HoyPage.module.css` → `.columna`).
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |

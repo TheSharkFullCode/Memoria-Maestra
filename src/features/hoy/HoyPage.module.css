@@ -3,7 +3,16 @@
   gap: var(--esp-5);
 }
 
+/*
+ * Columna derecha: mide lo mismo que la tarjeta del tomate y reparte el espacio sobrante
+ * entre sus tres ventanas, así no queda un hueco debajo.
+ */
 .columna {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
   gap: var(--esp-5);
+  min-width: 0;
 }
+
+.columna > * { flex: 1 1 auto; }
