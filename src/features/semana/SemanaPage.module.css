@@ -1,0 +1,7 @@
+/* Dos columnas que se apilan cada una por su cuenta: así una ventana corta no deja hueco debajo */
+.columna {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-5);
+  min-width: 0;
+}

@@ -110,6 +110,8 @@
   ganadas, barra hacia la siguiente, «faltan X» y la copa más cerca. Cada copa se celebra una vez (`logros.js`, clave
   `copa:<modo>:<nivel>`) y vale +5 puntos (`esfuerzo.objetivos` ahora cuenta copas). Las metas semanales quedan como
   «Tu ritmo de la semana (guía)». 71 tests en verde, ESLint y build OK.
+- [x] **Semana sin hueco** — mismo orden de siempre, pero en dos columnas que se apilan solas (`SemanaPage.module.css` →
+  `.columna`): izquierda Hoy + Ritmo de la semana; derecha Vitrina + Semana en números. Ya no queda hueco bajo «Hoy».
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
