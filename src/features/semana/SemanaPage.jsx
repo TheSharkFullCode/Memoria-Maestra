@@ -40,7 +40,7 @@ export default function SemanaPage() {
           <Vitrina copas={juego.copas} />
         </Ventana>
         <Ventana titulo="Tu semana en números" color="azul">
-          <ResumenSemana />
+          <ResumenSemana pendientes={juego.copas.filter((c) => !c.actual)} />
         </Ventana>
       </div>
       <ConexionSemana />

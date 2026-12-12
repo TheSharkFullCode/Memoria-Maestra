@@ -4,15 +4,16 @@
 .cerca { margin: 0; padding: var(--esp-3); border-radius: var(--radio-m); background: var(--c-suave); color: var(--c-texto); }
 
 .copas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--esp-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.copas li {
+.tarjeta {
+  flex: 1 1 7rem;
   display: grid;
   justify-items: center;
   gap: var(--esp-1);

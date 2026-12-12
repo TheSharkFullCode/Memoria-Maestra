@@ -1,0 +1,3 @@
+/* Las cifras y las copas pendientes llenan cada fila entera (sin huecos al final) */
+.cifras { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+.cifras > * { flex: 1 1 8rem; }

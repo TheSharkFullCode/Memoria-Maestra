@@ -112,6 +112,10 @@
   «Tu ritmo de la semana (guía)». 71 tests en verde, ESLint y build OK.
 - [x] **Semana sin hueco** — mismo orden de siempre, pero en dos columnas que se apilan solas (`SemanaPage.module.css` →
   `.columna`): izquierda Hoy + Ritmo de la semana; derecha Vitrina + Semana en números. Ya no queda hueco bajo «Hoy».
+- [x] **Semana que cuadra** — la vitrina muestra solo las copas que ya tienes; las que aún no tienes (hoy: Inglés) salen
+  como reto junto a las cifras de «Tu semana en números» (`ResumenSemana` recibe `pendientes`; `CopaModo` admite
+  `como="div"`). Copas y cifras usan flex que rellena cada fila entera (sin huecos al final) y las dos columnas miden lo
+  mismo: la última ventana de cada una se estira hasta abajo. Cuando ganes la copa de Inglés, pasa sola a la vitrina.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |

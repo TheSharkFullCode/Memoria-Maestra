@@ -4,7 +4,10 @@ import { formatearDecimal, formatearMinutos } from '../../utils/tiempo.js';
 import CopaModo from './CopaModo.jsx';
 import styles from './Vitrina.module.css';
 
-/** Tus copas ACUMULADAS: cada tomate suma para siempre y una copa ganada no se pierde. Dice cuál tienes más cerca */
+/**
+ * Tus copas ACUMULADAS (las que ya tienes): cada tomate suma para siempre y una copa ganada no se pierde.
+ * Las que aún no tienes salen como reto al lado de «Tu semana en números».
+ */
 export default function Vitrina({ copas }) {
   const ganadas = contarCopas(copas);
   const cerca = copaMasCerca(copas);
@@ -21,7 +24,7 @@ export default function Vitrina({ copas }) {
         </p>
       )}
       <ul className={styles.copas}>
-        {copas.map((c) => (
+        {copas.filter((c) => c.actual).map((c) => (
           <CopaModo key={c.modo.id} copa={c} />
         ))}
       </ul>

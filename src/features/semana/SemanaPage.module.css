@@ -1,7 +1,13 @@
-/* Dos columnas que se apilan cada una por su cuenta: así una ventana corta no deja hueco debajo */
+/*
+ * Dos columnas que se apilan cada una por su cuenta y miden lo mismo: la última ventana de cada columna
+ * se estira hasta abajo, así nunca queda un hueco entre una sección y la siguiente.
+ */
 .columna {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
   gap: var(--esp-5);
   min-width: 0;
 }
+
+.columna > :last-child { flex: 1; }
