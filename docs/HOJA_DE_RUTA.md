@@ -99,6 +99,11 @@
 - [x] **Favicon elegante** — tomate limpio con volumen, brillo, cáliz de hojas y rabito fino; legible a 16 px
   (`public/favicon.svg?v=3`). **Revisión final:** 68 tests en verde (nuevo `proximo-veredicto.test.js`), ESLint sin
   errores, build OK, ningún archivo de más de 50 líneas.
+- [x] **Gráfico de días (Estadísticas)** — `GraficoDias`: la escala la marca el mejor día de foco (mínimo 25 min), carril
+  de fondo, «—» en días vacíos y 💻 tiempo conectado como cifra debajo de cada día (ya no es una barra gris que aplasta el foco).
+- [x] **«¿Aprovechas el tiempo que te sientas?» (Semana)** — `ConexionSemana` rehecha: frase «de cada hora conectado, X min
+  fueron foco», un anillo por día (verde ≥ 50 %, naranja ≥ 25 %, rojo menos) con «foco de conectado», hoy resaltado y aviso
+  si un día pasa de 10 h conectado (conexión olvidada).
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
