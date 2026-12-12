@@ -51,6 +51,13 @@
   `useResumenSemana` da `conexionHoy` y `conexionSemana`; Hoy (`PlanDelDia`): cifra «conectado hoy»;
   Semana: ventana nueva `ConexionSemana` (cada día: conectado vs foco) y `VentanaObjetivos` sacada de `SemanaPage`;
   Estadísticas: `useDatosRango` añade `conexion` a cada día y `GraficoDias` la pinta en gris detrás de cada barra.
+- [x] **Fase 3 · Asignaturas con horario por día y hora** — `data/asignaturas.js` (Fundamentos, Cascada, Deberes JS,
+  Esqueleto, en orden de prioridad, con color, icono y modo) y `data/horario.js` (L-V: 17:00 descanso → 18:00 🍅 Fundamentos
+  → Zoom 18:30-21:00 → cena → 21:30 🍅 Cascada → 22:00 🍅 Deberes JS → 22:30 🍅 Esqueleto, fin 22:55; S-D: 🍅🍅 Cascada
+  10:00-10:55). `utils/asignaturas.js` (plan del día, tomates por asignatura, objetivo y progreso semanal).
+  El tomate guarda `asignatura` (`utils/pomodoro.js`: `ESTADO_INICIAL.asignatura`, `elegirAsignatura`). Hoy:
+  `SelectorAsignatura` (fichas con su tomate de color) y ventana `HorarioHoy` (hook `useHorarioHoy`). Semana:
+  `VentanaAsignaturas` (un tomate por cada uno que pide el horario). Pieza nueva: `components/ui/TomateMini`.
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |

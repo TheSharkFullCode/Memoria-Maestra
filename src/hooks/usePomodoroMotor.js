@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useMemo } from 'react';
 import { CLAVES } from '../data/config.js';
 import { crearId } from '../utils/almacen.js';
-import { ESTADO_INICIAL, cambiarModo, empezarFoco, pausar, reanudar } from '../utils/pomodoro.js';
+import { ESTADO_INICIAL, cambiarModo, elegirAsignatura, empezarFoco, pausar, reanudar } from '../utils/pomodoro.js';
 import { terminarDescanso, terminarFoco } from '../utils/pomodoro-fin.js';
 import { sonarAviso } from '../utils/sonido.js';
 import { useLocalStorage } from './useLocalStorage.js';
@@ -32,8 +32,7 @@ export function usePomodoroMotor({ guardarTomate, iniciarConexion }) {
     const con = (transicion) => (...args) => setEstado((e) => transicion(e, ...args));
     return {
       empezar: () => {
-        const ahora = Date.now();
-        const id = crearId();
+        const [ahora, id] = [Date.now(), crearId()];
         iniciarConexion();
         setEstado((e) => empezarFoco(e, ahora, id));
       },
@@ -41,6 +40,7 @@ export function usePomodoroMotor({ guardarTomate, iniciarConexion }) {
       reanudar: () => con(reanudar)(Date.now()),
       elegirModo: (modo) => con(cambiarModo)(modo, Date.now()),
       elegirMateria: (materia) => setEstado((e) => ({ ...e, materia })),
+      elegirAsignatura: (asignatura, modo) => con(elegirAsignatura)(asignatura, modo, Date.now()),
       saltarDescanso: () => setEstado(terminarDescanso),
       cerrarNota: () => setEstado((e) => ({ ...e, pendienteNota: null })),
     };

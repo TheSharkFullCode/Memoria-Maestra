@@ -9,6 +9,7 @@ export const ESTADO_INICIAL = {
   restante: DURACION.foco,
   modo: 'estudiar',
   materia: '',
+  asignatura: '',
   tomate: null,
   ciclo: 0,
   largo: false,
@@ -17,7 +18,7 @@ export const ESTADO_INICIAL = {
 
 export function empezarFoco(e, ahora, id) {
   const tramos = [{ modo: e.modo, inicio: ahora, fin: null }];
-  const tomate = { id, inicio: ahora, materia: e.materia.trim(), tramos };
+  const tomate = { id, inicio: ahora, materia: e.materia.trim(), asignatura: e.asignatura ?? '', tramos };
   return { ...e, fase: 'foco', pausado: false, finEn: ahora + DURACION.foco, tomate };
 }
 
@@ -35,4 +36,10 @@ export function reanudar(e, ahora) {
 export function cambiarModo(e, modo, ahora) {
   if (e.fase !== 'foco' || e.pausado) return { ...e, modo };
   return { ...e, modo, tomate: { ...e.tomate, tramos: abrirTramo(e.tomate.tramos, modo, ahora) } };
+}
+
+/** Elige asignatura (y su modo) antes de empezar; con el tomate en marcha no se cambia */
+export function elegirAsignatura(e, asignatura, modo, ahora) {
+  if (e.fase === 'foco') return e;
+  return { ...(modo ? cambiarModo(e, modo, ahora) : e), asignatura };
 }

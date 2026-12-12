@@ -6,6 +6,7 @@ import ConexionSemana from './ConexionSemana.jsx';
 import Marcador from './Marcador.jsx';
 import RachaSemana from './RachaSemana.jsx';
 import ResumenSemana from './ResumenSemana.jsx';
+import VentanaAsignaturas from './VentanaAsignaturas.jsx';
 import VentanaObjetivos from './VentanaObjetivos.jsx';
 import VeredictoHoy from './VeredictoHoy.jsx';
 import Vitrina from './Vitrina.jsx';
@@ -26,6 +27,7 @@ export default function SemanaPage() {
         <Marcador juego={juego} />
         <RachaSemana dias={juego.dias} racha={juego.racha} />
       </Ventana>
+      <VentanaAsignaturas lunes={juego.lunes} />
       <Ventana titulo="Hoy" color="naranja">
         <VeredictoHoy veredicto={juego.veredicto} minutosHoy={juego.minutosHoy} metaDia={juego.metaDia} frase={juego.frase} />
       </Ventana>

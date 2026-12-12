@@ -1,0 +1,24 @@
+.tomate {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.tomate circle {
+  fill: var(--fondo);
+  stroke: var(--c-fuerte);
+  stroke-width: 2;
+  stroke-dasharray: 3 2.5;
+}
+
+.hecho circle {
+  fill: var(--c-fuerte);
+  stroke-dasharray: none;
+}
+
+.rabito {
+  fill: none;
+  stroke: var(--verde-ok);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

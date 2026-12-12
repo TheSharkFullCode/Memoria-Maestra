@@ -8,12 +8,12 @@ export default function CampoMateria() {
 
   return (
     <label className={styles.campo}>
-      <span className="nota">Materia o tarea (opcional)</span>
+      <span className="nota">Tarea concreta (opcional)</span>
       <input
         type="text"
         value={estado.materia}
         onChange={(e) => elegirMateria(e.target.value)}
-        placeholder="Ej.: Arrays en JavaScript"
+        placeholder="Ej.: módulo 2, tema 3 · paso 4.2 de Cascada"
         maxLength={60}
         disabled={bloqueado}
         list="materias"

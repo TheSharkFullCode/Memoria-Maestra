@@ -60,7 +60,7 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 ## 6. Mapa de pantallas y rutas
 | # | Ruta | Componente | Qué muestra |
 |---|---|---|---|
-| 0 | `/` | `features/hoy/HoyPage` | Tomate gigante del color del modo que mide, "Guardando en…" con el reparto en vivo por modos, modos, materia, cierre, descanso, plan del día y frase |
+| 0 | `/` | `features/hoy/HoyPage` | **Asignatura del tomate**, **horario de hoy hora a hora** con un tomate por asignatura, tomate gigante del color del modo que mide, "Guardando en…" con el reparto en vivo por modos, modos, materia, cierre, descanso, plan del día y frase |
 | 1 | `/semana` | `features/semana/SemanaPage` | La semana como juego: marcador (puntos, nivel), racha día a día, veredicto de hoy, vitrina de copas, objetivos y cifras, **conexión día a día**; celebración al lograr algo |
 | 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes con ← →: barras por día (con el tiempo conectado en gris detrás), donut por modo, cifras, mapa de horas, calendario; aviso si la semana está vacía; tus copias |
 | 3 | `/historial` | `features/historial/HistorialPage` | Hoy sesión a sesión; días anteriores resumidos por importancia (Memorizar primero) con sesiones plegadas; copia de seguridad |
@@ -104,6 +104,8 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 |---|---|---|---|
 | `data/config.js` | constantes | Duraciones (25/5/15), 4 tomates por ciclo, claves de localStorage, marca | Todo |
 | `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal | Hoy, Semana, Estadísticas |
+| `data/asignaturas.js` | `{ id, nombre, corto, color, pieza, modo }` | Las 4 asignaturas en orden de prioridad | Hoy, Semana, Historial, Fichas |
+| `data/horario.js` | `HORARIO[0-6] = [{ inicio, fin, tipo: 'tomate'|'clase'|'descanso', asignatura?, texto? }]` | El horario de cada día | Hoy, Semana, Historial |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
 | `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES` | Reglas del juego: puntos acumulados para siempre | Semana, Ritual |
@@ -113,7 +115,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 **Datos guardados (localStorage):**
 | Clave | Forma |
 |---|---|
-| `mm:tomates` | `[{ id, inicio, fin, completo, materia, nota, tramos: [{ modo, inicio, fin }] }]` |
+| `mm:tomates` | `[{ id, inicio, fin, completo, materia, asignatura, nota, tramos: [{ modo, inicio, fin }] }]` (`asignatura` = id de `data/asignaturas.js` o `''`) |
 | `mm:conexion` | `{ activa: timestamp | null, sesiones: [{ inicio, fin }] }` |
 | `mm:objetivos` | `{ [modoId]: tomates por semana }` (si falta, vale el de `modos.js`) |
 | `mm:fichas` | `[{ id, pregunta, respuesta, truco, caja (1-6), proxima, creada }]` |
@@ -202,6 +204,8 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 | Cambiar un objetivo por defecto | `data/modos.js` (`objetivo`). El usuario también lo cambia en Semana |
 | Añadir un modo | `data/modos.js` (con un color de `colores.css` y una pieza del catálogo) |
 | Añadir una frase | `data/frases.js` |
+| Añadir o quitar una asignatura | `data/asignaturas.js` + sus tomates en `data/horario.js` |
+| Cambiar el horario | `data/horario.js` (los objetivos semanales salen solos del horario) |
 | Añadir un capítulo | nuevo archivo en `data/libro/` + importarlo en `data/libro/index.js` |
 | Cambiar un color | `styles/tokens.css` |
 | Añadir una sección al menú | `data/menu.js` + ruta en `App.jsx` |

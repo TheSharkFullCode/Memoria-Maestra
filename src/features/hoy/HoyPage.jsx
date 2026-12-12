@@ -5,8 +5,10 @@ import CierreTomate from './CierreTomate.jsx';
 import Controles from './Controles.jsx';
 import Descanso from './Descanso.jsx';
 import FraseDelDia from './FraseDelDia.jsx';
+import HorarioHoy from './HorarioHoy.jsx';
 import PlanDelDia from './PlanDelDia.jsx';
 import RelojTomate from './RelojTomate.jsx';
+import SelectorAsignatura from './SelectorAsignatura.jsx';
 import SelectorModo from './SelectorModo.jsx';
 import styles from './HoyPage.module.css';
 
@@ -25,11 +27,15 @@ export default function HoyPage() {
           <Controles />
           <CierreTomate />
           <Descanso />
+          <SelectorAsignatura />
           <SelectorModo />
           <CampoMateria />
         </div>
       </Ventana>
       <div className={styles.columna}>
+        <Ventana titulo="Tu horario de hoy" color="coral">
+          <HorarioHoy />
+        </Ventana>
         <Ventana titulo="Tu plan de hoy" color="violeta">
           <PlanDelDia />
         </Ventana>
