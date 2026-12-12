@@ -7,7 +7,6 @@ import Marcador from './Marcador.jsx';
 import RachaSemana from './RachaSemana.jsx';
 import ResumenSemana from './ResumenSemana.jsx';
 import VentanaAsignaturas from './VentanaAsignaturas.jsx';
-import VentanaObjetivos from './VentanaObjetivos.jsx';
 import VeredictoHoy from './VeredictoHoy.jsx';
 import Vitrina from './Vitrina.jsx';
 import styles from './SemanaPage.module.css';
@@ -29,20 +28,17 @@ export default function SemanaPage() {
         <RachaSemana dias={juego.dias} racha={juego.racha} />
       </Ventana>
       <VentanaAsignaturas lunes={juego.lunes} />
-      <div className={styles.columna}>
+      <div className={styles.fila}>
         <Ventana titulo="Hoy" color="naranja">
           <VeredictoHoy veredicto={juego.veredicto} minutosHoy={juego.minutosHoy} metaDia={juego.metaDia} frase={juego.frase} />
         </Ventana>
-        <VentanaObjetivos progresos={juego.progresos} />
-      </div>
-      <div className={styles.columna}>
         <Ventana titulo="Tu vitrina" color="menta">
           <Vitrina copas={juego.copas} />
         </Ventana>
-        <Ventana titulo="Tu semana en números" color="azul">
-          <ResumenSemana pendientes={juego.copas.filter((c) => !c.actual)} />
-        </Ventana>
       </div>
+      <Ventana titulo="Tu semana en números" color="azul" ancha>
+        <ResumenSemana pendientes={juego.copas.filter((c) => !c.actual)} />
+      </Ventana>
       <ConexionSemana />
       <Celebracion juego={juego} />
     </Pantalla>

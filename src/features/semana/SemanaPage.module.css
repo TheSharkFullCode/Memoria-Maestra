@@ -1,13 +1,11 @@
 /*
- * Dos columnas que se apilan cada una por su cuenta y miden lo mismo: la última ventana de cada columna
- * se estira hasta abajo, así nunca queda un hueco entre una sección y la siguiente.
+ * Una fila a todo el ancho con dos ventanas que miden lo mismo (Hoy | Vitrina):
+ * la más corta se estira hasta la altura de la otra, así nunca queda un hueco debajo.
  */
-.columna {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
+.fila {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  align-items: stretch;
   gap: var(--esp-5);
-  min-width: 0;
 }
-
-.columna > :last-child { flex: 1; }

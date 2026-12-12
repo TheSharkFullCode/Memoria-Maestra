@@ -8,6 +8,7 @@ import FraseDelDia from './FraseDelDia.jsx';
 import HorarioHoy from './HorarioHoy.jsx';
 import PlanDelDia from './PlanDelDia.jsx';
 import RelojTomate from './RelojTomate.jsx';
+import RitmoSemana from './RitmoSemana.jsx';
 import SelectorAsignatura from './SelectorAsignatura.jsx';
 import SelectorModo from './SelectorModo.jsx';
 import styles from './HoyPage.module.css';
@@ -30,6 +31,7 @@ export default function HoyPage() {
           <SelectorAsignatura />
           <SelectorModo />
           <CampoMateria />
+          <RitmoSemana />
         </div>
       </Ventana>
       <div className={styles.columna}>

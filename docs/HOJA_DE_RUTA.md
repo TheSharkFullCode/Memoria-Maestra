@@ -116,6 +116,10 @@
   como reto junto a las cifras de «Tu semana en números» (`ResumenSemana` recibe `pendientes`; `CopaModo` admite
   `como="div"`). Copas y cifras usan flex que rellena cada fila entera (sin huecos al final) y las dos columnas miden lo
   mismo: la última ventana de cada una se estira hasta abajo. Cuando ganes la copa de Inglés, pasa sola a la vitrina.
+- [x] **Ritmo de la semana en Hoy** — sale de Semana y va a la tarjeta del tomate, debajo de «Tarea concreta»
+  (`features/hoy/RitmoSemana` + `FilaObjetivo` movida a `hoy/`; se borró `semana/VentanaObjetivos`). Semana queda:
+  Tu carrera → Asignaturas → fila Hoy | Vitrina (misma altura, `SemanaPage.module.css` → `.fila`) → Tu semana en números
+  (a todo el ancho, las 4 cifras y las copas pendientes en una fila) → ¿Aprovechas el tiempo…?
 
 ## Registro de avance
 | Fecha | Versión | Qué se hizo |
