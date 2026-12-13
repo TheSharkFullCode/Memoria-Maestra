@@ -26,3 +26,9 @@ export const aMinutos = (ms) => ms / MINUTO;
 
 /** Un decimal como mucho y con coma: 2.5 → "2,5" */
 export const formatearDecimal = (n) => (Math.round(n * 10) / 10).toLocaleString('es-ES');
+
+/** "09:30" a partir de un timestamp */
+export function formatearHora(ts) {
+  const fecha = new Date(ts);
+  return `${dosCifras(fecha.getHours())}:${dosCifras(fecha.getMinutes())}`;
+}

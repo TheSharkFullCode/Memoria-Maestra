@@ -22,7 +22,7 @@ const VISTAS = [
 export default function EstadisticasPage() {
   const [vista, setVista] = useState('semana');
   const [desplazamiento, setDesplazamiento] = useState(0);
-  const ahora = useAhora(60_000);
+  const ahora = useAhora(15_000);
   const rango = useRango(vista, desplazamiento, ahora);
   const datos = useDatosRango(rango, ahora);
   const cambiarVista = (id) => {

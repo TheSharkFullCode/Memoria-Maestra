@@ -1,0 +1,13 @@
+/* La semana día a día en una tabla compacta: hoy resaltado y el total en negrita */
+.tabla { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-peque); font-variant-numeric: tabular-nums; }
+.tabla th,
+.tabla td { padding: var(--esp-1) var(--esp-2); text-align: end; border-bottom: var(--borde); }
+.tabla th:first-child { text-align: start; text-transform: capitalize; }
+.tabla thead th { color: var(--texto-suave); font-size: var(--fs-mini); font-weight: 600; }
+.tabla tbody th { font-weight: 600; }
+[data-hoy] { background: var(--naranja-12); }
+[data-hoy] th { color: var(--naranja-texto); }
+.tabla tfoot th,
+.tabla tfoot td { border-bottom: 0; font-weight: 700; }
+.vivo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin: 0; color: var(--texto-suave); font-size: var(--fs-mini); }
+.vivo span { inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--radio-total); background: var(--verde-ok); box-shadow: 0 0 0 3px var(--menta-12); }

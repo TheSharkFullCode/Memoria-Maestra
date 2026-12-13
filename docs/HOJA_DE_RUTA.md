@@ -175,6 +175,9 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   que el tomate grande; ▶ lo empieza en ese modo. El bloque en marcha toma el color del modo que corre y enseña el mismo
   reloj y barra que el tomate grande (`RelojBloque`). Cada bloque apunta sus minutos: «✓ 25 min» al terminar o «12 min a
   medias» si se paró (`planDelDia` en `utils/asignaturas.js`, con tests). El editor elige asignatura y modo por tomate.
+- [x] **Estadísticas en vivo** — se recalculan cada 15 s y cuentan los minutos del tomate en marcha («En vivo · actualizado
+  a las …», con lo que suma el tomate en marcha). Nueva ventana «Día a día» (semana): foco, tomates completos y conectado de
+  cada día, hoy resaltado y el total (`DiaADia`, `useDatosRango`).
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).
