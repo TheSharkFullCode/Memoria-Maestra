@@ -8,13 +8,13 @@ import styles from './HorarioHoy.module.css';
  */
 export default function AvisoEnMarcha({ bloque }) {
   const { estado, contarEn } = usePomodoro();
-  const modo = buscarModo(estado.modo).nombre;
+  const modo = buscarModo(estado.modo);
   const asignatura = buscarAsignatura(estado.asignatura);
 
   return (
-    <div className={styles.enMarcha} role="status">
+    <div className={styles.enMarcha} role="status" data-color={modo.color}>
       <p>
-        🍅 En marcha: <strong>{modo}</strong>
+        🍅 En marcha: <strong>{modo.nombre}</strong>
         {asignatura ? ` · cuenta para ${asignatura.corto}${bloque ? ` (bloque de las ${bloque.inicio})` : ' (no está en el horario de hoy)'}` : ' · no cuenta para ningún bloque del horario'}
       </p>
       {asignatura ? (

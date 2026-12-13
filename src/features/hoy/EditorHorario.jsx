@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAhora } from '../../hooks/useAhora.js';
-import { useAsignaturas } from '../../hooks/useContenido.js';
+import { useAsignaturas, useModos } from '../../hooks/useContenido.js';
 import { useRegistro } from '../../hooks/useRegistro.js';
 import { indiceDia } from '../../utils/fechas.js';
 import { ALCANCES, anadirBloque, cambiarBloque, quitarBloque } from '../../utils/horario-editar.js';
@@ -9,13 +9,14 @@ import styles from './EditorHorario.module.css';
 
 const OPCIONES = [['dia', 'Solo este día'], ['laborables', 'De lunes a viernes'], ['finde', 'Sábado y domingo'], ['semana', 'Toda la semana']];
 
-/** Edita el horario de hoy (horas, tipo, asignatura, añadir y quitar) y guárdalo para este día o para varios */
+/** Edita los tomates de hoy (horas, asignatura, modo, añadir y quitar) y guárdalos para este día o para varios */
 export default function EditorHorario({ alTerminar }) {
   const { horario, guardarDia, restablecerDia } = useRegistro();
   const asignaturas = useAsignaturas();
+  const modos = useModos();
   const ahora = useAhora(60_000);
   const indice = indiceDia(ahora);
-  const [dia, setDia] = useState(() => horario[indice]);
+  const [dia, setDia] = useState(() => horario[indice].filter((b) => b.tipo === 'tomate'));
   const [alcance, setAlcance] = useState('dia');
   const primera = asignaturas[0]?.id ?? '';
   const nombreDia = new Date(ahora).toLocaleDateString('es-ES', { weekday: 'long' });
@@ -27,12 +28,11 @@ export default function EditorHorario({ alTerminar }) {
     <form className={styles.editor} onSubmit={guardar} aria-label={`Editar el horario del ${nombreDia}`}>
       <ol className={styles.lista}>
         {dia.map((b, i) => (
-          <FilaEditor key={`${i}-${b.inicio}`} bloque={b} asignaturas={asignaturas} alCambiar={(c) => setDia((d) => cambiarBloque(d, i, c, primera))} alQuitar={() => setDia((d) => quitarBloque(d, i))} />
+          <FilaEditor key={`${i}-${b.inicio}`} bloque={b} asignaturas={asignaturas} modos={modos} alCambiar={(c) => setDia((d) => cambiarBloque(d, i, c, primera))} alQuitar={() => setDia((d) => quitarBloque(d, i))} />
         ))}
       </ol>
       <div className={styles.anadir}>
         <button type="button" onClick={() => setDia((d) => anadirBloque(d, 'tomate', primera))}>+ Tomate</button>
-        <button type="button" onClick={() => setDia((d) => anadirBloque(d, 'descanso'))}>+ Descanso</button>
       </div>
       <div className={styles.pie}>
         <label>Guardar para

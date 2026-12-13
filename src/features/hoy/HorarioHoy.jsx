@@ -8,14 +8,13 @@ import styles from './HorarioHoy.module.css';
 export default function HorarioHoy() {
   const [editando, setEditando] = useState(false);
   const { bloques, hechos, total } = useHorarioHoy();
-  const tomates = bloques.filter((b) => b.tipo === 'tomate');
 
   return (
     <div className={styles.horario}>
       <div className={styles.cabeza}>
         <div className={styles.progreso} role="img" aria-label={`${hechos} de ${total} tomates del horario hechos`}>
           <span className={styles.segmentos}>
-            {tomates.map((b) => <span key={b.inicio} data-color={b.materia?.color ?? 'violeta'} data-hecho={b.hecho || undefined} />)}
+            {bloques.map((b) => <span key={b.inicio} data-color={b.modo.color} data-hecho={b.hecho || undefined} />)}
           </span>
           <span><strong>{hechos} de {total}</strong> tomates del horario</span>
         </div>

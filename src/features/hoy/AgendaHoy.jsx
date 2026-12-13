@@ -1,3 +1,4 @@
+import { buscarModo } from '../../hooks/useContenido.js';
 import { useHorarioHoy } from '../../hooks/useHorarioHoy.js';
 import { usePomodoro } from '../../hooks/usePomodoro.js';
 import AvisoEnMarcha from './AvisoEnMarcha.jsx';
@@ -12,11 +13,12 @@ export default function AgendaHoy() {
   const { bloques, siguiente, total } = useHorarioHoy();
   const { estado, elegirAsignatura, empezar, cerrarNota, contarEn } = usePomodoro();
   const enFoco = estado.fase === 'foco';
-  const pendiente = (b) => b.tipo === 'tomate' && !b.hecho;
+  const pendiente = (b) => !b.hecho;
   const enCurso = enFoco ? bloques.find((b) => pendiente(b) && b.asignatura === estado.asignatura) : null;
+  const modoEnMarcha = buscarModo(estado.modo);
   const arrancar = (b) => {
     if (estado.pendienteNota) cerrarNota();
-    elegirAsignatura(b.asignatura, b.materia?.modo);
+    elegirAsignatura(b.asignatura, b.modo.id);
     empezar();
   };
 
@@ -28,7 +30,7 @@ export default function AgendaHoy() {
           <BloqueHorario
             key={`${b.inicio}-${b.tipo}`}
             bloque={b}
-            enCurso={b === enCurso}
+            enCurso={b === enCurso ? modoEnMarcha : null}
             alEmpezar={!enFoco && pendiente(b) ? () => arrancar(b) : null}
             alContar={enFoco && pendiente(b) && b.asignatura !== estado.asignatura ? () => contarEn(b.asignatura) : null}
           />
@@ -36,7 +38,7 @@ export default function AgendaHoy() {
       </ol>
       {bloques.length === 0 ? <p className={styles.consejo}>Hoy no tienes nada en el horario. Pulsa «Editar» para añadir tus tomates.</p> : null}
       {!enFoco && siguiente ? (
-        <button type="button" className={styles.accion} data-color={siguiente.materia?.color ?? 'violeta'} onClick={() => arrancar(siguiente)}>
+        <button type="button" className={styles.accion} data-color={siguiente.modo.color} onClick={() => arrancar(siguiente)}>
           {siguiente.atrasado ? `↺ Recuperar ${siguiente.materia?.corto ?? 'tomate'} ahora · era a las ${siguiente.inicio}` : `▶ Empezar ${siguiente.materia?.corto ?? 'tomate'} · toca a las ${siguiente.inicio}`}
         </button>
       ) : null}

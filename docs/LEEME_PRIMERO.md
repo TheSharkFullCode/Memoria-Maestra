@@ -105,7 +105,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `data/config.js` | constantes | Duraciones (25/5/15), 4 tomates por ciclo, claves de localStorage, marca | Todo |
 | `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal (retos 5/5/10/15/5 por rondas: al cumplirlo, empieza otra ronda; los que cambiaste con − + en Hoy se respetan) | Hoy, Estadísticas |
 | `data/asignaturas.js` | `{ id, nombre, corto, color, pieza, modo }` | Las 4 asignaturas en orden de prioridad | Hoy, Semana, Historial, Fichas |
-| `data/horario.js` | `HORARIO[0-6] = [{ inicio, fin, tipo: 'tomate'|'clase'|'descanso', asignatura?, texto? }]` | El horario de cada día | Hoy, Semana, Historial |
+| `data/horario.js` | `HORARIO[0-6] = [{ inicio, fin, tipo: 'tomate', asignatura, modo? }]` | Los tomates de cada día (solo tomates; `modo` por defecto el de la asignatura, da el color) | Hoy |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
 | `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META_DIA` (1 tomate mínimo, 2 reto), `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES`, `COPAS` | Reglas del juego: puntos y copas acumulados para siempre; ritmo real del día | Semana, Historial, Ritual, Hoy |

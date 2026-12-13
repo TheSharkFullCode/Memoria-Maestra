@@ -170,6 +170,11 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   los pendientes para apuntar el tomate a otro (`utils/pomodoro-asignar.js` → `contarEn`, con tests); «Editar» siempre activo;
   los ▶ se ven siempre que no haya un tomate en marcha. El aviso dice qué haces (el modo) y a qué asignatura cuenta, con
   «No es de …» para quitarla si no coincide.
+- [x] **Horario = solo tomates, con color, reloj y minutos** — fuera descansos, clase y «entrenar, ducha…» (datos, editor y
+  agenda). Cada tomate del horario lleva un modo (por defecto el de su asignatura) y se pinta del color de ese modo, el mismo
+  que el tomate grande; ▶ lo empieza en ese modo. El bloque en marcha toma el color del modo que corre y enseña el mismo
+  reloj y barra que el tomate grande (`RelojBloque`). Cada bloque apunta sus minutos: «✓ 25 min» al terminar o «12 min a
+  medias» si se paró (`planDelDia` en `utils/asignaturas.js`, con tests). El editor elige asignatura y modo por tomate.
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

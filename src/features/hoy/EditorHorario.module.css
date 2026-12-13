@@ -2,7 +2,7 @@
 .editor { display: grid; gap: var(--esp-3); }
 .lista { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
 
-.fila { display: grid; grid-template-columns: 5.5rem 5.5rem 6.5rem 1fr 2rem; align-items: center; gap: var(--esp-2); }
+.fila { display: grid; grid-template-columns: 5.5rem 5.5rem 1fr 1fr 2rem; padding-inline-start: var(--esp-2); border-inline-start: 4px solid var(--c-fuerte); border-radius: var(--radio-s); align-items: center; gap: var(--esp-2); }
 .fila input,
 .fila select,
 .pie select { min-width: 0; padding: var(--esp-2); border: var(--borde); border-radius: var(--radio-s); background: var(--fondo); font: inherit; font-size: var(--fs-peque); }
@@ -16,8 +16,10 @@
 .pie label { display: grid; gap: 2px; color: var(--texto-suave); font-size: var(--fs-mini); }
 .restablecer { margin-inline-start: auto; border: 0; background: none; color: var(--texto-suave); font-size: var(--fs-peque); text-decoration: underline; cursor: pointer; }
 
-/* En pantallas estrechas, cada fila en dos líneas: horas y tipo arriba, qué y quitar abajo */
+/* En pantallas estrechas, cada fila en dos líneas: horas y quitar arriba, asignatura y modo abajo */
 @container (max-width: 30rem) {
   .fila { grid-template-columns: 1fr 1fr 1fr; }
-  .fila > :nth-child(4) { grid-column: 1 / 3; }
+  .fila { grid-template-columns: 1fr 1fr 2rem; grid-template-areas: 'ini fin quitar' 'asig modo modo'; }
+  .fila > :nth-child(1) { grid-area: ini; } .fila > :nth-child(2) { grid-area: fin; } .fila > :nth-child(3) { grid-area: asig; }
+  .fila > :nth-child(4) { grid-area: modo; } .fila > :nth-child(5) { grid-area: quitar; }
 }
