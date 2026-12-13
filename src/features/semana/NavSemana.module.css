@@ -17,4 +17,3 @@
 
 .flecha:hover:not(:disabled) { background: var(--tinta-alta); }
 .flecha:disabled { opacity: 0.3; cursor: not-allowed; }
-.flecha:focus-visible { outline-color: var(--sol); }

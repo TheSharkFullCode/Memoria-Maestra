@@ -41,17 +41,3 @@
     radial-gradient(40rem 24rem at 90% 0%, rgb(124 58 237 / 0.12), transparent),
     radial-gradient(32rem 20rem at 0% 30%, rgb(47 91 255 / 0.08), transparent);
 }
-
-/* Paneles de medida (Semana e Historial): fondo de tinta azul noche con textos claros y el tomate como acento */
-:root {
-  --tinta: #1d2156;
-  --tinta-alta: #272c6b;
-  --tinta-linea: rgb(255 255 255 / 0.14);
-  --tinta-texto: #eef0ff;
-  --tinta-suave: #b4b9e6;
-  --dia-reto: linear-gradient(180deg, var(--naranja), var(--coral));
-  --dia-minimo: var(--coral);
-  --dia-algo: rgb(255 90 95 / 0.45);
-  --dia-vacio: rgb(255 255 255 / 0.08);
-  --alto-medidor: 11rem;
-}

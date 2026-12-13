@@ -1,0 +1,22 @@
+/* Panel de tinta (azul noche) que abre Semana e Historial: las cifras que más importan, sobre fondo oscuro */
+.panel-tinta {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--esp-6);
+  padding: clamp(var(--esp-5), 4vw, var(--esp-7));
+  border-radius: var(--radio-l);
+  background: var(--tinta);
+  color: var(--tinta-texto);
+  box-shadow: var(--sombra-2);
+}
+
+.panel-tinta :focus-visible { outline-color: var(--sol); }
+
+/* Estado de un día, compartido por el medidor, el calendario y el diario */
+[data-estado='reto'] { --estado: var(--dia-reto); --estado-suave: var(--naranja-12); --estado-texto: var(--naranja-texto); }
+[data-estado='minimo'] { --estado: var(--dia-minimo); --estado-suave: var(--coral-12); --estado-texto: var(--coral-texto); }
+[data-estado='algo'] { --estado: var(--dia-algo); --estado-suave: var(--coral-12); --estado-texto: var(--coral-texto); }
+[data-estado='vacio'],
+[data-estado='hoy'],
+[data-estado='futuro'] { --estado: var(--dia-vacio); --estado-suave: var(--fondo-suave); --estado-texto: var(--texto-suave); }
+[data-estado='marcha'] { --estado: var(--grad-frio); --estado-suave: var(--violeta-12); --estado-texto: var(--violeta-texto); }

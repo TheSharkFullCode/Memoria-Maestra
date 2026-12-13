@@ -1,15 +1,4 @@
-/* Panel de tinta de la semana: la cifra grande de tomates y su carril frente al mínimo y al reto */
-.panel {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--esp-6);
-  padding: clamp(var(--esp-5), 4vw, var(--esp-7));
-  border-radius: var(--radio-l);
-  background: var(--tinta);
-  color: var(--tinta-texto);
-  box-shadow: var(--sombra-2);
-}
-
+/* Dentro del panel de tinta de la semana: la cifra grande de tomates y su carril frente al mínimo y al reto */
 .cabeza { display: grid; gap: var(--esp-5); align-items: end; }
 
 @media (min-width: 48rem) {

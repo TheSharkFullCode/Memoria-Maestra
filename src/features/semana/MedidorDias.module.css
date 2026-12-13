@@ -20,11 +20,7 @@
 .pista::before { inset-block-end: var(--linea-minimo); border-top: 1px dashed var(--sol); }
 .pista::after { inset-block-end: var(--linea-reto); border-top: 1px solid var(--naranja); }
 
-.barra { display: block; inline-size: 100%; border-radius: var(--radio-s); transition: block-size var(--duracion) ease; }
-[data-estado='reto'] .barra { background: var(--dia-reto); }
-[data-estado='minimo'] .barra { background: var(--dia-minimo); }
-[data-estado='algo'] .barra,
-[data-estado='vacio'] .barra { background: var(--dia-algo); }
+.barra { display: block; inline-size: 100%; border-radius: var(--radio-s); background: var(--estado); transition: block-size var(--duracion) ease; }
 [data-estado='futuro'] .pista { opacity: 0.4; }
 [data-hoy] .pista { outline: 2px solid var(--tinta-texto); outline-offset: 3px; }
 

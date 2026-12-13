@@ -1,5 +1,6 @@
 /* Solo importa los estilos globales. El orden importa: tokens → base → utilidades → animaciones. */
 @import './styles/tokens.css';
+@import './styles/tokens-paneles.css';
 @import './styles/tokens-tipografia.css';
 @import './styles/tokens-medidas.css';
 @import './styles/colores.css';
@@ -7,5 +8,6 @@
 @import './styles/utilidades.css';
 @import './styles/textos.css';
 @import './styles/botones.css';
+@import './styles/paneles.css';
 @import './styles/animaciones.css';
 @import './styles/animaciones-juego.css';

@@ -2,6 +2,7 @@ import { ASIGNATURAS } from '../data/asignaturas.js';
 import { MARCA } from '../data/config.js';
 import { CONSEJOS_DESCANSO } from '../data/descanso.js';
 import { HORARIO } from '../data/horario.js';
+import { ESTADOS_DIA } from '../data/estados-dia.js';
 import { CAPITULOS } from '../data/libro/index.js';
 import { MENU } from '../data/menu.js';
 import { MODOS } from '../data/modos.js';
@@ -19,6 +20,7 @@ export const useRitual = () => RITUAL;
 export const useConsejosDescanso = () => CONSEJOS_DESCANSO;
 export const useAsignaturas = () => ASIGNATURAS;
 export const useHorario = () => HORARIO;
+export const useEstadosDia = () => ESTADOS_DIA;
 
 /** Una asignatura por su id (null si el tomate no tiene asignatura) */
 export const buscarAsignatura = (id) => ASIGNATURAS.find((a) => a.id === id) ?? null;

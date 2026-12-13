@@ -11,7 +11,7 @@ export default function PanelSemana({ semana, alMover }) {
   const marca = (panel.meta.minimo / panel.meta.reto) * 100;
 
   return (
-    <section className={styles.panel} aria-label="Resumen de la semana">
+    <section className="panel-tinta" aria-label="Resumen de la semana">
       <NavSemana semana={semana} alMover={alMover} />
       <div className={styles.cabeza}>
         <p className={styles.total}>
