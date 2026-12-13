@@ -183,6 +183,9 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   foco), 🔥 fuego de la racha (Chispa 3 días, Hoguera 7, Incendio 14, Fuego azul 30, Volcán 60, con tu mejor racha) y 🏆
   vitrina de copas— y los puntos de la semana por partes. Reglas en `data/tesoros.js`, cálculos en `utils/tesoros.js` (tests).
   «A qué le diste tu tiempo» pasa debajo, a todo el ancho y en columnas.
+- [x] **Horario: el modo manda** — en cada tomate del horario el título grande es el modo (Código / trabajo, Estudiar…) y
+  debajo, en pequeño, la asignatura (o «Otra cosa») y los minutos; en el editor el modo va primero y la asignatura después.
+  Los datos guardados no cambian (cada tomate sigue teniendo asignatura y modo).
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

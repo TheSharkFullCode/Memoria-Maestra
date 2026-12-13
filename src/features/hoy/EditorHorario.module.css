@@ -16,10 +16,10 @@
 .pie label { display: grid; gap: 2px; color: var(--texto-suave); font-size: var(--fs-mini); }
 .restablecer { margin-inline-start: auto; border: 0; background: none; color: var(--texto-suave); font-size: var(--fs-peque); text-decoration: underline; cursor: pointer; }
 
-/* En pantallas estrechas, cada fila en dos líneas: horas y quitar arriba, asignatura y modo abajo */
+/* En pantallas estrechas, cada fila en dos líneas: horas y quitar arriba, modo y asignatura abajo */
 @container (max-width: 30rem) {
   .fila { grid-template-columns: 1fr 1fr 1fr; }
-  .fila { grid-template-columns: 1fr 1fr 2rem; grid-template-areas: 'ini fin quitar' 'asig modo modo'; }
-  .fila > :nth-child(1) { grid-area: ini; } .fila > :nth-child(2) { grid-area: fin; } .fila > :nth-child(3) { grid-area: asig; }
-  .fila > :nth-child(4) { grid-area: modo; } .fila > :nth-child(5) { grid-area: quitar; }
+  .fila { grid-template-columns: 1fr 1fr 2rem; grid-template-areas: 'ini fin quitar' 'modo asig asig'; }
+  .fila > :nth-child(1) { grid-area: ini; } .fila > :nth-child(2) { grid-area: fin; } .fila > :nth-child(3) { grid-area: modo; }
+  .fila > :nth-child(4) { grid-area: asig; } .fila > :nth-child(5) { grid-area: quitar; }
 }
