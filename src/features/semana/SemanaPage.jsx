@@ -8,7 +8,7 @@ import Celebracion from './Celebracion.jsx';
 import PanelSemana from './PanelSemana.jsx';
 import RepartoAsignaturas from './RepartoAsignaturas.jsx';
 
-/** La semana medida con tu ritmo real (1 tomate al día el mínimo, 2 el reto), tus asignaturas y tu carrera */
+/** La semana medida con tu ritmo real (1 tomate al día el mínimo, 2 el reto), tu carrera (el juego) y tus asignaturas */
 export default function SemanaPage() {
   const [salto, setSalto] = useState(0);
   const semana = usePanelSemana(salto);
@@ -23,11 +23,11 @@ export default function SemanaPage() {
       entradilla={`Tu ritmo real: ${porDia.minimo} tomate al día es el mínimo y ${porDia.reto} son el reto. A la semana, ${meta.minimo} cumplen y ${meta.reto} es una semana redonda.`}
     >
       <PanelSemana semana={semana} alMover={(paso) => setSalto((s) => Math.min(0, s + paso))} />
-      <Ventana titulo="A qué le diste tu tiempo" color="violeta">
-        <RepartoAsignaturas reparto={semana.reparto} actual={semana.actual} />
-      </Ventana>
-      <Ventana titulo="Tu carrera" color="naranja">
+      <Ventana titulo="Tu carrera" color="naranja" ancha>
         <Carrera juego={juego} />
+      </Ventana>
+      <Ventana titulo="A qué le diste tu tiempo" color="violeta" ancha>
+        <RepartoAsignaturas reparto={semana.reparto} actual={semana.actual} />
       </Ventana>
       <Celebracion juego={juego} />
     </Pantalla>

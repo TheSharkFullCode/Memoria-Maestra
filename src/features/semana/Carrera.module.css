@@ -1,23 +1,11 @@
-/* Tu carrera: nivel arriba, dos metas con barra fina y tres datos en fila */
-.carrera { display: grid; gap: var(--esp-4); }
-.nivel { display: flex; align-items: center; gap: var(--esp-3); }
-.nivel .nota { margin: 0; }
-.titulo { margin: 0; font-family: var(--fuente-titulo); font-size: var(--fs-h3); font-weight: 700; }
+/* Tu carrera: cabecera con nivel y puntos, el camino de niveles, los tesoros y los puntos de la semana */
+.carrera { display: grid; gap: var(--esp-5); }
+.cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3) var(--esp-5); }
+.nivel { flex: 1 1 14rem; display: grid; gap: var(--esp-1); }
+.nivel :global(.nota) { margin: 0; }
+.nombre { margin: 0; font-family: var(--fuente-titulo); font-size: var(--fs-h2); font-weight: 700; line-height: 1.1; }
+.nombre span { margin-inline-start: var(--esp-2); padding: 2px var(--esp-2); border-radius: var(--radio-total); background: var(--naranja-12); color: var(--naranja-texto); font-family: var(--fuente-texto); font-size: var(--fs-mini); vertical-align: middle; }
 
-.meta { display: grid; gap: var(--esp-2); }
-.meta p { display: flex; justify-content: space-between; gap: var(--esp-3); margin: 0; font-size: var(--fs-peque); }
-.meta span { color: var(--texto-suave); }
-.meta strong { font-variant-numeric: tabular-nums; }
-
-.datos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--esp-3);
-  margin: 0;
-  padding-top: var(--esp-4);
-  border-top: var(--borde);
-}
-
-.datos div { display: flex; flex-direction: column-reverse; gap: var(--esp-1); }
-.datos dt { color: var(--texto-suave); font-size: var(--fs-peque); line-height: 1.3; }
-.datos dd { margin: 0; font-family: var(--fuente-titulo); font-size: var(--fs-cifra); font-weight: 700; font-variant-numeric: tabular-nums; }
+.puntos { flex: 1 1 16rem; display: grid; gap: var(--esp-2); }
+.puntos p { margin: 0; color: var(--texto-suave); font-size: var(--fs-peque); }
+.puntos strong { color: var(--violeta-texto); font-family: var(--fuente-titulo); font-size: var(--fs-h2); font-variant-numeric: tabular-nums; }

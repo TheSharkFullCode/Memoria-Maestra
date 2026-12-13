@@ -1,6 +1,6 @@
 /* Reparto del tiempo por asignatura: nombre, minutos, barra fina y la última vez que la tocaste */
 .reparto { display: grid; gap: var(--esp-4); }
-.filas { display: grid; gap: var(--esp-5); margin: 0; padding: 0; list-style: none; }
+.filas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--esp-4) var(--esp-6); margin: 0; padding: 0; list-style: none; }
 .fila { display: grid; gap: var(--esp-2); }
 .linea { display: flex; align-items: baseline; gap: var(--esp-3); margin: 0; }
 

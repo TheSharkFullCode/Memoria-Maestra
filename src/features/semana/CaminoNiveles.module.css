@@ -1,0 +1,34 @@
+/* Camino de niveles: 5 pasos unidos por una línea que se llena hasta tu nivel */
+.camino { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+.paso { position: relative; display: grid; justify-items: center; gap: 2px; text-align: center; }
+
+/* La línea que une cada paso con el siguiente, llena según el avance */
+.paso:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline: calc(50% + 1.75rem) calc(-50% + 1.75rem);
+  block-size: 4px;
+  border-radius: var(--radio-total);
+  background: linear-gradient(90deg, var(--naranja) var(--avance), var(--linea) var(--avance));
+}
+
+.icono { position: relative; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: var(--radio-total); background: var(--fondo-suave); }
+.icono img { inline-size: 2.25rem; block-size: 2.25rem; }
+[data-estado='ganado'] .icono { background: var(--naranja-12); }
+[data-estado='actual'] .icono { background: var(--naranja-12); box-shadow: 0 0 0 3px var(--naranja); }
+[data-estado='bloqueado'] .icono img { filter: grayscale(1); opacity: 0.35; }
+.candado { position: absolute; inset-block-end: -4px; inset-inline-end: -4px; font-size: var(--fs-mini); }
+
+.nombre { font-size: var(--fs-peque); font-weight: 700; }
+[data-estado='bloqueado'] .nombre { color: var(--texto-suave); font-weight: 500; }
+.desde { color: var(--texto-suave); font-size: var(--fs-mini); }
+[data-estado='ganado'] .desde { color: var(--menta-texto); font-weight: 700; }
+
+/* En móvil solo se lee el nombre de tu nivel; el resto se reconoce por su icono y sus puntos */
+@container (max-width: 32rem) {
+  .icono { inline-size: 2.5rem; block-size: 2.5rem; }
+  .paso:not(:last-child)::after { inset-block-start: 1.25rem; inset-inline: calc(50% + 1.5rem) calc(-50% + 1.5rem); }
+  .paso:not([data-estado='actual']) .nombre { display: none; }
+  .nombre { font-size: var(--fs-mini); }
+}

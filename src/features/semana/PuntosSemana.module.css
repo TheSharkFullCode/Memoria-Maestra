@@ -1,0 +1,7 @@
+/* Los puntos de la semana en una franja: el total y sus partes como etiquetas */
+.semana { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-4); padding-top: var(--esp-4); border-top: var(--borde); }
+.total { margin: 0; color: var(--texto-suave); font-size: var(--fs-peque); }
+.total strong { color: var(--violeta-texto); font-family: var(--fuente-titulo); font-size: var(--fs-cifra); }
+.partes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+.partes li { padding: 2px var(--esp-3); border-radius: var(--radio-total); background: var(--fondo-suave); font-size: var(--fs-peque); font-weight: 600; }
+.partes [data-vacio] { color: var(--texto-suave); font-weight: 400; }

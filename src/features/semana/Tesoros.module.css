@@ -1,0 +1,17 @@
+/* Los tres tesoros en fila (uno debajo de otro en móvil), cada uno con su color */
+.tesoros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--esp-3); }
+
+.tesoro {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  border: 1px solid var(--c-suave);
+  border-radius: var(--radio-m);
+  background: linear-gradient(160deg, var(--c-suave), var(--fondo) 75%);
+}
+
+.titulo { margin: 0; color: var(--c-texto); font-size: var(--fs-peque); font-weight: 700; }
+.cifra { margin: 0; font-family: var(--fuente-titulo); font-size: var(--fs-h2); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.iconos { margin: 0; min-block-size: 1.5em; font-size: 1.25rem; letter-spacing: 2px; line-height: 1.4; }
+.nota { margin: 0; color: var(--texto-suave); font-size: var(--fs-peque); line-height: 1.4; }
