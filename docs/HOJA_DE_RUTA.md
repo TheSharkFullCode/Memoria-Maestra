@@ -186,6 +186,9 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
 - [x] **Horario: el modo manda** — en cada tomate del horario el título grande es el modo (Código / trabajo, Estudiar…) y
   debajo, en pequeño, la asignatura (o «Otra cosa») y los minutos; en el editor el modo va primero y la asignatura después.
   Los datos guardados no cambian (cada tomate sigue teniendo asignatura y modo).
+- [x] **Nueva ficha como tarjetas** — temas en chips de su color, la cara A (❓ Pregunta) y la cara B (✅ Respuesta) como
+  dos tarjetas grandes con renglones y contador, el 💡 truco a todo el ancho, Ctrl + Enter para añadir rápido y aviso «✨
+  ¡Ficha añadida! Ya tienes N en este tema» (`NuevaFicha`, `CaraFicha`). Los datos de la ficha no cambian.
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).
