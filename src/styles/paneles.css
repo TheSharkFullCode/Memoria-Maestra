@@ -19,4 +19,5 @@
 [data-estado='vacio'],
 [data-estado='hoy'],
 [data-estado='futuro'] { --estado: var(--dia-vacio); --estado-suave: var(--fondo-suave); --estado-texto: var(--texto-suave); }
-[data-estado='marcha'] { --estado: var(--grad-frio); --estado-suave: var(--violeta-12); --estado-texto: var(--violeta-texto); }
+[data-estado='marcha'],
+[data-estado='pausa'] { --estado: var(--grad-frio); --estado-suave: var(--violeta-12); --estado-texto: var(--violeta-texto); }

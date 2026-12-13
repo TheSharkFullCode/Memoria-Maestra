@@ -29,6 +29,12 @@ describe('diario', () => {
     expect(s.desde).toBeCloseTo(50);
     expect(s.ancho).toBeCloseTo(5);
   });
+  it('la línea pinta cada tramo por separado: la pausa queda en blanco', () => {
+    const inicio = +new Date(2026, 11, 7, 15);
+    const t = { id: 'p', asignatura: 'a', tramos: [{ modo: 'codigo', inicio, fin: inicio + 10 * MIN }, { modo: 'codigo', inicio: inicio + 30 * MIN, fin: inicio + 45 * MIN }] };
+    expect(lineaDia([t], new Date(2026, 11, 7)).map((s) => Math.round(s.ancho * 1080) / 100)).toEqual([10, 15]);
+  });
+
   it('el tomate en marcha se mide hasta ahora sin cambiar el original', () => {
     const inicio = +new Date(2026, 11, 13, 10);
     const enMarcha = { id: 'x', inicio, tramos: [{ modo: 'codigo', inicio, fin: null }] };

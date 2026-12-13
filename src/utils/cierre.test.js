@@ -20,8 +20,8 @@ describe('cierre semanal', () => {
 
   it('sin tomates no descarga nada: solo marca el cierre como hecho', () => {
     const ahora = fecha('2026-11-30T10:00:00');
-    expect(accionCierre(null, ahora, [])).toBe('marcar');
-    expect(accionCierre(null, ahora, [{ id: 'a' }])).toBe('descargar');
-    expect(accionCierre(DOM_21, ahora, [{ id: 'a' }])).toBe('nada');
+    expect(accionCierre(null, ahora, () => [])).toBe('marcar');
+    expect(accionCierre(null, ahora, () => [{ id: 'a' }])).toBe('descargar');
+    expect(accionCierre(DOM_21, ahora, () => { throw new Error('no debe leer'); })).toBe('nada');
   });
 });

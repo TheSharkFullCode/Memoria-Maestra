@@ -18,7 +18,7 @@ export function useCierreSemanal() {
 
   const comprobar = useEffectEvent(() => {
     const ahora = Date.now();
-    const accion = accionCierre(hecho, ahora, leer(CLAVES.tomates, []));
+    const accion = accionCierre(hecho, ahora, () => leer(CLAVES.tomates, []));
     if (accion === 'nada') return;
     const cierre = ultimoCierre(ahora);
     setHecho(cierre);

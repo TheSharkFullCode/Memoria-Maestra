@@ -10,8 +10,9 @@ export default function MedidorDias({ panel }) {
     <div className={styles.medidor} style={{ '--linea-minimo': `${panel.lineas.minimo}%`, '--linea-reto': `${panel.lineas.reto}%` }}>
       <ol className={styles.dias}>
         {panel.dias.map((d, i) => (
-          <li key={+d.dia} className={styles.dia} data-estado={d.estado} data-hoy={d.esHoy || undefined} aria-label={`${NOMBRES_DIAS[i]}: ${formatearMinutos(d.minutos)}, ${estados[d.estado].toLowerCase()}`}>
-            <span className={styles.cifra} aria-hidden="true">{d.minutos >= 1 ? formatearMinutos(d.minutos) : '—'}</span>
+          <li key={+d.dia} className={styles.dia} data-estado={d.estado} data-hoy={d.esHoy || undefined}>
+            <span className="sr-only">{NOMBRES_DIAS[i]}: {formatearMinutos(Math.floor(d.minutos))}, {estados[d.estado].toLowerCase()}</span>
+            <span className={styles.cifra} aria-hidden="true">{d.minutos >= 1 ? formatearMinutos(Math.floor(d.minutos)) : '—'}</span>
             <span className={styles.pista} aria-hidden="true">
               <span className={styles.barra} style={{ blockSize: `${Math.min(100, (d.minutos / panel.escala) * 100)}%` }} />
             </span>
@@ -20,8 +21,8 @@ export default function MedidorDias({ panel }) {
         ))}
       </ol>
       <p className={styles.leyenda} aria-hidden="true">
-        <span className={styles.leyendaMinimo}>1 tomate · mínimo</span>
-        <span className={styles.leyendaReto}>2 tomates · reto</span>
+        <span className={styles.leyendaMinimo}>{panel.porDia.minimo} tomate al día · mínimo</span>
+        <span className={styles.leyendaReto}>{panel.porDia.reto} tomates al día · reto</span>
       </p>
     </div>
   );

@@ -9,12 +9,12 @@
 | Campo | Valor |
 |---|---|
 | Nombre | Memoria Maestra |
-| Repo · rama | `TheSharkFullCode/Memoria-Maestra` · `main` (v2 en la rama `v2-asignaturas-supabase` hasta que Oscar la pruebe) |
+| Repo · rama | `TheSharkFullCode/Memoria-Maestra` · `main` (v2.2 en la rama `v2.2-semana-historial` hasta que Oscar la pruebe) |
 | Carpeta local | `OneDrive\Escritorio\Gamma tech\PROYECTOS REACT-PORTAFOLIOS\SUPER - - MEMORIA\Memoria-Maestra` |
 | URL publicada | Vercel (proyecto `memoria-maestra`; cada push a `main` la actualiza) |
 | Autor | Oscar Rodríguez |
-| Versión actual | v2.1 · 12/12/2026 (ver «v2 por fases» y «v2.1» en `HOJA_DE_RUTA.md`) |
-| Estado | v2 en pruebas: nube (Supabase), asignaturas con horario, conexión medida, historial y fichas por temas |
+| Versión actual | v2.2 · 13/12/2026 (ver «v2.2» en `HOJA_DE_RUTA.md`) |
+| Estado | v2.2: Semana e Historial rediseñados, meta real (1-2 tomates al día) y fallos arreglados. Supabase: pendiente de comprobar |
 
 ## 2. De qué trata
 - **Qué es, en una frase:** un Pomodoro que mide a qué dedicas cada minuto de estudio, con objetivos
@@ -61,9 +61,9 @@ Space Grotesk (títulos) e Inter (texto). Sin otras librerías: los gráficos so
 | # | Ruta | Componente | Qué muestra |
 |---|---|---|---|
 | 0 | `/` | `features/hoy/HoyPage` | **Asignatura del tomate**, **horario de hoy hora a hora** con un tomate por asignatura, tomate gigante, **tu ritmo de la semana por modo** (debajo de la tarea) del color del modo que mide, "Guardando en…" con el reparto en vivo por modos, modos, materia, cierre, descanso, plan del día y frase |
-| 1 | `/semana` | `features/semana/SemanaPage` | La semana como juego: marcador (puntos, nivel), racha día a día, veredicto de hoy, vitrina de copas, objetivos y cifras, **conexión día a día**; celebración al lograr algo |
+| 1 | `/semana` | `features/semana/SemanaPage` | **Panel de tinta** con ← → entre semanas: tomates frente a la meta real (mínimo 7, reto 14), medidor de 7 días con líneas de 1 y 2 tomates, foco, días con foco, conectado y % aprovechado · **A qué le diste tu tiempo** (minutos por asignatura, última vez y la más olvidada) · **Tu carrera** (nivel, puntos, horas, racha, copas); celebración al lograr algo |
 | 2 | `/estadisticas` | `features/estadisticas/EstadisticasPage` | Semana / Mes con ← →: barras por día (con el tiempo conectado en gris detrás), donut por modo, cifras, mapa de horas, calendario; aviso si la semana está vacía; tus copias |
-| 3 | `/historial` | `features/historial/HistorialPage` | Cada día (hoy y anteriores) por asignaturas: horario cumplido, tomates hechos/faltó, minutos, tarea y recuerdo; foco, conexión y sesiones plegadas; copia de seguridad y estado de la nube |
+| 3 | `/historial` | `features/historial/HistorialPage` | **Constancia** (calendario de 4 semanas, días con foco, mejor racha, media) · **Día a día** como línea de tiempo: estado del día, foco, línea de horas 6-24 por asignatura, minutos por asignatura, tarea y recuerdo, huecos de días sin foco y el tomate en marcha · copia de seguridad y nube |
 | 4 | `/fichas` | `features/fichas/FichasPage` | Sistema Leitner **por temas** (pestañas por asignatura + General): repaso de hoy, cajas, nuevas fichas y lista del tema |
 | 5 | `/libro` | `features/libro/LibroPage` | Índice de los 14 capítulos |
 | 6 | `/libro/:id` | `features/libro/CapituloPage` | Un capítulo, con navegación por pasos y flechas ← → |
@@ -103,12 +103,13 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | Archivo de datos | Forma | Qué contiene | Lo muestra |
 |---|---|---|---|
 | `data/config.js` | constantes | Duraciones (25/5/15), 4 tomates por ciclo, claves de localStorage, marca | Todo |
-| `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal | Hoy, Semana, Estadísticas |
+| `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal (2+2+3+5+2 = 14, tu reto; los que cambiaste con − + en Hoy se respetan) | Hoy, Estadísticas |
 | `data/asignaturas.js` | `{ id, nombre, corto, color, pieza, modo }` | Las 4 asignaturas en orden de prioridad | Hoy, Semana, Historial, Fichas |
 | `data/horario.js` | `HORARIO[0-6] = [{ inicio, fin, tipo: 'tomate'|'clase'|'descanso', asignatura?, texto? }]` | El horario de cada día | Hoy, Semana, Historial |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |
 | `data/libro/*.js` | `{ id, antetitulo, titulo, destacado, color, pieza, intro, idea, tarjetas[], ejemplo }` | 14 capítulos | Libro |
-| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES`, `COPAS` (niveles acumulados por modo) | Reglas del juego: puntos y copas acumulados para siempre | Semana, Ritual |
+| `data/juego.js` | `PUNTOS`, `MIN_DIA_ACTIVO`, `META_DIA` (1 tomate mínimo, 2 reto), `META` (1000 puntos, 500 h), `HITO_HORAS`, `NIVELES`, `COPAS` | Reglas del juego: puntos y copas acumulados para siempre; ritmo real del día | Semana, Historial, Ritual, Hoy |
+| `data/estados-dia.js` | `ESTADOS_DIA` | Nombre de cada estado de un día (Reto cumplido, Mínimo cumplido…) | Semana, Historial |
 | `data/ritual.js` · `data/descanso.js` | ritual: `{ id, color, pieza, titulo, tiempo, texto, porque, auto?, enlace? }` · descanso: `{ pieza, texto }` | Ritual y consejos de descanso | Ritual, Hoy |
 | `data/imagenes*.js` | `nombre → alt` | Catálogo de imágenes | Pieza, Escena |
 
@@ -127,6 +128,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:misfrases` | tus frases propias `[{ id, texto, creada }]` (empieza con la tuya del 30/11) |
 | `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
+| `mm-nube:local` | `'1'` si elegiste «Seguir sin nube» (no se sube a la nube; «Entrar en la nube» en Historial lo borra) |
 
 ### 8.1 La nube (Supabase) · desde la v2
 - **Proyecto:** `finanzas-oscar-apps` (compartido con Finanzas Pro y Pizarra Estelar). **Tabla:** `public.mm_almacen`
@@ -153,16 +155,18 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `useRegistro()` | tomates, sesiones de conexión, objetivos, fichas y sus acciones | Casi todas las pantallas |
 | `usePomodoro()` | `estado` + `empezar`, `pausar`, `reanudar`, `parar`, `elegirModo`, `elegirMateria`, `saltarDescanso`, `cerrarNota` | Hoy, MiniTomate, Fichas |
 | `useRestante(estado)` | ms que quedan, total y progreso | Tomate, MiniTomate |
-| `useResumenSemana()` | progresos por modo, modo que toca, días restantes, cifras de hoy y de la semana | Hoy, Semana |
+| `useResumenSemana()` | progresos por modo, modo que toca, días restantes y cifras de hoy (foco, tomates, conectado) | Hoy, Semana |
 | `useContenido.js` | `useModos`, `useCapitulos`, `useRitual`, `useMenu`, `useMarca`, `buscarModo`… | Pantallas |
 | `useAhora(ms)` | la hora actual, que se actualiza sola | Relojes y cálculos |
-| `useJuego()` | `total` y `semana` (esfuerzo), puntos acumulados y de la semana, nivel, racha, días, meta y veredicto de hoy, ritualHoy, frase | Semana, Ritual |
+| `useJuego()` | `total` y `semana` (esfuerzo), puntos acumulados y de la semana, nivel, racha, copas, `meta` (1000 puntos / 500 h), veredicto de hoy (meta del día = 2 tomates), ritualHoy, frase | Semana, Ritual |
 | `useHistorico()` | almacén `mm:historico` (vive en RegistroProvider) | contexto |
 | `useMiRitual()` | pasos de hoy con `hecho`, cuántos, siguiente, tu porqué, semana de rituales, `marcar`, `escribir` | Ritual |
 | `useRecordatorio(tomateId?)` | la frase de recordatorio de un tomate (o del último cumplido); si hoy no escribiste frase, mezcla las de Brian Tracy | Hoy, Ritual |
 | `useMisFrases()` | `misFrases`, `guardarFrase`, `borrarFrase` (vive en RegistroProvider) | Ritual, Hoy |
 | `useRitualDiario()` | almacén `mm:ritual` (vive en RegistroProvider) | contexto |
-| `useCierreSemanal()` | cada domingo a las 21:00 (o al abrir la web después) descarga la copia y poda lo anterior a la semana pasada | `layout/AvisoCierre` |
+| `useCierreSemanal()` | cada domingo a las 21:00 (o al abrir la web después) descarga la copia; si el navegador no tiene tomates, solo marca el cierre (no descarga nada) | `layout/AvisoCierre` |
+| `usePanelSemana(salto)` | la semana elegida (0 = esta, -1 = la anterior…): `panel`, `reparto`, `lunes`, `actual`, `puedeAtras` | Semana |
+| `useHistorial(limite)` | `hoy` (con el tomate en marcha), `entradas` (días y huecos), `hayMas`, `constancia` | Historial |
 
 - El Pomodoro trabaja con **marcas de tiempo** (`finEn`), no con un contador: sigue bien aunque cambies
   de pestaña o recargues. Al cambiar de modo a mitad, se cierra un **tramo** y se abre otro.
@@ -187,6 +191,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | Tipografía | `styles/tokens-tipografia.css` | `--fs-h2`, `--fs-h3`, `--fs-cita`, `--fs-texto`, `--fs-peque` |
 | Medidas | `styles/tokens-medidas.css` | `--esp-1…8`, `--radio-*`, `--sombra-*`, `--ancho-tomate`, `--celda-mapa` |
 | Temas | `styles/colores.css` | `data-color="azul|violeta|menta|naranja|rosa|coral"` → `--c-suave`, `--c-texto`, `--c-fuerte` |
+| Paneles (v2.2) | `styles/tokens-paneles.css` · `styles/paneles.css` | `--tinta` (azul noche), `--tinta-texto`, `--tinta-suave`, `--dia-reto/minimo/algo/vacio`, `--alto-medidor` · clase `.panel-tinta` · `data-estado="reto|minimo|algo|vacio|hoy|futuro|marcha"` → `--estado`, `--estado-suave`, `--estado-texto` |
 
 Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Código naranja · Inglés rosa.
 
@@ -205,7 +210,8 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 | Añadir un modo | `data/modos.js` (con un color de `colores.css` y una pieza del catálogo) |
 | Añadir una frase | `data/frases.js` |
 | Añadir o quitar una asignatura | `data/asignaturas.js` + sus tomates en `data/horario.js` |
-| Cambiar el horario | `data/horario.js` (los objetivos semanales salen solos del horario) |
+| Cambiar el horario | `data/horario.js` |
+| Cambiar el ritmo real del día (1 mínimo / 2 reto) | `data/juego.js` (`META_DIA`): cambia solo Semana, Historial y la meta del día |
 | Añadir un capítulo | nuevo archivo en `data/libro/` + importarlo en `data/libro/index.js` |
 | Cambiar un color | `styles/tokens.css` |
 | Añadir una sección al menú | `data/menu.js` + ruta en `App.jsx` |
@@ -227,8 +233,9 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 - La lógica de tramos (`utils/tramos.js`, `utils/pomodoro*.js`) sin actualizar sus tests.
 
 ## 16. Estado y pendientes
-- **Hecho:** v1 completa, v2 en 5 fases y v2.1 (mejoras visuales). 71 tests.
-- **Pendiente de Oscar:** probar la rama `v2-asignaturas-supabase` y unirla a `main` (pasos en `HOJA_DE_RUTA.md`).
+- **Hecho:** v1 completa, v2 en 5 fases, v2.1 (mejoras visuales) y v2.2 (Semana e Historial nuevos y arreglos). 94 tests.
+- **Pendiente de Oscar:** probar la rama `v2.2-semana-historial`, hacer `git push` y unirla a `main` (pasos en `HOJA_DE_RUTA.md`).
+- **Pendiente (aparcado por Oscar):** comprobar el login y los datos en Supabase.
 - **Mejoras futuras:** notificaciones del navegador, horario editable desde la web, sincronizar en vivo entre dos dispositivos abiertos a la vez.
 
 ## 17. Documentos relacionados

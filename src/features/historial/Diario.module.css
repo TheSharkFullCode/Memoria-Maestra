@@ -2,7 +2,7 @@
 .diario { display: grid; margin: 0; padding: 0; list-style: none; }
 .entrada { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--esp-4); }
 .fecha { display: grid; justify-items: center; align-content: start; margin: 0; padding-top: var(--esp-4); color: var(--texto-suave); font-size: var(--fs-peque); line-height: 1.3; }
-.numero { color: var(--texto); font-family: var(--fuente-titulo); font-size: 1.85rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.numero { color: var(--texto); font-family: var(--fuente-titulo); font-size: var(--fs-cifra-l); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
 
 .cuerpo { position: relative; display: grid; gap: var(--esp-3); min-width: 0; padding: var(--esp-4) 0 var(--esp-5) var(--esp-5); border-inline-start: 2px solid var(--linea); }
 .cuerpo::before {
@@ -19,7 +19,7 @@
 }
 
 .cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-3); margin: 0; color: var(--texto-suave); font-size: var(--fs-peque); }
-.cabeza strong { color: var(--texto); font-family: var(--fuente-titulo); font-size: 1.15rem; }
+.cabeza strong { color: var(--texto); font-family: var(--fuente-titulo); font-size: var(--fs-h3); }
 .sello { padding: 2px var(--esp-3); border-radius: var(--radio-total); background: var(--estado-suave); color: var(--estado-texto); font-weight: 700; }
 .cuerpo > :global(.nota) { margin: 0; }
 

@@ -43,12 +43,12 @@ features ──► components/ui (Pantalla, Ventana, Pieza…) ──► data/im
 ### `utils/` (funciones puras, con tests `*.test.js`)
 | Archivo | Funciones |
 |---|---|
-| `tiempo.js` | `formatearReloj`, `formatearMinutos`, `formatearHora`, `formatearDecimal`, `aMinutos` |
+| `tiempo.js` | `formatearReloj`, `formatearMinutos`, `formatearDecimal`, `aMinutos` |
 | `fechas.js` | `inicioDia`, `inicioSemana` (lunes), `sumarDias`, `diasSemana`, `indiceDia`, `inicioMes`, `diasMes`, `claveDia` |
 | `tramos.js` | `solape`, `todosLosTramos`, `duracionTomate`, `cerrarTramo`, `abrirTramo`, `modoPrincipal` |
 | `estadisticas.js` | `minutosPorModo`, `sumaMinutos`, `minutosPorDia`, `contarCompletos`, `minutosConexion` |
 | `mapa-horas.js` · `racha.js` | matriz 7 × 24 de minutos · días seguidos con tomate |
-| `objetivos.js` | `progresoObjetivos`, `modoQueToca`, `ritmoDiario` |
+| `objetivos.js` | `progresoObjetivos`, `modoQueToca` (el texto del ritmo está en `ritmo-texto.js`) |
 | `pomodoro.js` · `pomodoro-fin.js` | `ESTADO_INICIAL`, `empezarFoco`, `pausar`, `reanudar`, `cambiarModo` · `terminarFoco`, `parar`, `terminarDescanso` |
 | `leitner.js` | `crearFicha`, `responder`, `fichasDeHoy`, `contarPorCaja` |
 | `graficos.js` | `trozosDonut`, `segmentosBarra` |
@@ -77,9 +77,9 @@ features ──► components/ui (Pantalla, Ventana, Pieza…) ──► data/im
 | Carpeta | Componentes |
 |---|---|
 | `hoy/` | `HoyPage`, `RelojTomate`, `Tomate` (SVG), `Controles`, `SelectorModo`, `CampoMateria`, `CierreTomate`, `Descanso`, `PlanDelDia`, `FraseDelDia` |
-| `semana/` | `SemanaPage`, `FilaObjetivo`, `ResumenSemana` |
+| `semana/` | `SemanaPage`, `PanelSemana`, `NavSemana`, `MedidorDias`, `CifrasSemana`, `RepartoAsignaturas`, `Carrera`, `Celebracion`, `Confeti` (v2.2) |
 | `estadisticas/` | `EstadisticasPage`, `useRango`, `useDatosRango`, `Navegador`, `VistaSemana`, `VistaMes`, `GraficoDias`, `GraficoModos`, `MapaHoras`, `CalendarioMes`, `CifrasRango` |
-| `historial/` | `HistorialPage`, `useHistorial`, `DiaHistorial`, `FilaTomate`, `CopiaSeguridad` |
+| `historial/` | `HistorialPage`, `useHistorial`, `Constancia`, `EntradaDia`, `LineaDia`, `ApuntesDia`, `RepartoModos` (lo usa Hoy) · `components/datos/CopiaSeguridad` (v2.2) |
 | `fichas/` | `FichasPage`, `RepasoFichas`, `TarjetaRepaso`, `NuevaFicha`, `CajasResumen`, `ListaFichas` |
 | `libro/` | `LibroPage`, `CapituloPage`, `IdeaCapitulo` |
 | `ritual/` | `RitualPage`, `PasoRitual` |
@@ -115,14 +115,26 @@ features ──► components/ui (Pantalla, Ventana, Pieza…) ──► data/im
 | **I** Segregación | Cuatro hooks pequeños (`useTomates`, `useConexion`, `useObjetivos`, `useFichas`) en vez de uno gigante |
 | **D** Inversión de dependencias | Las pantallas piden datos a `useRegistro`, `usePomodoro` y `useContenido`, nunca a `data/` o a `localStorage` directamente |
 
+### v2.2 (13/12/2026) · Semana e Historial nuevos + arreglos
+| Dónde | Archivos |
+|---|---|
+| raíz | `vercel.json` (toda ruta sirve `index.html`: recargar `/semana` ya no da 404) |
+| `data/` | `juego.js` → `META_DIA` (1 tomate mínimo, 2 reto) · `estados-dia.js` (nombres de cada estado de un día) |
+| `styles/` | `tokens-paneles.css` (tinta azul noche y colores de los días) · `paneles.css` (`.panel-tinta` y `data-estado`) |
+| `utils/` | `estado-dia.js`, `semana-panel.js`, `asignaturas-semana.js`, `textos-semana.js`, `constancia.js`, `diario.js`, `linea-dia.js`, `siguiente-tomate.js`, `ritmo-texto.js`, `nube-local.js` (+ tests) |
+| `hooks/` | `usePanelSemana` (la semana elegida con ← →) |
+| Borrados | semana: `Marcador`, `MetasCarrera`, `RachaSemana`, `ResumenSemana`, `VeredictoHoy`, `Vitrina`, `CopaModo`, `ConexionSemana`, `ColumnaConexion`, `VentanaAsignaturas`, `TarjetaAsignatura` · historial: `DiaHistorial`, `ChipsAsignaturas`, `DetalleDia`, `FilaTomate`, `ResumenDia` · `ui/AnilloProgreso` · utils: `historial-asignaturas`, `veredicto-dia`, `proximo-tomate`, `diasRacha`, `ritmoDiario`, `faltaObjetivo` |
+
+**Una cifra, una función (v2.2):** el estado de un día (`reto` · `minimo` · `algo` · `vacio` · `hoy` · `futuro`) sale solo de
+`utils/estado-dia.js` → `diasConEstado()`, y lo usan igual el medidor de Semana, el calendario de constancia y el diario.
+
 ## 6. Tests
-`npm test` ejecuta 65 tests (v2) — antes 24 — en `src/utils/*.test.js`: formatos de tiempo, semana de lunes a domingo,
+`npm test` ejecuta 94 tests (v2.2) — 65 en la v2, 24 en la v1 — en `src/utils/*.test.js`: formatos de tiempo, semana de lunes a domingo,
 reparto de minutos entre modos y días, mapa de horas (tramos que cruzan la hora en punto), racha,
 transiciones del Pomodoro (cambio de modo, pausa, descanso largo, parar antes de 1 min), Leitner,
 objetivos y gráficos.
 
 ## 7. Mejoras futuras
-- Sincronizar entre dispositivos (por ejemplo, con un backend o exportando a la nube).
 - Notificaciones del navegador al terminar un tomate con la pestaña en segundo plano.
 - Duración de los tomates configurable desde la web.
-- Desplegar en Netlify.
+- Conectar de verdad con Supabase (pendiente: ver `HOJA_DE_RUTA.md`).

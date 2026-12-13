@@ -13,13 +13,14 @@ export default function SemanaPage() {
   const [salto, setSalto] = useState(0);
   const semana = usePanelSemana(salto);
   const juego = useJuego();
+  const { porDia, meta } = semana.panel;
 
   return (
     <Pantalla
       antetitulo="Semana"
       titulo="Así va tu"
       destacado="semana"
-      entradilla="Tu ritmo real: 1 tomate al día es el mínimo y 2 son el reto. A la semana, 7 cumplen y 14 es una semana redonda."
+      entradilla={`Tu ritmo real: ${porDia.minimo} tomate al día es el mínimo y ${porDia.reto} son el reto. A la semana, ${meta.minimo} cumplen y ${meta.reto} es una semana redonda.`}
     >
       <PanelSemana semana={semana} alMover={(paso) => setSalto((s) => Math.min(0, s + paso))} />
       <Ventana titulo="A qué le diste tu tiempo" color="violeta">

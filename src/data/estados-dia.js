@@ -7,4 +7,5 @@ export const ESTADOS_DIA = {
   hoy: 'Aún sin foco',
   futuro: 'Aún no ha llegado',
   marcha: 'Tomate en marcha',
+  pausa: 'Tomate en pausa',
 };

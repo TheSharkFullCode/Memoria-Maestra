@@ -25,17 +25,3 @@ export function planDelDia(horario, tomates, fecha) {
     return { ...b, ahora, hecho: (hechos[b.asignatura] ?? 0) >= usados[b.asignatura] };
   });
 }
-
-/** Tomates que pide el horario en una semana para cada asignatura: { cascada: 9, … } */
-export function objetivoSemanal(horario) {
-  const cuentas = {};
-  for (const b of horario.flat()) if (b.tipo === 'tomate') cuentas[b.asignatura] = (cuentas[b.asignatura] ?? 0) + 1;
-  return cuentas;
-}
-
-/** Cómo vas en la semana: [{ asignatura, hechos, objetivo }] en orden de prioridad */
-export function progresoAsignaturas(asignaturas, horario, tomates, lunes) {
-  const hechos = tomatesPorAsignatura(tomates, lunes, sumarDias(lunes, 7));
-  const objetivo = objetivoSemanal(horario);
-  return asignaturas.map((a) => ({ asignatura: a, hechos: hechos[a.id] ?? 0, objetivo: objetivo[a.id] ?? 0 }));
-}

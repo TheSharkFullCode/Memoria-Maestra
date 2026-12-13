@@ -6,7 +6,9 @@ import { conFoco, diasConEstado } from './estado-dia.js';
 import { minutosConexion, minutosPorModo, sumaMinutos } from './estadisticas.js';
 import { diasSemana, sumarDias } from './fechas.js';
 
-const ESCALA_MINIMA = META_DIA.reto * MIN_POR_TOMATE * 1.2;
+/** Margen sobre el reto para que la barra de un día redondo no toque el techo del medidor */
+const MARGEN_ESCALA = 1.2;
+const ESCALA_MINIMA = META_DIA.reto * MIN_POR_TOMATE * MARGEN_ESCALA;
 const minutosEntre = (tomates, desde, hasta) => sumaMinutos(minutosPorModo(tomates, desde, hasta));
 
 /**
@@ -29,6 +31,7 @@ export function panelSemana({ tomates, sesiones, lunes, ahora }) {
     conexion,
     aprovechamiento: porcentajeFoco(minutos, conexion),
     meta: { minimo: META_DIA.minimo * 7, reto: META_DIA.reto * 7 },
+    porDia: META_DIA,
     diferencia: (minutos - anterior) / MIN_POR_TOMATE,
     escala,
     lineas: { minimo: alto(META_DIA.minimo), reto: alto(META_DIA.reto) },

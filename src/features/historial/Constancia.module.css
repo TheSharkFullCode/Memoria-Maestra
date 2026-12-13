@@ -7,14 +7,14 @@
 .titulo { margin: 0; color: var(--tinta-texto); font-size: var(--fs-h3); font-weight: 600; }
 .cabeceras,
 .rejilla { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--esp-2); margin: 0; }
-.cabeceras { color: var(--tinta-suave); font-size: 0.75rem; text-align: center; }
+.cabeceras { color: var(--tinta-suave); font-size: var(--fs-mini); text-align: center; }
 .rejilla { padding: 0; list-style: none; }
 
 .dia { aspect-ratio: 1; border-radius: var(--radio-s); background: var(--estado); }
 .dia[data-estado='futuro'] { background: transparent; box-shadow: inset 0 0 0 1px var(--tinta-linea); }
 .dia[data-hoy] { outline: 2px solid var(--tinta-texto); outline-offset: 2px; }
 
-.leyenda { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); margin: 0; color: var(--tinta-suave); font-size: 0.75rem; }
+.leyenda { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); margin: 0; color: var(--tinta-suave); font-size: var(--fs-mini); }
 .leyenda span::before { content: ''; display: inline-block; inline-size: 0.75rem; block-size: 0.75rem; margin-inline-end: var(--esp-1); border-radius: 3px; background: var(--estado); vertical-align: -1px; }
 
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--esp-5); margin: 0; }

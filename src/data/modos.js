@@ -1,7 +1,7 @@
 /*
  * Los modos de concentración del Pomodoro. Cada tomate guarda cuántos minutos fueron a cada modo.
  * Para añadir un modo nuevo solo se añade un objeto aquí (principio abierto/cerrado).
- * objetivo = tomates por semana (de lunes a domingo, fines de semana incluidos).
+ * objetivo = tomates por semana (de lunes a domingo, fines de semana incluidos). Suman 14 = tu reto (2 tomates al día).
  */
 export const MODOS = [
   {
@@ -9,7 +9,7 @@ export const MODOS = [
     nombre: 'Memorizar',
     color: 'violeta',
     pieza: 'cerebro-bombilla',
-    objetivo: 5,
+    objetivo: 2,
     ayuda: 'Convierte cada idea en una imagen VEIAS y colócala en tu almacén mental.',
   },
   {
@@ -17,7 +17,7 @@ export const MODOS = [
     nombre: 'Repasar',
     color: 'menta',
     pieza: 'cerebro-recordar',
-    objetivo: 5,
+    objetivo: 2,
     ayuda: 'Fichas que tocan hoy y hoja en blanco: escribe lo que recuerdas sin mirar.',
   },
   {
@@ -25,7 +25,7 @@ export const MODOS = [
     nombre: 'Estudiar / leer',
     color: 'azul',
     pieza: 'libro',
-    objetivo: 10,
+    objetivo: 3,
     ayuda: 'Entiende antes de memorizar: ¿qué es, para qué sirve, un ejemplo y cómo lo aplico?',
   },
   {
@@ -33,7 +33,7 @@ export const MODOS = [
     nombre: 'Código / trabajo',
     color: 'naranja',
     pieza: 'portatil',
-    objetivo: 15,
+    objetivo: 5,
     ayuda: 'Una sola tarea, sin notificaciones. Lo que haces con las manos no se olvida.',
   },
   {
@@ -41,7 +41,7 @@ export const MODOS = [
     nombre: 'Inglés',
     color: 'rosa',
     pieza: 'ingles',
-    objetivo: 5,
+    objetivo: 2,
     ayuda: 'Sonido clave + imagen para cada palabra nueva, y dilo en voz alta.',
   },
 ];

@@ -24,12 +24,9 @@ export function useResumenSemana() {
       progresos,
       toca: modoQueToca(progresos),
       diasRestantes: 7 - indiceDia(ahora),
-      minutosSemana: sumaMinutos(minutos),
-      completosSemana: contarCompletos(tomates, lunes, finSemana),
       minutosHoy: sumaMinutos(minutosPorModo(tomates, hoy, manana)),
       completosHoy: contarCompletos(tomates, hoy, manana),
       conexionHoy: minutosConexion(sesiones, hoy, manana, ahora),
-      conexionSemana: minutosConexion(sesiones, lunes, finSemana, ahora),
     };
   }, [tomates, objetivos, sesiones, modos, ahora]);
 }

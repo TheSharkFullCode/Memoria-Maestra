@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { minutosDeHora, objetivoSemanal, planDelDia, progresoAsignaturas } from './asignaturas.js';
+import { minutosDeHora, planDelDia, tomatesPorAsignatura } from './asignaturas.js';
 
 const DIA = [
   { inicio: '18:00', fin: '18:25', tipo: 'tomate', asignatura: 'a' },
@@ -22,9 +22,8 @@ describe('asignaturas y horario', () => {
     expect(plan[1].ahora).toBe(true);
   });
 
-  it('el objetivo semanal sale del horario y solo cuentan los completos', () => {
-    expect(objetivoSemanal(HORARIO)).toEqual({ a: 10 });
+  it('por asignatura solo cuentan los tomates completos', () => {
     const tomates = [tomate(new Date(2026, 11, 8, 18), 'a'), tomate(new Date(2026, 11, 8, 19), 'a', false)];
-    expect(progresoAsignaturas([{ id: 'a' }], HORARIO, tomates, LUNES)[0]).toMatchObject({ hechos: 1, objetivo: 10 });
+    expect(tomatesPorAsignatura(tomates, LUNES, new Date(2026, 11, 14))).toEqual({ a: 1 });
   });
 });

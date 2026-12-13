@@ -2,7 +2,7 @@
 .linea { display: grid; gap: var(--esp-1); max-inline-size: 36rem; }
 .pista { position: relative; block-size: 0.6rem; border-radius: var(--radio-total); background: var(--fondo-suave); box-shadow: inset 0 0 0 1px var(--linea); }
 .tramo { position: absolute; inset-block: 0; min-inline-size: 4px; border-radius: var(--radio-total); background: var(--c-fuerte); }
-.horas { position: relative; block-size: 1.3em; margin: 0; color: var(--texto-suave); font-size: 0.7rem; }
+.horas { position: relative; block-size: 1.3em; margin: 0; color: var(--texto-suave); font-size: var(--fs-mini); }
 .horas span { position: absolute; transform: translateX(-50%); }
 .horas span:first-child { transform: none; }
 .horas span:last-child { transform: translateX(-100%); }
