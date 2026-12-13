@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useHorarioHoy } from '../../hooks/useHorarioHoy.js';
-import { usePomodoro } from '../../hooks/usePomodoro.js';
 import AgendaHoy from './AgendaHoy.jsx';
 import EditorHorario from './EditorHorario.jsx';
 import styles from './HorarioHoy.module.css';
@@ -10,7 +9,6 @@ export default function HorarioHoy() {
   const [editando, setEditando] = useState(false);
   const { bloques, hechos, total } = useHorarioHoy();
   const tomates = bloques.filter((b) => b.tipo === 'tomate');
-  const { estado } = usePomodoro();
 
   return (
     <div className={styles.horario}>
@@ -22,7 +20,7 @@ export default function HorarioHoy() {
           <span><strong>{hechos} de {total}</strong> tomates del horario</span>
         </div>
         {editando ? null : (
-          <button type="button" className={styles.editar} onClick={() => setEditando(true)} disabled={estado.fase === 'foco'}>
+          <button type="button" className={styles.editar} onClick={() => setEditando(true)}>
             ✏️ Editar
           </button>
         )}

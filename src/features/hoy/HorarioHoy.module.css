@@ -3,7 +3,6 @@
 
 .cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); }
 .editar { padding: var(--esp-1) var(--esp-3); border: var(--borde); border-radius: var(--radio-total); background: var(--fondo); color: var(--texto); font-size: var(--fs-peque); font-weight: 600; cursor: pointer; }
-.editar:disabled { opacity: 0.5; cursor: not-allowed; }
 .progreso { display: flex; align-items: center; gap: var(--esp-3); color: var(--texto-suave); font-size: var(--fs-peque); }
 .progreso strong { color: var(--texto); }
 .segmentos { display: flex; gap: 4px; }
@@ -27,3 +26,4 @@
 
 .accion:hover { background: var(--fondo); }
 .consejo { margin: 0; color: var(--texto-suave); font-size: var(--fs-mini); line-height: 1.4; }
+.enMarcha { margin: 0; padding: var(--esp-2) var(--esp-3); border-radius: var(--radio-s); background: var(--violeta-12); color: var(--violeta-texto); font-size: var(--fs-peque); font-weight: 600; }

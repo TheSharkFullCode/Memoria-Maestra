@@ -4,12 +4,12 @@ const CHIP = { hecho: '✓ Hecho', ahora: 'Ahora', pasado: 'Se pasó', luego: ''
 const ICONO = { clase: '🎓', descanso: '☕' };
 
 /** Una línea de la agenda: la hora, un punto en la línea del día y el bloque; un tomate pendiente se empieza con ▶ */
-export default function BloqueHorario({ bloque: b, alEmpezar }) {
+export default function BloqueHorario({ bloque: b, alEmpezar, alContar, enCurso = false }) {
   const tomate = b.tipo === 'tomate';
-  const chip = tomate ? CHIP[b.estado] : b.ahora ? CHIP.ahora : '';
+  const chip = enCurso ? '🍅 En marcha' : tomate ? CHIP[b.estado] : b.ahora ? CHIP.ahora : '';
 
   return (
-    <li className={styles.bloque} data-tipo={b.tipo} data-estado={b.estado} data-color={b.materia?.color ?? (b.tipo === 'tomate' ? 'violeta' : undefined)}>
+    <li className={styles.bloque} data-tipo={b.tipo} data-estado={enCurso ? 'ahora' : b.estado} data-color={b.materia?.color ?? (b.tipo === 'tomate' ? 'violeta' : undefined)}>
       <span className={styles.hora}>
         {b.inicio}
         <small>{b.fin}</small>
@@ -30,6 +30,7 @@ export default function BloqueHorario({ bloque: b, alEmpezar }) {
             ▶
           </button>
         ) : null}
+        {alContar ? <button type="button" className={styles.contar} onClick={alContar}>Contar aquí</button> : null}
       </div>
     </li>
   );

@@ -166,6 +166,9 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   cambia horas, tipo (tomate, descanso, clase), asignatura o texto, añade y quita bloques y lo guarda para ese día, L-V, fin
   de semana o toda la semana; «↺ Horario de siempre» lo devuelve al de `data/horario.js`. Se guarda en `mm:horario`
   (`useHorarioGuardado`, `utils/horario-editar.js` con tests, `AgendaHoy`, `EditorHorario`, `FilaEditor`).
+- [x] **Horario con tomate en marcha** — aviso de a qué bloque contará, chip «🍅 En marcha» en ese bloque y «Contar aquí» en
+  los pendientes para apuntar el tomate a otro (`utils/pomodoro-asignar.js` → `contarEn`, con tests); «Editar» siempre activo;
+  los ▶ se ven siempre que no haya un tomate en marcha.
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

@@ -29,3 +29,4 @@
 [data-estado='pasado'] .chip { background: var(--coral-12); color: var(--coral-texto); }
 .empezar { flex: none; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border: 0; border-radius: var(--radio-total); background: var(--c-fuerte); color: var(--blanco); font-size: var(--fs-mini); cursor: pointer; transition: transform 0.2s ease; }
 .empezar:hover { transform: scale(1.1); }
+.contar { flex: none; padding: 2px var(--esp-2); border: 1px solid var(--c-fuerte); border-radius: var(--radio-total); background: var(--c-suave); color: var(--c-texto); font-size: var(--fs-mini); font-weight: 700; cursor: pointer; }
