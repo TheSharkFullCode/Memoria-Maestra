@@ -3,18 +3,15 @@ import { useResumenSemana } from '../../hooks/useResumenSemana.js';
 import FilaObjetivo from './FilaObjetivo.jsx';
 import styles from './RitmoSemana.module.css';
 
-/** Tu ritmo de la semana por modo, justo debajo del tomate: ves qué modo vas dejando atrás antes de empezar */
+/** Tus retos de la semana por modo, en grande y a todo el ancho: ves qué modo vas dejando atrás */
 export default function RitmoSemana() {
   const { progresos } = useResumenSemana();
   const { cambiarObjetivo } = useRegistro();
   return (
-    <section className={styles.ritmo} aria-labelledby="titulo-ritmo">
-      <h3 id="titulo-ritmo" className={styles.titulo}>Tus retos de la semana</h3>
-      <ul className="lista-limpia">
-        {progresos.map((p) => (
-          <FilaObjetivo key={p.modo.id} progreso={p} alCambiar={cambiarObjetivo} />
-        ))}
-      </ul>
-    </section>
+    <ul className={styles.ritmo} aria-label="Tus retos de la semana">
+      {progresos.map((p) => (
+        <FilaObjetivo key={p.modo.id} progreso={p} alCambiar={cambiarObjetivo} />
+      ))}
+    </ul>
   );
 }

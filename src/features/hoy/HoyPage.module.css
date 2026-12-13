@@ -1,5 +1,13 @@
+/*
+ * Columna izquierda: la tarjeta del tomate mide lo mismo que la columna derecha y reparte la diferencia
+ * entre sus bloques (unos píxeles en cada hueco), así no queda espacio en blanco debajo de ninguna.
+ */
+.izquierda { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
+.izquierda > section { flex: 1; align-content: stretch; }
+
 .tomate {
   display: grid;
+  align-content: space-between;
   gap: var(--esp-5);
 }
 

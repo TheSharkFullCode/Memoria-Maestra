@@ -152,6 +152,9 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   constancia en tarjeta clara lavanda (calendario pequeño + cifras en fila) y «Día a día» como tabla de una fila por día
   (lo apuntado se despliega con 📝). Fichas: pestañas sin ventana, cajas en una fila y «Nueva ficha» en fila. Toda la web:
   menos espacio entre ventanas y menos relleno.
+- [x] **Retos de Hoy en grande** — «Tus retos de la semana» sale de la tarjeta del tomate a su propia ventana a todo el
+  ancho (3 columnas en PC, 1 en móvil) con las filas grandes de antes; la tarjeta del tomate iguala la altura de la columna
+  derecha repartiendo la diferencia entre sus bloques (`HoyPage.module.css` → `.izquierda`).
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

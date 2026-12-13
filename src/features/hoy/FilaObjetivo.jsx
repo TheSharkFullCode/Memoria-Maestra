@@ -14,16 +14,20 @@ export default function FilaObjetivo({ progreso, alCambiar }) {
       <div className={styles.datos}>
         <p className={styles.cabeza}>
           <strong>{modo.nombre}</strong>
-          {rondas > 0 ? <span className={styles.ok}>🏆 Reto cumplido{rondas > 1 ? ` ×${rondas}` : ''}</span> : null}
+          {rondas > 0 ? <span className={styles.ok}>🏆 Reto cumplido{rondas > 1 ? ` ×${rondas}` : ''}</span> : <span className={styles.pendiente}>⏳ Te faltan {faltan} tomates</span>}
         </p>
         <BarraProgreso valor={porcentaje} etiqueta={`${modo.nombre}: ronda ${rondas + 1}, ${Math.round(porcentaje)} %`} />
         <span className="nota">
-          {formatearDecimal(hechos)} tomates · {rondas > 0 ? `ronda ${rondas + 1}: ` : ''}te faltan {faltan} de {objetivo}
+          {formatearDecimal(hechos)} tomates esta semana · {rondas > 0 ? `ronda ${rondas + 1}: faltan ${faltan} de ${objetivo}` : `reto de ${objetivo}`}
         </span>
       </div>
       <div className={styles.ajuste}>
-        <button type="button" onClick={() => alCambiar(modo.id, objetivo - 1)} aria-label={`Bajar el reto de ${modo.nombre}`}>−</button>
-        <button type="button" onClick={() => alCambiar(modo.id, objetivo + 1)} aria-label={`Subir el reto de ${modo.nombre}`}>+</button>
+        <button type="button" onClick={() => alCambiar(modo.id, objetivo - 1)} aria-label={`Bajar el reto de ${modo.nombre}`}>
+          −
+        </button>
+        <button type="button" onClick={() => alCambiar(modo.id, objetivo + 1)} aria-label={`Subir el reto de ${modo.nombre}`}>
+          +
+        </button>
       </div>
     </li>
   );
