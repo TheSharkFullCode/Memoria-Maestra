@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tocaCierre, ultimoCierre } from './cierre.js';
+import { accionCierre, tocaCierre, ultimoCierre } from './cierre.js';
 
 const fecha = (texto) => +new Date(texto);
 const DOM_21 = fecha('2026-11-29T21:00:00');
@@ -18,4 +18,10 @@ describe('cierre semanal', () => {
     expect(tocaCierre(DOM_21, ahora)).toBe(false);
   });
 
+  it('sin tomates no descarga nada: solo marca el cierre como hecho', () => {
+    const ahora = fecha('2026-11-30T10:00:00');
+    expect(accionCierre(null, ahora, [])).toBe('marcar');
+    expect(accionCierre(null, ahora, [{ id: 'a' }])).toBe('descargar');
+    expect(accionCierre(DOM_21, ahora, [{ id: 'a' }])).toBe('nada');
+  });
 });

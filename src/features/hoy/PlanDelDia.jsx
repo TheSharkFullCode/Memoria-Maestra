@@ -1,6 +1,6 @@
 import { usePomodoro } from '../../hooks/usePomodoro.js';
 import { useResumenSemana } from '../../hooks/useResumenSemana.js';
-import { ritmoDiario } from '../../utils/objetivos.js';
+import { textoRitmo } from '../../utils/ritmo-texto.js';
 import { formatearDecimal, formatearMinutos } from '../../utils/tiempo.js';
 import Cifra from '../../components/ui/Cifra.jsx';
 import Pieza from '../../components/ui/Pieza.jsx';
@@ -25,9 +25,7 @@ export default function PlanDelDia() {
           <div>
             <p className={styles.rotulo}>Ahora te toca: {toca.modo.nombre}</p>
             <p className="nota">
-              Llevas {formatearDecimal(toca.hechos)} de {toca.objetivo} tomates esta semana. Para cumplir: unos{' '}
-              {formatearDecimal(ritmoDiario(toca, diasRestantes))} al día en los {diasRestantes} días que quedan
-              (sábado y domingo incluidos).
+              Llevas {formatearDecimal(toca.hechos)} de {toca.objetivo} tomates esta semana. {textoRitmo(toca, diasRestantes)}
             </p>
             {estado.modo !== toca.modo.id && (
               <button type="button" className="boton boton--secundario boton--peque" onClick={() => elegirModo(toca.modo.id)}>

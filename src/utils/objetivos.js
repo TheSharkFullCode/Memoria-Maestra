@@ -20,12 +20,6 @@ export function modoQueToca(progresos) {
   return pendientes.reduce((menor, p) => (p.porcentaje < menor.porcentaje ? p : menor));
 }
 
-/** Tomates que faltan por día para cumplir, contando hoy y el fin de semana */
-export function ritmoDiario(progreso, diasRestantes) {
-  const faltan = Math.max(0, progreso.objetivo - progreso.hechos);
-  return diasRestantes > 0 ? faltan / diasRestantes : faltan;
-}
-
 /** Lo que falta para cumplir un objetivo: { tomates, minutos } */
 export function faltaObjetivo(progreso) {
   const tomates = Math.max(0, progreso.objetivo - progreso.hechos);

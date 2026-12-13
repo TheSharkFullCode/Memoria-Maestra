@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { APRENDIDA, contarPorCaja, crearFicha, fichasDeHoy, responder } from './leitner.js';
-import { modoQueToca, progresoObjetivos, ritmoDiario } from './objetivos.js';
+import { modoQueToca, progresoObjetivos } from './objetivos.js';
 
 describe('leitner', () => {
   const base = crearFicha({ pregunta: ' ¿map? ', respuesta: 'Array nuevo', truco: '' }, 0, 'f');
@@ -29,8 +29,7 @@ describe('objetivos', () => {
     expect(progreso[1].porcentaje).toBe(50);
   });
 
-  it('sugiere el modo más atrasado y el ritmo diario', () => {
+  it('sugiere el modo más atrasado', () => {
     expect(modoQueToca(progreso).modo.id).toBe('ingles');
-    expect(ritmoDiario(progreso[1], 2)).toBe(0.5);
   });
 });

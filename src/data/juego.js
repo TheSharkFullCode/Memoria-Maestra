@@ -12,6 +12,9 @@ export const PUNTOS = {
 /** Un día enciende el fuego de la racha con al menos estos minutos de foco */
 export const MIN_DIA_ACTIVO = 5;
 
+/** Tu ritmo real de cada día, en tomates de 25 min: 1 es el mínimo que cuenta y 2 tu máximo (el reto) */
+export const META_DIA = { minimo: 1, reto: 2 };
+
 /** Tus dos grandes metas */
 export const META = { puntos: 1000, horas: 500 };
 

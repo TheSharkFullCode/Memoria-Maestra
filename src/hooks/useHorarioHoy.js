@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { planDelDia } from '../utils/asignaturas.js';
+import { siguienteTomate } from '../utils/siguiente-tomate.js';
 import { buscarAsignatura, useHorario } from './useContenido.js';
 import { useAhora } from './useAhora.js';
 import { useRegistro } from './useRegistro.js';
 
-/** El horario de hoy con cada bloque marcado (hecho / ahora) y el siguiente tomate que falta */
+/** El horario de hoy con cada bloque marcado (hecho / ahora) y el siguiente tomate (a tiempo o atrasado) */
 export function useHorarioHoy() {
   const horario = useHorario();
   const { tomates } = useRegistro();
@@ -15,7 +16,7 @@ export function useHorarioHoy() {
     const tomatesHoy = bloques.filter((b) => b.tipo === 'tomate');
     return {
       bloques,
-      siguiente: tomatesHoy.find((b) => !b.hecho) ?? null,
+      siguiente: siguienteTomate(bloques, new Date(ahora).getHours() * 60 + new Date(ahora).getMinutes()),
       hechos: tomatesHoy.filter((b) => b.hecho).length,
       total: tomatesHoy.length,
     };

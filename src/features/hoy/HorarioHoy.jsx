@@ -27,7 +27,7 @@ export default function HorarioHoy() {
       </ol>
       {listo && (
         <button type="button" className="boton boton--tomate boton--peque" onClick={() => elegirAsignatura(siguiente.asignatura, siguiente.materia.modo)}>
-          Preparar el siguiente: {siguiente.materia.corto} ({siguiente.inicio})
+          {siguiente.atrasado ? `Recuperar: ${siguiente.materia.corto} (tocaba a las ${siguiente.inicio})` : `Preparar el siguiente: ${siguiente.materia.corto} (${siguiente.inicio})`}
         </button>
       )}
       {!siguiente && total > 0 && <p className="nota">✅ Horario de hoy cumplido. A descansar.</p>}

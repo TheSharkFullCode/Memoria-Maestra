@@ -12,3 +12,9 @@ export function ultimoCierre(ahora) {
 
 /** ¿Falta hacer un cierre? (nunca hecho o el último es anterior al que tocaba) */
 export const tocaCierre = (hecho, ahora) => (hecho ?? 0) < ultimoCierre(ahora);
+
+/** Qué hacer al comprobar el cierre: 'nada' (ya hecho), 'marcar' (sin tomates: no hay nada que descargar) o 'descargar' */
+export function accionCierre(hecho, ahora, tomates) {
+  if (!tocaCierre(hecho, ahora)) return 'nada';
+  return tomates.length > 0 ? 'descargar' : 'marcar';
+}

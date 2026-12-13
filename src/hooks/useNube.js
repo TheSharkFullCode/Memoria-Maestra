@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { cerrarSesion, entrar } from '../utils/nube-api.js';
 import { activarCola, desactivarCola } from '../utils/nube-cola.js';
+import { faseInicial, olvidarSinNube, recordarSinNube } from '../utils/nube-local.js';
 import { guardarSesion, leerSesion } from '../utils/nube-sesion.js';
 import { sincronizarTodo } from '../utils/nube-sincronizar.js';
 
@@ -12,7 +13,7 @@ const sinPermiso = (e) => e.estado === 400 || e.estado === 401;
  * 'local' = seguir sin nube; 'error' = no se pudo sincronizar (se puede reintentar).
  */
 export function useNube() {
-  const [fase, setFase] = useState(() => (leerSesion() ? 'sincronizando' : 'entrar'));
+  const [fase, setFase] = useState(() => faseInicial(leerSesion()));
   const [error, setError] = useState('');
   const [guardado, setGuardado] = useState('guardado');
 
@@ -32,6 +33,7 @@ export function useNube() {
       setError('');
       try {
         guardarSesion(await entrar(email.trim(), password));
+        olvidarSinNube();
         setFase('sincronizando');
       } catch (e) {
         setError(traducir(e.message));
@@ -43,7 +45,6 @@ export function useNube() {
       desactivarCola();
       setFase('entrar');
     };
-    const email = leerSesion()?.email ?? '';
-    return { fase, error, guardado, email, entrar: alEntrar, salir, reintentar: () => setFase('sincronizando'), usarLocal: () => setFase('local') };
+    return { fase, error, guardado, email: leerSesion()?.email ?? '', entrar: alEntrar, salir, reintentar: () => setFase('sincronizando'), usarLocal: () => (recordarSinNube(), setFase('local')) };
   }, [fase, error, guardado]);
 }

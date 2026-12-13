@@ -1,4 +1,5 @@
 import { useEstadoNube } from '../../hooks/useEstadoNube.js';
+import { olvidarSinNube } from '../../utils/nube-local.js';
 
 const TEXTOS = {
   guardado: '☁ Todo guardado en la nube',
@@ -9,7 +10,15 @@ const TEXTOS = {
 /** Dónde están tus datos: en la nube (con tu email y el botón Salir) o solo en este navegador */
 export default function EstadoNube() {
   const nube = useEstadoNube();
-  if (!nube) return <p className="nota">💻 Sin nube: tus datos solo están en este navegador. Recarga la página para entrar.</p>;
+  if (!nube) {
+    const entrar = () => (olvidarSinNube(), window.location.reload());
+    return (
+      <p className="nota">
+        💻 Sin nube: tus datos solo están en este navegador.{' '}
+        <button type="button" className="boton boton--secundario boton--peque" onClick={entrar}>Entrar en la nube</button>
+      </p>
+    );
+  }
   return (
     <p className="nota" role="status">
       {TEXTOS[nube.guardado]} · {nube.email}{' '}
