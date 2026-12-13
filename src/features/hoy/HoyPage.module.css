@@ -1,20 +1,14 @@
 /*
- * Columna izquierda: la tarjeta del tomate mide lo mismo que la columna derecha y reparte la diferencia
- * entre sus bloques (unos píxeles en cada hueco), así no queda espacio en blanco debajo de ninguna.
+ * Dos columnas que miden lo mismo: cada una apila sus tarjetas y la última se estira hasta abajo.
+ * En la tarjeta del tomate la diferencia se reparte entre sus bloques (unos píxeles en cada hueco), así no queda
+ * espacio en blanco debajo de ninguna columna, aunque el tomate crezca al cerrar o al descansar.
  */
-.izquierda { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
-.izquierda > section { flex: 1; align-content: stretch; }
+.columna { display: flex; flex-direction: column; align-self: stretch; gap: var(--esp-4); min-width: 0; }
+.columna > section:last-child { flex: 1; align-content: space-between; }
+.columna:first-child > section { align-content: stretch; }
 
-.tomate {
-  display: grid;
-  align-content: space-between;
-  gap: var(--esp-5);
-}
+.tomate { display: grid; align-content: space-between; gap: var(--esp-5); }
 
-/* Columna derecha: cada ventana mide lo que su contenido, sin rellenos en blanco */
-.columna {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-4);
-  min-width: 0;
-}
+/* Un bloque dentro de una tarjeta, con su título y una línea arriba (horario, reto de la frase) */
+.bloque { display: grid; gap: var(--esp-3); padding-top: var(--esp-4); border-top: var(--borde); }
+.bloque > h3 { margin: 0; font-size: var(--fs-h3); }

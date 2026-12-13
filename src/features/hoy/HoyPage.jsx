@@ -13,7 +13,10 @@ import SelectorAsignatura from './SelectorAsignatura.jsx';
 import SelectorModo from './SelectorModo.jsx';
 import styles from './HoyPage.module.css';
 
-/** Portada: el tomate a la izquierda y tus retos y el plan a la derecha; debajo, tu horario de hoy y el reto de la frase */
+/**
+ * Portada en dos tarjetas por columna, sin tarjetas sueltas abajo: a la izquierda el tomate con tu horario de hoy;
+ * a la derecha tus retos de la semana y tu plan de hoy con el reto de la frase.
+ */
 export default function HoyPage() {
   return (
     <Pantalla
@@ -22,18 +25,19 @@ export default function HoyPage() {
       destacado="meta cumplida"
       entradilla="Elige el modo, pulsa empezar y no hagas nada más que eso durante 25 minutos."
     >
-      <div className={styles.izquierda}>
-      <Ventana color="coral">
-        <div className={styles.tomate}>
-          <RelojTomate />
-          <Controles />
-          <CierreTomate />
-          <Descanso />
-          <SelectorAsignatura />
-          <SelectorModo />
-          <CampoMateria />
-        </div>
-      </Ventana>
+      <div className={styles.columna}>
+        <Ventana color="coral">
+          <div className={styles.tomate}>
+            <RelojTomate />
+            <Controles />
+            <CierreTomate />
+            <Descanso />
+            <SelectorAsignatura />
+            <SelectorModo />
+            <CampoMateria />
+            <section className={styles.bloque} aria-label="Tu horario de hoy"><h3>Tu horario de hoy</h3><HorarioHoy /></section>
+          </div>
+        </Ventana>
       </div>
       <div className={styles.columna}>
         <Ventana titulo="Tus retos de la semana" color="violeta">
@@ -41,14 +45,9 @@ export default function HoyPage() {
         </Ventana>
         <Ventana titulo="Tu plan de hoy" color="violeta">
           <PlanDelDia />
+          <section className={styles.bloque} aria-label="Reto de la frase"><h3>Reto de la frase</h3><FraseDelDia /></section>
         </Ventana>
       </div>
-      <Ventana titulo="Tu horario de hoy" color="coral">
-        <HorarioHoy />
-      </Ventana>
-      <Ventana titulo="Reto de la frase" color="naranja">
-        <FraseDelDia />
-      </Ventana>
     </Pantalla>
   );
 }
