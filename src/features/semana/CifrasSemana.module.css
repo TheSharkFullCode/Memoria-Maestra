@@ -1,0 +1,22 @@
+/* Las cuatro cifras al pie del panel de tinta */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--esp-5);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--tinta-linea);
+}
+
+.cifras div { display: flex; flex-direction: column-reverse; gap: var(--esp-1); }
+
+.cifras dd {
+  margin: 0;
+  color: var(--tinta-texto);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.cifras dt { color: var(--tinta-suave); font-size: var(--fs-peque); }

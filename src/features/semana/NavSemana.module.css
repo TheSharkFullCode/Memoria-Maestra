@@ -1,0 +1,20 @@
+/* Cabecera del panel: el rango de la semana con flechas para moverse entre semanas */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); }
+.rango { margin: 0; color: var(--tinta-texto); font-size: var(--fs-h3); font-weight: 600; text-align: center; }
+.rango span { color: var(--tinta-suave); font-weight: 500; }
+
+.flecha {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--tinta-linea);
+  border-radius: var(--radio-total);
+  background: transparent;
+  color: var(--tinta-texto);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.flecha:hover:not(:disabled) { background: var(--tinta-alta); }
+.flecha:disabled { opacity: 0.3; cursor: not-allowed; }
+.flecha:focus-visible { outline-color: var(--sol); }

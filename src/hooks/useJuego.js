@@ -1,17 +1,18 @@
 import { useMemo } from 'react';
 import { MIN_POR_TOMATE } from '../data/config.js';
+import { META, META_DIA } from '../data/juego.js';
 import { FRASES } from '../data/frases.js';
 import { copasAcumuladas } from '../utils/copas.js';
 import { contarEsfuerzo, esfuerzoTotal, puntosDe } from '../utils/esfuerzo.js';
 import { indiceDia } from '../utils/fechas.js';
-import { diasRacha, fraseDelDia, nivel, rachaActiva, veredictoHoy } from '../utils/juego.js';
+import { fraseDelDia, nivel, rachaActiva, veredictoHoy } from '../utils/juego.js';
 import { semanaRitual } from '../utils/ritual.js';
 import { useAhora } from './useAhora.js';
 import { useModos, useRitual } from './useContenido.js';
 import { useRegistro } from './useRegistro.js';
 import { useResumenSemana } from './useResumenSemana.js';
 
-/** Todo el juego calculado una vez: tu carrera acumulada, la semana, la racha y cómo va hoy */
+/** Todo el juego calculado una vez: tu carrera acumulada, la semana, la racha y cómo va hoy (meta del día = 2 tomates) */
 export function useJuego() {
   const resumen = useResumenSemana();
   const { tomates, ritual, objetivos, historico } = useRegistro();
@@ -25,7 +26,7 @@ export function useJuego() {
     const semana = contarEsfuerzo(datos, +resumen.lunes);
     const puntos = puntosDe(total);
     const rituales = semanaRitual(pasos, ritual, tomates, resumen.lunes);
-    const metaDia = (resumen.progresos.reduce((s, p) => s + p.objetivo, 0) * MIN_POR_TOMATE) / 7;
+    const metaDia = META_DIA.reto * MIN_POR_TOMATE;
     return {
       ...resumen,
       copas: copasAcumuladas(modos, tomates),
@@ -36,8 +37,7 @@ export function useJuego() {
       nivel: nivel(puntos),
       racha: rachaActiva(tomates, ahora),
       ritualHoy: rituales[indiceDia(ahora)],
-      dias: diasRacha(tomates, resumen.lunes, ahora),
-      metaDia,
+      meta: META,
       veredicto: veredictoHoy(resumen.minutosHoy, metaDia),
       frase: fraseDelDia(FRASES, ahora),
       hoy: ahora,

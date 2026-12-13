@@ -1,0 +1,21 @@
+/* Reparto del tiempo por asignatura: nombre, minutos, barra fina y la última vez que la tocaste */
+.reparto { display: grid; gap: var(--esp-4); }
+.filas { display: grid; gap: var(--esp-5); margin: 0; padding: 0; list-style: none; }
+.fila { display: grid; gap: var(--esp-2); }
+.linea { display: flex; align-items: baseline; gap: var(--esp-3); margin: 0; }
+
+.nombre { display: inline-flex; align-items: center; gap: var(--esp-2); font-weight: 600; }
+.nombre::before { content: ''; inline-size: 0.6rem; block-size: 0.6rem; border-radius: var(--radio-total); background: var(--c-fuerte); }
+
+.minutos { margin-inline-start: auto; font-family: var(--fuente-titulo); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ultima { color: var(--texto-suave); font-size: var(--fs-peque); }
+
+.aviso {
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  border-inline-start: var(--grosor-acento) solid var(--c-fuerte);
+  border-radius: var(--radio-s);
+  background: var(--c-suave);
+  color: var(--c-texto);
+  font-size: var(--fs-peque);
+}

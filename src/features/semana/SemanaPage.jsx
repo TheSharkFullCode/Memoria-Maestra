@@ -1,45 +1,33 @@
+import { useState } from 'react';
 import Pantalla from '../../components/ui/Pantalla.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
 import { useJuego } from '../../hooks/useJuego.js';
+import { usePanelSemana } from '../../hooks/usePanelSemana.js';
+import Carrera from './Carrera.jsx';
 import Celebracion from './Celebracion.jsx';
-import ConexionSemana from './ConexionSemana.jsx';
-import Marcador from './Marcador.jsx';
-import RachaSemana from './RachaSemana.jsx';
-import ResumenSemana from './ResumenSemana.jsx';
-import VentanaAsignaturas from './VentanaAsignaturas.jsx';
-import VeredictoHoy from './VeredictoHoy.jsx';
-import Vitrina from './Vitrina.jsx';
-import styles from './SemanaPage.module.css';
+import PanelSemana from './PanelSemana.jsx';
+import RepartoAsignaturas from './RepartoAsignaturas.jsx';
 
-/** La semana como un juego: puntos, nivel, racha, copas y objetivos (lunes a domingo) */
+/** La semana medida con tu ritmo real (1 tomate al día el mínimo, 2 el reto), tus asignaturas y tu carrera */
 export default function SemanaPage() {
+  const [salto, setSalto] = useState(0);
+  const semana = usePanelSemana(salto);
   const juego = useJuego();
-  const desde = juego.lunes.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
 
   return (
     <Pantalla
-      antetitulo={`Semana del ${desde} · quedan ${juego.diasRestantes} días, sábado y domingo incluidos`}
-      titulo="Tu semana es"
-      destacado="un juego"
-      entradilla="Tu marcador acumula toda tu carrera, no vuelve a 0. Cada 25 minutos de foco es 1 punto. Metas: 1000 puntos y 500 horas."
+      antetitulo="Semana"
+      titulo="Así va tu"
+      destacado="semana"
+      entradilla="Tu ritmo real: 1 tomate al día es el mínimo y 2 son el reto. A la semana, 7 cumplen y 14 es una semana redonda."
     >
-      <Ventana titulo="Tu carrera" color="violeta" ancha>
-        <Marcador juego={juego} />
-        <RachaSemana dias={juego.dias} racha={juego.racha} />
+      <PanelSemana semana={semana} alMover={(paso) => setSalto((s) => Math.min(0, s + paso))} />
+      <Ventana titulo="A qué le diste tu tiempo" color="violeta">
+        <RepartoAsignaturas reparto={semana.reparto} actual={semana.actual} />
       </Ventana>
-      <VentanaAsignaturas lunes={juego.lunes} />
-      <div className={styles.fila}>
-        <Ventana titulo="Hoy" color="naranja">
-          <VeredictoHoy veredicto={juego.veredicto} minutosHoy={juego.minutosHoy} metaDia={juego.metaDia} frase={juego.frase} />
-        </Ventana>
-        <Ventana titulo="Tu vitrina" color="menta">
-          <Vitrina copas={juego.copas} />
-        </Ventana>
-      </div>
-      <Ventana titulo="Tu semana en números" color="azul" ancha>
-        <ResumenSemana pendientes={juego.copas.filter((c) => !c.actual)} />
+      <Ventana titulo="Tu carrera" color="naranja">
+        <Carrera juego={juego} />
       </Ventana>
-      <ConexionSemana />
       <Celebracion juego={juego} />
     </Pantalla>
   );

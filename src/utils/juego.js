@@ -1,19 +1,9 @@
 /* El juego de la semana: racha, puntos, niveles y cómo va el día. Funciones puras. */
 import { MIN_DIA_ACTIVO, NIVELES } from '../data/juego.js';
 import { minutosPorDia } from './estadisticas.js';
-import { DIA_MS, diasSemana, inicioDia, sumarDias } from './fechas.js';
+import { DIA_MS, inicioDia, sumarDias } from './fechas.js';
 
 const minutosDia = (tomates, dia) => minutosPorDia(tomates, [dia])[0].total;
-
-/** Los 7 días de la semana: fuego (con foco), triste (pasó sin foco), hoy (aún sin foco) o futuro */
-export function diasRacha(tomates, lunes, ahora) {
-  const hoy = +inicioDia(ahora);
-  return minutosPorDia(tomates, diasSemana(lunes)).map(({ dia, total }) => {
-    if (total >= MIN_DIA_ACTIVO) return { dia, minutos: total, estado: 'fuego' };
-    const estado = +dia < hoy ? 'triste' : +dia === hoy ? 'hoy' : 'futuro';
-    return { dia, minutos: total, estado };
-  });
-}
 
 /** Días seguidos con fuego. Si hoy aún no hay, la racha de ayer sigue viva */
 export function rachaActiva(tomates, ahora) {
@@ -39,7 +29,7 @@ export function nivel(puntos) {
   return { ...actual, numero: i + 1, siguiente, faltan: siguiente ? siguiente.desde - puntos : 0, progreso };
 }
 
-/** Cómo va hoy frente a la meta del día (los objetivos de la semana repartidos en 7 días) */
+/** Cómo va hoy frente a la meta del día (tu reto: 2 tomates) */
 export function veredictoHoy(minutosHoy, metaDia) {
   if (minutosHoy < 1) return 'vacio';
   return minutosHoy >= metaDia ? 'ganado' : 'camino';

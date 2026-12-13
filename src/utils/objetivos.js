@@ -19,9 +19,3 @@ export function modoQueToca(progresos) {
   if (pendientes.length === 0) return null;
   return pendientes.reduce((menor, p) => (p.porcentaje < menor.porcentaje ? p : menor));
 }
-
-/** Lo que falta para cumplir un objetivo: { tomates, minutos } */
-export function faltaObjetivo(progreso) {
-  const tomates = Math.max(0, progreso.objetivo - progreso.hechos);
-  return { tomates, minutos: tomates * MIN_POR_TOMATE };
-}
