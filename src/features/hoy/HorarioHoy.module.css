@@ -4,6 +4,9 @@
 }
 
 .horario > button { justify-self: start; }
+
+/* A todo el ancho, los bloques del horario van en columnas (uno debajo de otro en móvil) */
+.horario > ol { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--esp-2); }
 .marcador { display: flex; gap: var(--esp-2); align-items: center; font-family: var(--fuente-titulo); font-weight: 700; }
 .icono { display: inline-grid; width: 1.75rem; place-items: center; }
 .icono img { width: 1.75rem; }

@@ -13,7 +13,7 @@ import SelectorAsignatura from './SelectorAsignatura.jsx';
 import SelectorModo from './SelectorModo.jsx';
 import styles from './HoyPage.module.css';
 
-/** Portada: el tomate gigante a la izquierda, lo que toca hoy a la derecha y tus retos de la semana a todo el ancho */
+/** Portada: el tomate a la izquierda y tus retos y el plan a la derecha; debajo, tu horario de hoy y el reto de la frase */
 export default function HoyPage() {
   return (
     <Pantalla
@@ -36,18 +36,18 @@ export default function HoyPage() {
       </Ventana>
       </div>
       <div className={styles.columna}>
-        <Ventana titulo="Tu horario de hoy" color="coral">
-          <HorarioHoy />
+        <Ventana titulo="Tus retos de la semana" color="violeta">
+          <RitmoSemana />
         </Ventana>
         <Ventana titulo="Tu plan de hoy" color="violeta">
           <PlanDelDia />
         </Ventana>
-        <Ventana titulo="Reto de la frase" color="naranja">
-          <FraseDelDia />
-        </Ventana>
       </div>
-      <Ventana titulo="Tus retos de la semana" color="violeta" ancha>
-        <RitmoSemana />
+      <Ventana titulo="Tu horario de hoy" color="coral">
+        <HorarioHoy />
+      </Ventana>
+      <Ventana titulo="Reto de la frase" color="naranja">
+        <FraseDelDia />
       </Ventana>
     </Pantalla>
   );
