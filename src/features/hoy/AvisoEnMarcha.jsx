@@ -1,12 +1,27 @@
+import { buscarAsignatura, buscarModo } from '../../hooks/useContenido.js';
+import { usePomodoro } from '../../hooks/usePomodoro.js';
 import styles from './HorarioHoy.module.css';
 
-/** Con un tomate en marcha: a qué bloque del horario va a contar, o cómo apuntarlo a uno si no cuenta para ninguno */
+/**
+ * Con un tomate en marcha: qué estás haciendo (el modo) y a qué asignatura del horario cuenta.
+ * Si la asignatura no es la buena, «No es de …» la quita; «Contar aquí» en un bloque la pone.
+ */
 export default function AvisoEnMarcha({ bloque }) {
+  const { estado, contarEn } = usePomodoro();
+  const modo = buscarModo(estado.modo).nombre;
+  const asignatura = buscarAsignatura(estado.asignatura);
+
   return (
-    <p className={styles.enMarcha} role="status">
-      🍅 {bloque
-        ? `Tomate en marcha: contará para ${bloque.materia?.corto ?? 'este bloque'} de las ${bloque.inicio}.`
-        : 'Tomate en marcha sin bloque del horario. Pulsa «Contar aquí» en el bloque al que corresponde.'}
-    </p>
+    <div className={styles.enMarcha} role="status">
+      <p>
+        🍅 En marcha: <strong>{modo}</strong>
+        {asignatura ? ` · cuenta para ${asignatura.corto}${bloque ? ` (bloque de las ${bloque.inicio})` : ' (no está en el horario de hoy)'}` : ' · no cuenta para ningún bloque del horario'}
+      </p>
+      {asignatura ? (
+        <button type="button" onClick={() => contarEn('')}>No es de {asignatura.corto}</button>
+      ) : (
+        <span>Si es de una asignatura, pulsa «Contar aquí» en su bloque.</span>
+      )}
+    </div>
   );
 }

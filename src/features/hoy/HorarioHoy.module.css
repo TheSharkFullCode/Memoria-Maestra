@@ -26,4 +26,7 @@
 
 .accion:hover { background: var(--fondo); }
 .consejo { margin: 0; color: var(--texto-suave); font-size: var(--fs-mini); line-height: 1.4; }
-.enMarcha { margin: 0; padding: var(--esp-2) var(--esp-3); border-radius: var(--radio-s); background: var(--violeta-12); color: var(--violeta-texto); font-size: var(--fs-peque); font-weight: 600; }
+.enMarcha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); padding: var(--esp-2) var(--esp-3); border-radius: var(--radio-s); background: var(--violeta-12); color: var(--violeta-texto); font-size: var(--fs-peque); }
+.enMarcha p { margin: 0; }
+.enMarcha span { font-size: var(--fs-mini); }
+.enMarcha button { padding: 2px var(--esp-3); border: 1px solid var(--violeta); border-radius: var(--radio-total); background: var(--fondo); color: var(--violeta-texto); font-size: var(--fs-mini); font-weight: 700; cursor: pointer; }
