@@ -178,7 +178,7 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
 - [x] **Estadísticas en vivo** — se recalculan cada 15 s y cuentan los minutos del tomate en marcha («En vivo · actualizado
   a las …», con lo que suma el tomate en marcha). Nueva ventana «Día a día» (semana): foco, tomates completos y conectado de
   cada día, hoy resaltado y el total (`DiaADia`, `useDatosRango`).
-- [x] **Tu carrera como juego principal (Semana)** — a todo el ancho, debajo del panel: nivel y puntos con barra, camino de
+- [x] **Tu carrera como juego principal (Semana)** — a todo el ancho, la primera de la página (el panel de la semana, debajo): nivel y puntos con barra, camino de
   los 5 niveles (ganados encendidos, el tuyo resaltado y los que faltan con 🔒), tres tesoros —💎 diamantes (1 cada 10 h de
   foco), 🔥 fuego de la racha (Chispa 3 días, Hoguera 7, Incendio 14, Fuego azul 30, Volcán 60, con tu mejor racha) y 🏆
   vitrina de copas— y los puntos de la semana por partes. Reglas en `data/tesoros.js`, cálculos en `utils/tesoros.js` (tests).
