@@ -3,12 +3,14 @@ import { usePomodoro } from '../../hooks/usePomodoro.js';
 import BloqueHorario from './BloqueHorario.jsx';
 import styles from './HorarioHoy.module.css';
 
-/** La agenda de hoy: cada tomate pendiente se empieza con un clic (pone su asignatura y su modo y arranca) */
+/** La agenda de hoy: cada tomate pendiente se empieza con un clic (pone su asignatura y su modo y arranca), salvo con uno en marcha */
 export default function AgendaHoy() {
   const { bloques, siguiente, total } = useHorarioHoy();
-  const { estado, elegirAsignatura, empezar } = usePomodoro();
-  const libre = estado.fase === 'parado' && !estado.pendienteNota;
+  const { estado, elegirAsignatura, empezar, cerrarNota } = usePomodoro();
+  // Se puede empezar siempre que no haya un tomate en marcha (también con el recuerdo sin guardar o en el descanso)
+  const libre = estado.fase !== 'foco';
   const arrancar = (b) => {
+    if (estado.pendienteNota) cerrarNota();
     elegirAsignatura(b.asignatura, b.materia?.modo);
     empezar();
   };
