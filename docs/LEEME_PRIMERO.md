@@ -128,6 +128,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | `mm:misfrases` | tus frases propias `[{ id, texto, creada }]` (empieza con la tuya del 30/11) |
 | `mm:ritual` | `{ 'AAAA-M-D': { hechos: [ids], porque } }` · solo las 2 últimas semanas |
 | `mm:cierre` | timestamp del último cierre semanal hecho (domingo 21:00) |
+| `mm:horario` | `{ version: 1, dias: [lunes … domingo] }` con los bloques de `data/horario.js` (si no existe, vale el de `data/horario.js`). Lo cambia «✏️ Editar» en Hoy; se sube a la nube y gana el de este navegador |
 | `mm-nube:local` | `'1'` si elegiste «Seguir sin nube» (no se sube a la nube; «Entrar en la nube» en Historial lo borra) |
 
 ### 8.1 La nube (Supabase) · desde la v2
@@ -210,7 +211,7 @@ Colores de los modos: Memorizar violeta · Repasar menta · Estudiar azul · Có
 | Añadir un modo | `data/modos.js` (con un color de `colores.css` y una pieza del catálogo) |
 | Añadir una frase | `data/frases.js` |
 | Añadir o quitar una asignatura | `data/asignaturas.js` + sus tomates en `data/horario.js` |
-| Cambiar el horario | `data/horario.js` |
+| Cambiar el horario | Desde la web: Hoy → Tu horario de hoy → ✏️ Editar (para ese día, L-V, fin de semana o toda la semana). El horario por defecto está en `data/horario.js` |
 | Cambiar el ritmo real del día (1 mínimo / 2 reto) | `data/juego.js` (`META_DIA`): cambia solo Semana, Historial y la meta del día |
 | Añadir un capítulo | nuevo archivo en `data/libro/` + importarlo en `data/libro/index.js` |
 | Cambiar un color | `styles/tokens.css` |

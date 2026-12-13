@@ -29,6 +29,7 @@ export const CLAVES = {
   historico: 'mm:historico',
   frase: 'mm:frase',
   retos: 'mm:retos',
+  horario: 'mm:horario',
 };
 
 /** Copia semanal automática: domingo (0) a las 21:00 se descarga la copia (desde la v2 ya no se borra nada) */

@@ -162,6 +162,10 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   ahora), cada tomate como tarjeta blanca con el borde del color de su asignatura y un estado (✓ Hecho · Ahora · Se pasó),
   descansos y clase como texto suave con ☕ / 🎓, progreso en segmentos arriba y botón claro «↺ Recuperar…» / «▶ Preparar…»
   (`BloqueHorario`, estado de cada bloque en `useHorarioHoy`).
+- [x] **Horario funcional** — ▶ en cada tomate pendiente lo empieza (pone su asignatura y su modo y arranca); «✏️ Editar»
+  cambia horas, tipo (tomate, descanso, clase), asignatura o texto, añade y quita bloques y lo guarda para ese día, L-V, fin
+  de semana o toda la semana; «↺ Horario de siempre» lo devuelve al de `data/horario.js`. Se guarda en `mm:horario`
+  (`useHorarioGuardado`, `utils/horario-editar.js` con tests, `AgendaHoy`, `EditorHorario`, `FilaEditor`).
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

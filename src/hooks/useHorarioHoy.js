@@ -1,14 +1,13 @@
 import { useMemo } from 'react';
 import { minutosDeHora, planDelDia } from '../utils/asignaturas.js';
 import { siguienteTomate } from '../utils/siguiente-tomate.js';
-import { buscarAsignatura, useHorario } from './useContenido.js';
+import { buscarAsignatura } from './useContenido.js';
 import { useAhora } from './useAhora.js';
 import { useRegistro } from './useRegistro.js';
 
 /** El horario de hoy con el estado de cada bloque (hecho · ahora · pasado · luego) y el siguiente tomate (a tiempo o atrasado) */
 export function useHorarioHoy() {
-  const horario = useHorario();
-  const { tomates } = useRegistro();
+  const { tomates, horario } = useRegistro();
   const ahora = useAhora(30_000);
 
   return useMemo(() => {

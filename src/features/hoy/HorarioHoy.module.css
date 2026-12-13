@@ -1,6 +1,9 @@
 /* Tu horario de hoy: progreso en segmentos arriba, la agenda y una acción clara para el siguiente tomate */
 .horario { display: grid; gap: var(--esp-3); }
 
+.cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); }
+.editar { padding: var(--esp-1) var(--esp-3); border: var(--borde); border-radius: var(--radio-total); background: var(--fondo); color: var(--texto); font-size: var(--fs-peque); font-weight: 600; cursor: pointer; }
+.editar:disabled { opacity: 0.5; cursor: not-allowed; }
 .progreso { display: flex; align-items: center; gap: var(--esp-3); color: var(--texto-suave); font-size: var(--fs-peque); }
 .progreso strong { color: var(--texto); }
 .segmentos { display: flex; gap: 4px; }

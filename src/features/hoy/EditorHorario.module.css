@@ -1,0 +1,23 @@
+/* El editor del horario: una fila por bloque (desde, hasta, tipo, qué) y abajo añadir, alcance y guardar */
+.editor { display: grid; gap: var(--esp-3); }
+.lista { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+
+.fila { display: grid; grid-template-columns: 5.5rem 5.5rem 6.5rem 1fr 2rem; align-items: center; gap: var(--esp-2); }
+.fila input,
+.fila select,
+.pie select { min-width: 0; padding: var(--esp-2); border: var(--borde); border-radius: var(--radio-s); background: var(--fondo); font: inherit; font-size: var(--fs-peque); }
+
+.quitar { inline-size: 2rem; block-size: 2rem; border: 0; border-radius: var(--radio-total); background: var(--coral-12); color: var(--coral-texto); font-weight: 700; cursor: pointer; }
+
+.anadir { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.anadir button { padding: var(--esp-1) var(--esp-3); border: 1px dashed var(--violeta); border-radius: var(--radio-total); background: var(--violeta-12); color: var(--violeta-texto); font-size: var(--fs-peque); font-weight: 600; cursor: pointer; }
+
+.pie { display: flex; flex-wrap: wrap; align-items: end; gap: var(--esp-2); padding-top: var(--esp-3); border-top: var(--borde); }
+.pie label { display: grid; gap: 2px; color: var(--texto-suave); font-size: var(--fs-mini); }
+.restablecer { margin-inline-start: auto; border: 0; background: none; color: var(--texto-suave); font-size: var(--fs-peque); text-decoration: underline; cursor: pointer; }
+
+/* En pantallas estrechas, cada fila en dos líneas: horas y tipo arriba, qué y quitar abajo */
+@container (max-width: 30rem) {
+  .fila { grid-template-columns: 1fr 1fr 1fr; }
+  .fila > :nth-child(4) { grid-column: 1 / 3; }
+}
