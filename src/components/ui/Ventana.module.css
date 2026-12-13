@@ -2,9 +2,9 @@
   container-type: inline-size;
   display: grid;
   align-content: start;
-  gap: var(--esp-4);
+  gap: var(--esp-3);
   min-width: 0;
-  padding: var(--esp-5);
+  padding: clamp(var(--esp-4), 2.5vw, var(--esp-5));
   border: var(--borde);
   border-top: var(--grosor-acento) solid var(--c-fuerte, var(--primario));
   border-radius: var(--radio-l);

@@ -13,10 +13,15 @@ export default function HistorialPage() {
   const { hoy, entradas, hayMas, constancia } = useHistorial(limite);
 
   return (
-    <Pantalla antetitulo="Historial" titulo="Tu diario de" destacado="estudio" entradilla="Cada día con lo que hiciste, a qué hora y lo que apuntaste. Arriba, tu constancia de las últimas 4 semanas.">
+    <Pantalla antetitulo="Historial" titulo="Tu diario de" destacado="estudio" entradilla="Una fila por día: cómo fue, cuánto foco, a qué hora y en qué asignatura. Pulsa un día con 📝 para ver lo que apuntaste.">
       <Constancia datos={constancia} />
       <Ventana titulo="Día a día" color="violeta" ancha>
         <ol className={styles.diario}>
+          <li className={styles.cabecera} aria-hidden="true">
+            <span>Día</span><span>Cómo fue</span><span>Foco</span>
+            <span className={styles.horas}><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></span>
+            <span>Asignaturas</span><span>Notas</span>
+          </li>
           <EntradaDia dia={hoy} hoy />
           {entradas.map((e) =>
             e.tipo === 'hueco' ? (

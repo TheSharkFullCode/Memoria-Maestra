@@ -10,7 +10,7 @@ export function textoRitmo({ hechos, objetivo }, diasRestantes) {
   const dias = Math.max(1, diasRestantes);
   const porDia = Math.ceil(faltan / dias);
   if (porDia > META_DIA.reto) {
-    return `Esta semana ya no da para todo: con ${META_DIA.minimo} o ${META_DIA.reto} tomates al día vas bien.`;
+    return `Es un reto grande: con ${META_DIA.minimo} o ${META_DIA.reto} tomates al día te vas acercando.`;
   }
   if (dias === 1) return `Para cumplir: ${tomates(porDia)} hoy, que es el último día de la semana.`;
   return `Para cumplir: ${tomates(porDia)} al día en los ${dias} días que quedan (sábado y domingo incluidos).`;

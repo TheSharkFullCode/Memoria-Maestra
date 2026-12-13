@@ -1,8 +1,14 @@
-/* La línea de horas de un día (6:00-24:00): una pista fina con cada tomate en su sitio */
-.linea { display: grid; gap: var(--esp-1); max-inline-size: 36rem; }
-.pista { position: relative; block-size: 0.6rem; border-radius: var(--radio-total); background: var(--fondo-suave); box-shadow: inset 0 0 0 1px var(--linea); }
+/* La línea de horas de un día (6:00-24:00): pista fina con marcas a las 12 y a las 18 y cada tramo en su sitio */
+.pista {
+  position: relative;
+  display: block;
+  block-size: 0.55rem;
+  border-radius: var(--radio-total);
+  background:
+    linear-gradient(var(--linea), var(--linea)) 33.33% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--linea), var(--linea)) 66.66% 0 / 1px 100% no-repeat,
+    var(--fondo-suave);
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
 .tramo { position: absolute; inset-block: 0; min-inline-size: 4px; border-radius: var(--radio-total); background: var(--c-fuerte); }
-.horas { position: relative; block-size: 1.3em; margin: 0; color: var(--texto-suave); font-size: var(--fs-mini); }
-.horas span { position: absolute; transform: translateX(-50%); }
-.horas span:first-child { transform: none; }
-.horas span:last-child { transform: translateX(-100%); }

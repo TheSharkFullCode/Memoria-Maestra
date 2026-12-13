@@ -2,8 +2,8 @@
 .panel-tinta {
   grid-column: 1 / -1;
   display: grid;
-  gap: var(--esp-6);
-  padding: clamp(var(--esp-5), 4vw, var(--esp-7));
+  gap: var(--esp-5);
+  padding: clamp(var(--esp-4), 3vw, var(--esp-6));
   border-radius: var(--radio-l);
   background: var(--tinta);
   color: var(--tinta-texto);

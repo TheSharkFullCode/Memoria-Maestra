@@ -1,7 +1,7 @@
 .pantalla {
   display: grid;
-  gap: var(--esp-6);
-  padding-block: var(--esp-6) var(--esp-7);
+  gap: var(--esp-5);
+  padding-block: var(--esp-5) var(--esp-6);
 }
 
 .cabecera {
@@ -15,7 +15,7 @@
 
 .ventanas {
   display: grid;
-  gap: var(--esp-5);
+  gap: var(--esp-4);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   align-items: start;
 }

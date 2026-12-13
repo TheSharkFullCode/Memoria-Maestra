@@ -13,6 +13,6 @@ describe('texto del ritmo para cumplir un objetivo', () => {
   });
 
   it('nunca pide más de 2 al día: si no da, lo dice con calma', () => {
-    expect(textoRitmo(progreso(0, 5), 1)).toBe('Esta semana ya no da para todo: con 1 o 2 tomates al día vas bien.');
+    expect(textoRitmo(progreso(0, 5), 1)).toBe('Es un reto grande: con 1 o 2 tomates al día te vas acercando.');
   });
 });

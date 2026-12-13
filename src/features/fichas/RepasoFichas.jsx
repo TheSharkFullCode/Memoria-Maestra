@@ -26,7 +26,7 @@ export default function RepasoFichas({ fichas, finHoy }) {
       {pendientes.length > 0 ? (
         <TarjetaRepaso key={pendientes[0].id} ficha={pendientes[0]} alResponder={responderFicha} />
       ) : (
-        <Pieza nombre="trofeo" tam="xl" flotar decorativa />
+        <Pieza nombre="trofeo" tam="md" flotar decorativa />
       )}
     </>
   );

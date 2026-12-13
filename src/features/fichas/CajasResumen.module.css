@@ -1,6 +1,6 @@
 .cajas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
   gap: var(--esp-2);
   padding: 0;
   list-style: none;
@@ -9,7 +9,7 @@
 .caja {
   display: grid;
   justify-items: center;
-  padding: var(--esp-3) var(--esp-2);
+  padding: var(--esp-2) var(--esp-1);
   border-bottom: var(--grosor-acento) solid var(--c-fuerte);
   border-radius: var(--radio-m);
   background: var(--c-suave);
@@ -19,5 +19,6 @@
 
 .caja strong {
   font-family: var(--fuente-titulo);
-  font-size: var(--fs-h2);
+  font-size: var(--fs-cifra);
+  line-height: 1.1;
 }

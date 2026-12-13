@@ -13,7 +13,8 @@ export default function PanelSemana({ semana, alMover }) {
   return (
     <section className="panel-tinta" aria-label="Resumen de la semana">
       <NavSemana semana={semana} alMover={alMover} />
-      <div className={styles.cabeza}>
+      <div className={styles.cuerpo}>
+        <div className={styles.resumen}>
         <p className={styles.total}>
           {cifraTomates(panel.tomates)}
           <span> de {panel.meta.reto} tomates</span>
@@ -30,8 +31,9 @@ export default function PanelSemana({ semana, alMover }) {
           <p className={styles.frase}>{textoMeta(panel, actual)}</p>
           <p className={styles.compara}>{textoDiferencia(panel.diferencia)}</p>
         </div>
+        </div>
+        <MedidorDias panel={panel} />
       </div>
-      <MedidorDias panel={panel} />
       <CifrasSemana panel={panel} />
     </section>
   );

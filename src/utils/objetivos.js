@@ -1,15 +1,18 @@
 import { MIN_POR_TOMATE } from '../data/config.js';
 
 /**
- * Progreso de cada modo frente a su objetivo semanal (en tomates de 25 min).
- * Devuelve [{ modo, hechos, objetivo, porcentaje, cumplido }].
+ * Progreso de cada modo frente a su reto semanal (en tomates de 25 min). El reto va por rondas: al cumplirlo, la barra
+ * empieza de nuevo y «rondas» cuenta cuántas veces lo cumpliste. Devuelve [{ modo, hechos, objetivo, rondas,
+ * enRonda, porcentaje (de la ronda actual), cumplido }].
  */
 export function progresoObjetivos(modos, minutosModo, objetivos) {
   return modos.map((modo) => {
     const hechos = (minutosModo[modo.id] ?? 0) / MIN_POR_TOMATE;
     const objetivo = objetivos[modo.id] ?? modo.objetivo;
-    const porcentaje = objetivo > 0 ? Math.min(100, (hechos / objetivo) * 100) : 100;
-    return { modo, hechos, objetivo, porcentaje, cumplido: hechos >= objetivo };
+    const rondas = objetivo > 0 ? Math.floor(hechos / objetivo + 1e-9) : 0;
+    const enRonda = objetivo > 0 ? hechos - rondas * objetivo : 0;
+    const porcentaje = objetivo > 0 ? (enRonda / objetivo) * 100 : 100;
+    return { modo, hechos, objetivo, rondas, enRonda, porcentaje, cumplido: hechos >= objetivo };
   });
 }
 

@@ -1,15 +1,21 @@
+/* Una cifra compacta: icono a la izquierda, número y explicación a la derecha */
 .cifra {
   display: grid;
-  justify-items: start;
-  gap: var(--esp-1);
-  padding: var(--esp-4);
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 var(--esp-2);
+  padding: var(--esp-3);
   border-radius: var(--radio-m);
   background: var(--c-suave, var(--fondo-suave));
 }
 
+.cifra > :first-child { grid-row: span 2; }
+.cifra > :first-child img { width: 2.25rem; height: 2.25rem; }
+.cifra > :global(.nota) { grid-column: 2; line-height: 1.25; }
+
 .valor {
   color: var(--c-texto, var(--texto));
   font-family: var(--fuente-titulo);
-  font-size: var(--fs-h2);
-  line-height: 1;
+  font-size: var(--fs-cifra);
+  line-height: 1.1;
 }

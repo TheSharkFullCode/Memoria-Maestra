@@ -146,6 +146,13 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
 - [x] **Revisión** — 94 tests en verde, ESLint sin errores, build OK, ningún archivo de más de 50 líneas, capturas en PC (1280)
   y móvil (390) sin scroll horizontal y con datos vacíos.
 
+- [x] **Retoques (vía rápida, sin tests)** — Semana: panel más bajo (resumen y 7 días lado a lado, barras a la mitad de alto).
+  Hoy: «Tus retos de la semana» vuelven a 5/5/10/15/5 y van por rondas (al cumplir, la barra empieza otra ronda y cuenta
+  «Reto cumplido ×N»), filas compactas en dos columnas, cifras más bajas y ventanas sin rellenos en blanco. Historial:
+  constancia en tarjeta clara lavanda (calendario pequeño + cifras en fila) y «Día a día» como tabla de una fila por día
+  (lo apuntado se despliega con 📝). Fichas: pestañas sin ventana, cajas en una fila y «Nueva ficha» en fila. Toda la web:
+  menos espacio entre ventanas y menos relleno.
+
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).
 - [ ] Si va bien: `git push -u origin v2.2-semana-historial`, luego `git checkout main`, `git merge v2.2-semana-historial`, `git push`.
@@ -164,6 +171,7 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
 | 30/11/2026 | v1.7 | Historial ordenado: hoy con cada sesión en tarjetas compactas (tramos del mismo modo unidos y sin los de 0 min); días anteriores resumidos (total, tomates, recuerdos y reparto por modos en orden de importancia, Memorizar primero) con las sesiones plegadas; 7 días cada vez (`utils/historial.js`) · 51 tests |
 | 30/11/2026 | v1.8 | Reto de la frase: la frase cambia sola cada 3 h (`FRASE_HORAS`) o con «Otra frase»; 3 pasos (léela, escríbela sin mirar, reto cumplido) con % de acierto y palabras que faltaron; contador de frases memorizadas (`utils/reto-frase.js`). Tarjeta de tomate cumplido como reto: copa, reparto por modos, tu frase y «Último reto: ¿qué has aprendido?» · 54 tests |
 | 12/12/2026 | v2.1 | Asignaturas en columnas, conexión con anillos de aprovechamiento, gráfico de días escalado al foco, copas acumuladas para siempre, historial en tarjetas con nota del día, favicon nuevo · 71 tests |
+| 13/12/2026 | v2.2.1 | Retoques: Semana más baja, retos de Hoy por rondas, Historial en tabla, Fichas compacta y menos espacios en toda la web |
 | 13/12/2026 | v2.2 | Semana e Historial rediseñados con la meta real (1-2 tomates al día), panel de tinta, medidor de 7 días, constancia de 4 semanas y diario en línea de tiempo · arreglos: 404 al recargar, siguiente tomate, copia vacía, ritmo de Hoy y «sin nube» recordado · 94 tests |
 | 12/12/2026 | v2.0 | Nube (Supabase), conexión medida, asignaturas con horario, historial por asignaturas y fichas por temas (5 fases, ver arriba) · 65 tests |
 | 30/11/2026 | v1.9 | Mis frases en armonía: un solo «Tu recordatorio» que cambia con cada tomate cumplido, lista compacta (3 a la vista y el resto plegadas) y, si hoy no escribiste frase, el recordatorio mezcla las tuyas con las de Brian Tracy (`poolRecordatorio`) · 55 tests |

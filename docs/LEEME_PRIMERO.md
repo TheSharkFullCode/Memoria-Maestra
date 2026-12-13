@@ -103,7 +103,7 @@ public/ilustraciones/ (5 escenas) · public/ilustraciones/piezas/ (45 iconos SVG
 | Archivo de datos | Forma | Qué contiene | Lo muestra |
 |---|---|---|---|
 | `data/config.js` | constantes | Duraciones (25/5/15), 4 tomates por ciclo, claves de localStorage, marca | Todo |
-| `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal (2+2+3+5+2 = 14, tu reto; los que cambiaste con − + en Hoy se respetan) | Hoy, Estadísticas |
+| `data/modos.js` | `{ id, nombre, color, pieza, objetivo, ayuda }` | Los 5 modos y su objetivo semanal (retos 5/5/10/15/5 por rondas: al cumplirlo, empieza otra ronda; los que cambiaste con − + en Hoy se respetan) | Hoy, Estadísticas |
 | `data/asignaturas.js` | `{ id, nombre, corto, color, pieza, modo }` | Las 4 asignaturas en orden de prioridad | Hoy, Semana, Historial, Fichas |
 | `data/horario.js` | `HORARIO[0-6] = [{ inicio, fin, tipo: 'tomate'|'clase'|'descanso', asignatura?, texto? }]` | El horario de cada día | Hoy, Semana, Historial |
 | `data/frases.js` | `{ texto, fuente }` | 17 frases de Brian Tracy | Hoy, Ritual |

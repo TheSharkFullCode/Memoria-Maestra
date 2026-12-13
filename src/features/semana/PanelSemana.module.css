@@ -1,13 +1,15 @@
 /* Dentro del panel de tinta de la semana: la cifra grande de tomates y su carril frente al mínimo y al reto */
-.cabeza { display: grid; gap: var(--esp-5); align-items: end; }
+.cuerpo { display: grid; gap: var(--esp-5); align-items: center; }
+.resumen { display: grid; gap: var(--esp-3); }
 
-@media (min-width: 48rem) {
-  .cabeza { grid-template-columns: minmax(12rem, auto) 1fr; gap: var(--esp-7); }
+/* En pantallas anchas: el resumen a la izquierda y los 7 días a la derecha, para que el panel quepa sin bajar */
+@media (min-width: 56rem) {
+  .cuerpo { grid-template-columns: minmax(16rem, 2fr) 3fr; gap: var(--esp-6); }
 }
 
 .total {
   font-family: var(--fuente-titulo);
-  font-size: clamp(3.25rem, 8vw, 5rem);
+  font-size: clamp(2.75rem, 6vw, 4rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 0.95;
@@ -15,8 +17,8 @@
 }
 
 .total span {
-  display: block;
-  margin-top: var(--esp-2);
+  display: inline;
+  margin-inline-start: var(--esp-2);
   color: var(--tinta-suave);
   font-family: var(--fuente-texto);
   font-size: var(--fs-texto);
@@ -31,5 +33,5 @@
 .marcas { position: relative; block-size: 1.5em; color: var(--tinta-suave); font-size: var(--fs-peque); }
 .marcas span { position: absolute; inset-block-start: 0; transform: translateX(-50%); white-space: nowrap; }
 .marcas span:last-child { inset-inline-end: 0; transform: none; }
-.frase { margin-top: var(--esp-2); font-weight: 600; }
+.frase { margin-top: var(--esp-1); font-weight: 600; line-height: 1.35; }
 .compara { color: var(--tinta-suave); font-size: var(--fs-peque); }

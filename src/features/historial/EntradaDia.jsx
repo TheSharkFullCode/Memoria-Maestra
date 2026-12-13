@@ -9,41 +9,39 @@ import styles from './Diario.module.css';
 
 const fecha = (d, opciones) => d.toLocaleDateString('es-ES', opciones);
 
-/** Un día del diario: fecha, estado, foco, la línea de horas, sus asignaturas y lo que apuntaste */
+/** Un día en una sola fila: fecha, estado, foco, línea de horas y asignaturas. Si apuntaste algo, se despliega */
 export default function EntradaDia({ dia, hoy = false }) {
   const estados = useEstadosDia();
   const reparto = asignaturasDelDia(dia.tomates, useAsignaturas());
   const minutos = Math.floor(minutosPorDia(dia.tomates, [dia.dia])[0].total);
   const completos = dia.tomates.filter((t) => t.completo).length;
   const base = estadoDia(minutos);
-  const marcha = dia.pausado ? 'pausa' : 'marcha';
-  const estado = dia.enCurso ? marcha : hoy && !conFoco(base) ? 'hoy' : base;
-  const enLinea = dia.enCurso ? [...dia.tomates, dia.enCurso] : dia.tomates;
+  const estado = dia.enCurso ? (dia.pausado ? 'pausa' : 'marcha') : hoy && !conFoco(base) ? 'hoy' : base;
+  const notas = dia.tomates.filter((t) => t.materia || t.nota).length;
+
+  const fila = (
+    <div className={styles.fila}>
+      <span className={styles.fecha}>{hoy ? 'Hoy' : fecha(dia.dia, { weekday: 'short' })} <strong>{dia.dia.getDate()}</strong> {fecha(dia.dia, { month: 'short' })}</span>
+      <span className={styles.sello}>{estados[estado]}</span>
+      <span className={styles.foco}><strong>{formatearMinutos(minutos)}</strong> · {completos} {completos === 1 ? 'tomate' : 'tomates'}</span>
+      <LineaDia tomates={dia.enCurso ? [...dia.tomates, dia.enCurso] : dia.tomates} dia={dia.dia} />
+      <span className={styles.asignaturas}>
+        {reparto.map((f) => (
+          <span key={f.asignatura?.id ?? 'otras'} data-color={f.asignatura?.color ?? 'violeta'}>{f.asignatura?.corto ?? 'Otras'} {formatearMinutos(f.minutos)}</span>
+        ))}
+      </span>
+      <span className={styles.notas}>{notas > 0 ? `📝 ${notas}` : ''}</span>
+    </div>
+  );
 
   return (
     <li className={styles.entrada} data-estado={estado}>
-      <p className={styles.fecha}>
-        <span className={styles.numero}>{dia.dia.getDate()}</span>
-        <span>{hoy ? 'Hoy' : fecha(dia.dia, { weekday: 'short' })}</span>
-        <span>{fecha(dia.dia, { month: 'short' })}</span>
-      </p>
-      <div className={styles.cuerpo}>
-        <p className={styles.cabeza}>
-          <span className={styles.sello}>{estados[estado]}</span>
-          <span><strong>{formatearMinutos(minutos)}</strong> de foco · {completos} {completos === 1 ? 'tomate entero' : 'tomates enteros'}</span>
-        </p>
-        {enLinea.length > 0 ? <LineaDia tomates={enLinea} dia={dia.dia} /> : <p className="nota">Un solo tomate basta para encender el día.</p>}
-        {reparto.length > 0 ? (
-          <ul className={styles.asignaturas}>
-            {reparto.map((f) => (
-              <li key={f.asignatura?.id ?? 'otras'} data-color={f.asignatura?.color ?? 'violeta'}>
-                {f.asignatura?.corto ?? 'Otras cosas'} <strong>{formatearMinutos(f.minutos)}</strong>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <ApuntesDia tomates={dia.tomates} />
-      </div>
+      {notas > 0 ? (
+        <details className={styles.detalle}>
+          <summary aria-label={`Ver lo que apuntaste el ${fecha(dia.dia, { weekday: 'long', day: 'numeric' })}`}>{fila}</summary>
+          <ApuntesDia tomates={dia.tomates} />
+        </details>
+      ) : fila}
     </li>
   );
 }

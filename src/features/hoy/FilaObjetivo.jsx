@@ -1,36 +1,29 @@
 import BarraProgreso from '../../components/ui/BarraProgreso.jsx';
 import Pieza from '../../components/ui/Pieza.jsx';
-import { MIN_POR_TOMATE } from '../../data/config.js';
-import { formatearDecimal, formatearMinutos } from '../../utils/tiempo.js';
+import { formatearDecimal } from '../../utils/tiempo.js';
 import styles from './FilaObjetivo.module.css';
 
-/** Un modo con su objetivo semanal: progreso, cumplido o no, y botones para ajustarlo */
+/** Un modo con su reto semanal por rondas: la barra es la ronda actual; al cumplirla, empieza otra */
 export default function FilaObjetivo({ progreso, alCambiar }) {
-  const { modo, hechos, objetivo, porcentaje, cumplido } = progreso;
-  const horas = formatearMinutos(objetivo * MIN_POR_TOMATE);
+  const { modo, hechos, objetivo, rondas, enRonda, porcentaje } = progreso;
+  const faltan = formatearDecimal(objetivo - enRonda);
 
   return (
-    <li className={`${styles.fila} ${cumplido ? styles.cumplida : ''}`} data-color={modo.color}>
+    <li className={`${styles.fila} ${rondas > 0 ? styles.cumplida : ''}`} data-color={modo.color}>
       <Pieza nombre={modo.pieza} tam="sm" estilo="burbuja" color={modo.color} decorativa />
       <div className={styles.datos}>
-        <div className={styles.cabeza}>
+        <p className={styles.cabeza}>
           <strong>{modo.nombre}</strong>
-          <span className={cumplido ? styles.ok : styles.pendiente}>
-            {cumplido ? '🏆 ¡Copa ganada!' : `⏳ Te faltan ${formatearDecimal(objetivo - hechos)} tomates`}
-          </span>
-        </div>
-        <BarraProgreso valor={porcentaje} cumplida={cumplido} etiqueta={`${modo.nombre}: ${Math.round(porcentaje)} %`} />
+          {rondas > 0 ? <span className={styles.ok}>🏆 Reto cumplido{rondas > 1 ? ` ×${rondas}` : ''}</span> : null}
+        </p>
+        <BarraProgreso valor={porcentaje} etiqueta={`${modo.nombre}: ronda ${rondas + 1}, ${Math.round(porcentaje)} %`} />
         <span className="nota">
-          {formatearDecimal(hechos)} de {objetivo} tomates · objetivo {horas} a la semana
+          {formatearDecimal(hechos)} tomates · {rondas > 0 ? `ronda ${rondas + 1}: ` : ''}te faltan {faltan} de {objetivo}
         </span>
       </div>
       <div className={styles.ajuste}>
-        <button type="button" onClick={() => alCambiar(modo.id, objetivo - 1)} aria-label={`Bajar objetivo de ${modo.nombre}`}>
-          −
-        </button>
-        <button type="button" onClick={() => alCambiar(modo.id, objetivo + 1)} aria-label={`Subir objetivo de ${modo.nombre}`}>
-          +
-        </button>
+        <button type="button" onClick={() => alCambiar(modo.id, objetivo - 1)} aria-label={`Bajar el reto de ${modo.nombre}`}>−</button>
+        <button type="button" onClick={() => alCambiar(modo.id, objetivo + 1)} aria-label={`Subir el reto de ${modo.nombre}`}>+</button>
       </div>
     </li>
   );
