@@ -156,7 +156,8 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
   ancho (3 columnas en PC, 1 en móvil) con las filas grandes de antes; la tarjeta del tomate iguala la altura de la columna
   derecha repartiendo la diferencia entre sus bloques (`HoyPage.module.css` → `.izquierda`).
 - [x] **Hoy en dos columnas sin tarjetas sueltas** — izquierda: el tomate con «Tu horario de hoy» dentro; derecha: «Tus retos
-  de la semana» y «Tu plan de hoy» con el «Reto de la frase» dentro. Las dos columnas miden lo mismo aunque el tomate crezca.
+  de la semana» y «Tu plan de hoy» con el «Reto de la frase» dentro. Al cumplir un tomate, el cierre ocupa el sitio de
+  asignatura, modo y tarea (`OpcionesTomate`), así la tarjeta no crece de golpe; la derecha ya no reparte huecos entre bloques.
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

@@ -1,16 +1,13 @@
 import Pantalla from '../../components/ui/Pantalla.jsx';
 import Ventana from '../../components/ui/Ventana.jsx';
-import CampoMateria from './CampoMateria.jsx';
-import CierreTomate from './CierreTomate.jsx';
 import Controles from './Controles.jsx';
 import Descanso from './Descanso.jsx';
 import FraseDelDia from './FraseDelDia.jsx';
 import HorarioHoy from './HorarioHoy.jsx';
 import PlanDelDia from './PlanDelDia.jsx';
 import RelojTomate from './RelojTomate.jsx';
+import OpcionesTomate from './OpcionesTomate.jsx';
 import RitmoSemana from './RitmoSemana.jsx';
-import SelectorAsignatura from './SelectorAsignatura.jsx';
-import SelectorModo from './SelectorModo.jsx';
 import styles from './HoyPage.module.css';
 
 /**
@@ -30,11 +27,8 @@ export default function HoyPage() {
           <div className={styles.tomate}>
             <RelojTomate />
             <Controles />
-            <CierreTomate />
             <Descanso />
-            <SelectorAsignatura />
-            <SelectorModo />
-            <CampoMateria />
+            <OpcionesTomate />
             <section className={styles.bloque} aria-label="Tu horario de hoy"><h3>Tu horario de hoy</h3><HorarioHoy /></section>
           </div>
         </Ventana>

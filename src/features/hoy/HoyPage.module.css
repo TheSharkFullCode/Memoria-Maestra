@@ -1,10 +1,10 @@
 /*
- * Dos columnas que miden lo mismo: cada una apila sus tarjetas y la última se estira hasta abajo.
- * En la tarjeta del tomate la diferencia se reparte entre sus bloques (unos píxeles en cada hueco), así no queda
- * espacio en blanco debajo de ninguna columna, aunque el tomate crezca al cerrar o al descansar.
+ * Dos columnas que miden lo mismo: cada una apila sus tarjetas y la última llega hasta abajo.
+ * Si la izquierda es más corta, la tarjeta del tomate reparte la diferencia entre sus bloques (unos píxeles).
+ * La derecha nunca reparte huecos entre sus bloques: su contenido va arriba, sin saltos.
  */
 .columna { display: flex; flex-direction: column; align-self: stretch; gap: var(--esp-4); min-width: 0; }
-.columna > section:last-child { flex: 1; align-content: space-between; }
+.columna > section:last-child { flex: 1; }
 .columna:first-child > section { align-content: stretch; }
 
 .tomate { display: grid; align-content: space-between; gap: var(--esp-5); }
