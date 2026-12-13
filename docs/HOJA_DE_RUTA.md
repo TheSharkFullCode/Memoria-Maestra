@@ -158,6 +158,10 @@ Tras probar la web publicada: Semana e Historial no gustaban (demasiados tomates
 - [x] **Hoy en dos columnas sin tarjetas sueltas** — izquierda: el tomate con «Tu horario de hoy» dentro; derecha: «Tus retos
   de la semana» y «Tu plan de hoy» con el «Reto de la frase» dentro. Al cumplir un tomate, el cierre ocupa el sitio de
   asignatura, modo y tarea (`OpcionesTomate`), así la tarjeta no crece de golpe; la derecha ya no reparte huecos entre bloques.
+- [x] **Horario de hoy rediseñado** — agenda con hora de inicio y fin, línea del día con puntos (lleno = hecho, violeta =
+  ahora), cada tomate como tarjeta blanca con el borde del color de su asignatura y un estado (✓ Hecho · Ahora · Se pasó),
+  descansos y clase como texto suave con ☕ / 🎓, progreso en segmentos arriba y botón claro «↺ Recuperar…» / «▶ Preparar…»
+  (`BloqueHorario`, estado de cada bloque en `useHorarioHoy`).
 
 ### Pendiente de Oscar (v2.2)
 - [ ] Probar la rama: `git checkout v2.2-semana-historial` → `npm run dev` (o subirla y ver la vista previa de Vercel).

@@ -1,45 +1,26 @@
-.horario {
-  display: grid;
-  gap: var(--esp-3);
-}
+/* Tu horario de hoy: progreso en segmentos arriba, la agenda y una acción clara para el siguiente tomate */
+.horario { display: grid; gap: var(--esp-3); }
 
-.horario > button { justify-self: start; }
+.progreso { display: flex; align-items: center; gap: var(--esp-3); color: var(--texto-suave); font-size: var(--fs-peque); }
+.progreso strong { color: var(--texto); }
+.segmentos { display: flex; gap: 4px; }
+.segmentos span { inline-size: 1.75rem; block-size: 0.45rem; border-radius: var(--radio-total); background: var(--linea); }
+.segmentos [data-hecho] { background: var(--c-fuerte); }
 
-/* A todo el ancho, los bloques del horario van en columnas (uno debajo de otro en móvil) */
-.horario > ol { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--esp-2); }
-.marcador { display: flex; gap: var(--esp-2); align-items: center; font-family: var(--fuente-titulo); font-weight: 700; }
-.icono { display: inline-grid; width: 1.75rem; place-items: center; }
-.icono img { width: 1.75rem; }
+.agenda { display: grid; margin: 0; padding: 0; list-style: none; }
 
-.bloque {
-  display: flex;
-  gap: var(--esp-3);
-  align-items: center;
-  padding: var(--esp-2) var(--esp-3);
-  border-radius: var(--radio-m);
-}
-
-.bloque[data-color] { background: var(--c-suave); }
-.ahora { box-shadow: inset 0 0 0 2px var(--coral); }
-.hecho .texto { color: var(--texto-suave); text-decoration: line-through; }
-
-.hora {
-  min-width: 6.5rem;
-  color: var(--texto-suave);
-  font-size: var(--fs-peque);
-  font-variant-numeric: tabular-nums;
-}
-
-.texto {
-  flex: 1;
-  font-weight: 600;
-}
-
-.etiqueta {
-  padding: 0 var(--esp-2);
+.accion {
+  justify-self: start;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1px solid var(--c-fuerte);
   border-radius: var(--radio-total);
-  background: var(--coral);
-  color: var(--blanco);
+  background: var(--c-suave);
+  color: var(--c-texto);
   font-size: var(--fs-peque);
   font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
+
+.accion:hover { background: var(--fondo); }
+.consejo { margin: 0; color: var(--texto-suave); font-size: var(--fs-mini); line-height: 1.4; }

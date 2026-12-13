@@ -1,0 +1,29 @@
+/* Una línea de la agenda: hora · punto sobre la línea del día · bloque */
+.bloque { display: grid; grid-template-columns: 3.25rem 1rem 1fr; align-items: center; gap: var(--esp-2); min-block-size: 3rem; }
+
+.hora { display: grid; color: var(--texto); font-size: var(--fs-peque); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.hora small { color: var(--texto-suave); font-size: var(--fs-mini); font-weight: 400; }
+
+/* La línea vertical del día pasa por todos los puntos */
+.punto { position: relative; align-self: stretch; display: grid; place-items: center; }
+.punto::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(50% - 1px); inline-size: 2px; background: var(--linea); }
+.bloque:first-child .punto::before { inset-block-start: 50%; }
+.bloque:last-child .punto::before { inset-block-end: 50%; }
+.punto::after { content: ''; position: relative; inline-size: 0.7rem; block-size: 0.7rem; border: 2px solid var(--linea); border-radius: var(--radio-total); background: var(--fondo); }
+[data-tipo='tomate'] .punto::after { border-color: var(--c-fuerte); }
+[data-estado='hecho'] .punto::after { background: var(--c-fuerte); }
+[data-estado='ahora'] .punto::after { border-color: var(--violeta); background: var(--violeta); box-shadow: 0 0 0 4px var(--violeta-12); }
+
+.contenido { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); min-width: 0; padding: var(--esp-2) 0; }
+[data-tipo='tomate'] .contenido { margin-block: 3px; padding: var(--esp-2) var(--esp-3); border: var(--borde); border-inline-start: 3px solid var(--c-fuerte); border-radius: var(--radio-s); background: var(--fondo); box-shadow: var(--sombra-1); }
+[data-estado='ahora'] .contenido { border-color: var(--violeta); }
+
+.nombre { display: grid; font-weight: 700; line-height: 1.2; }
+.nombre small { color: var(--texto-suave); font-size: var(--fs-mini); font-weight: 400; }
+.texto { color: var(--texto-suave); font-size: var(--fs-peque); }
+[data-estado='hecho'] .nombre { color: var(--texto-suave); }
+
+.chip { flex: none; padding: 1px var(--esp-2); border-radius: var(--radio-total); background: var(--fondo-suave); color: var(--texto-suave); font-size: var(--fs-mini); font-weight: 700; }
+[data-estado='hecho'] .chip { background: var(--menta-12); color: var(--menta-texto); }
+[data-estado='ahora'] .chip { background: var(--violeta); color: var(--blanco); }
+[data-estado='pasado'] .chip { background: var(--coral-12); color: var(--coral-texto); }
